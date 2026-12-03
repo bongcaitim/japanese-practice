@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hiragana Word Writing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, encouraging; companion to the hiragana typing game.
+   IDEA: a kana practice sheet: the word is read aloud in romaji, you write it into genkō squares.
+   PICTURE: the romaji prompt above a strip of practice squares that fill with your kana.
+   COLOUR and TYPE: white paper, indigo (ai) ink, vermilion accent; Klee One for kana, Zen Kaku Gothic New for UI.
+   LAYOUT: single centred column; prompt, squares, input, kana keys stacked. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10131c);--ink:light-dark(#1b1f2a,#e8eaf2);--mute:light-dark(#5d6475,#9aa1b4);
+--ai:light-dark(#24418f,#8fa8ff);--aiSoft:light-dark(#e9edf8,#1c2440);--verm:light-dark(#d6402b,#ff7a5c);--vermSoft:light-dark(#fbe9e5,#3a1d18);
+--line:light-dark(#e3e5ec,#262b3a);--panel:light-dark(#f7f8fb,#161a26);--grid:light-dark(#e7a497,#5a3a35);--on:light-dark(#fff,#0d1222)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+.top{background:var(--ai);color:var(--on)}
+.top .w{display:flex;align-items:center;gap:12px;padding:14px max(5vw,16px);max-width:900px;margin:auto}
+.top h1{font-size:20px;margin:0;font-weight:700;flex:1}
+.logo{font-family:"Klee One";font-size:20px;height:40px;padding:0 6px;display:grid;place-items:center;border:2px solid currentColor;border-radius:8px;line-height:1}
+main{max-width:900px;margin:auto;padding:24px max(5vw,16px) 64px}
+h2{font-size:17px;margin:28px 0 10px}
+.lead{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:8px 0 6px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 8px}
+.grp{margin:14px 0}.grp-h{display:flex;align-items:center;gap:10px;margin-bottom:8px;color:var(--mute);font-size:14px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 10px;text-align:left;min-height:56px;display:flex;flex-direction:column;justify-content:center}
+.chip b{font-family:"Klee One";font-size:22px;font-weight:600;line-height:1.1}
+.chip small{color:var(--mute);font-size:13px;font-family:"Klee One";white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip[aria-pressed=true]{border-color:var(--ai);background:var(--aiSoft);box-shadow:inset 0 0 0 1px var(--ai)}
+.pill{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;min-height:36px;font-size:14px}
+.pill[aria-pressed=true],.seg[aria-pressed=true]{background:var(--ai);border-color:var(--ai);color:var(--on)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{min-width:64px;min-height:44px;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;font-weight:500;padding:0 14px}
+.num{width:110px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);font-size:16px}
+.tog{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.tog:last-child{border-bottom:1px solid var(--line)}
+.tog input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ai);flex:none}
+.tog span small{display:block;color:var(--mute);font-size:14px}
+.primary{margin-top:24px;width:100%;min-height:56px;border:0;border-radius:14px;background:var(--verm);color:#fff;font-size:18px;font-weight:700}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.note{color:var(--mute);font-size:14px;margin:10px 0 0;text-align:center}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar .qn{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.prog{flex:1 1 120px;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ai);transition:width .3s}
+.sc{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.sc.ok{color:var(--ai)}.sc.ng{color:var(--verm)}
+.tm{font-variant-numeric:tabular-nums;min-width:58px;text-align:right;white-space:nowrap;color:var(--mute)}
+.ib{width:44px;height:44px;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;font-size:18px;display:grid;place-items:center}
+.ib[aria-pressed=false]{color:var(--mute);text-decoration:line-through}
+.stage{display:flex;flex-direction:column;align-items:center;padding-top:clamp(16px,4vh,40px)}
+.prompt{font-size:clamp(40px,10vw,64px);font-weight:700;line-height:1.05;letter-spacing:.02em;color:var(--ink);text-align:center;overflow-wrap:anywhere}
+.mean{min-height:26px;color:var(--mute);margin-top:4px;text-align:center}
+.sheet{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin-top:18px;min-height:76px;padding:0 6px}
+.cell{--s:clamp(54px,13vw,72px);width:var(--s);height:var(--s);border:2px solid var(--grid);margin-left:-2px;position:relative;display:grid;place-items:center;font-family:"Klee One",serif;font-size:calc(var(--s)*.66);line-height:1;background:var(--bg)}
+.cell:first-child{margin-left:0}
+.cell::before,.cell::after{content:"";position:absolute;border:0 dashed var(--grid);opacity:.7}
+.cell::before{left:50%;top:0;bottom:0;border-left-width:1px}.cell::after{top:50%;left:0;right:0;border-top-width:1px}
+.cell span{position:relative;z-index:1}
+.cell.small span{font-size:.62em;transform:translate(-12%,12%)}
+.cell.empty{opacity:.55}
+.ring{position:absolute;inset:-14px;pointer-events:none;width:calc(100% + 28px);height:calc(100% + 28px);z-index:2}
+.ring rect{fill:none;stroke:var(--verm);stroke-width:4;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;opacity:.85}
+.ring.on rect{animation:draw .5s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.shake{animation:sh .35s}
+@keyframes sh{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){.ring.on rect{animation:none;stroke-dashoffset:0}.shake{animation:none}.prog i{transition:none}}
+#f{display:flex;gap:8px;width:min(440px,100%);margin-top:16px}
+#inp{flex:1;min-height:58px;font-family:"Klee One",serif;font-size:28px;text-align:center;border:2px solid var(--line);border-radius:14px;background:var(--panel);padding:0 12px}
+#inp:focus{border-color:var(--ai);outline:none}#inp.lat{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;letter-spacing:.04em}
+#inp.bad{border-color:var(--verm)}
+#inp::placeholder{font-family:"Zen Kaku Gothic New";font-size:16px;color:var(--mute)}
+#f button{width:60px;border:0;border-radius:14px;background:var(--ai);color:var(--on);font-size:22px}
+.keys{color:var(--mute);font-size:13px;margin-top:6px;text-align:center}
+.fb{min-height:96px;width:min(480px,100%);margin-top:10px;text-align:center}
+.fb .ans{font-family:"Klee One";font-size:32px;font-weight:600}
+.fb .ex{color:var(--mute)}
+.fb.ok .ans{color:var(--ai)}.fb.ng .ans{color:var(--verm)}
+.fb .tip{margin-top:10px;background:var(--vermSoft);border-radius:12px;padding:10px 14px;text-align:left;font-size:15px}
+.fb .go{margin-top:8px;font-size:15px}
+.pad{width:min(640px,100%);margin-top:6px;display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;user-select:none;-webkit-user-select:none}
+.pad .g{display:grid;grid-template-columns:repeat(5,44px);gap:4px}
+.pad.mix .g{grid-template-columns:repeat(auto-fill,44px);width:100%;justify-content:center}
+.k{height:46px;border:1.5px solid var(--line);background:var(--panel);border-radius:9px;font-family:"Klee One";font-size:22px;font-weight:600;padding:0;touch-action:manipulation}
+.k:active{background:var(--aiSoft);border-color:var(--ai)}
+.k.sm{font-size:16px}.k.fn{font-family:"Zen Kaku Gothic New";font-size:15px;font-weight:700;grid-column:span 2;background:var(--bg)}
+.fcwrap{perspective:1200px;width:min(460px,100%);margin-top:clamp(12px,3vh,28px)}
+.fc{position:relative;display:block;width:100%;aspect-ratio:4/3;border:0;background:none;padding:0;cursor:pointer;border-radius:18px}
+.fc-in{position:absolute;inset:0;transition:transform .45s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}.fc.nt .fc-in{transition:none}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid var(--grid);border-radius:18px;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px;box-shadow:0 10px 28px light-dark(rgba(20,30,60,.10),rgba(0,0,0,.45));overflow:hidden}
+.face::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed var(--grid);opacity:.35}
+.face .lbl{position:absolute;top:12px;left:16px;font-size:13px;color:var(--mute)}
+.face .tapn{position:absolute;bottom:12px;font-size:13px;color:var(--mute)}
+.front .rm{font-size:clamp(38px,9vw,60px);font-weight:700;line-height:1.05;overflow-wrap:anywhere;text-align:center;position:relative;z-index:1;background:var(--bg);padding:0 8px}
+.back{transform:rotateY(180deg);background:var(--panel)}
+.back .kn{font-family:"Klee One",serif;font-size:clamp(46px,12vw,80px);font-weight:600;line-height:1.05;color:var(--ai);position:relative;z-index:1;background:var(--panel);padding:0 8px;overflow-wrap:anywhere;text-align:center}
+.face .mn{color:var(--mute);position:relative;z-index:1;text-align:center}
+.fcbtns{display:grid;grid-template-columns:auto 1fr 1fr;gap:10px;width:min(460px,100%);margin-top:16px}
+.fcbtns .btn{min-height:56px}.fcbtns .btn.again{border-color:var(--verm);color:var(--verm)}.fcbtns .btn.got{background:var(--ai);border-color:var(--ai);color:var(--on)}
+.fcbtns .btn.flipb{grid-column:2/4;background:var(--ai);border-color:var(--ai);color:var(--on)}
+.mark{min-height:22px;margin-top:8px;font-size:14px;color:var(--mute)}
+.done{width:min(460px,100%);text-align:center;margin-top:24px}
+.done .btns{grid-template-columns:1fr}
+@media (prefers-reduced-motion:reduce){.fc-in{transition:none}}
+.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.stat{background:var(--panel);border-radius:14px;padding:14px}
+.stat b{display:block;font-size:clamp(22px,4vw,32px);line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat span{color:var(--mute);font-size:14px}.stat.hero b{color:var(--ai)}
+.pb{border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;margin:6px 0 4px}.pb.new{border-color:var(--verm);background:var(--vermSoft)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:500}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.k2{font-family:"Klee One";font-size:20px;font-weight:600;white-space:nowrap}
+.x{color:var(--verm)}.y{color:var(--ai)}
+.typed-bad{color:var(--verm);text-decoration:line-through;font-family:"Klee One";font-size:18px}.typed{font-family:"Klee One";font-size:18px}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:28px}
+.btn{min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;padding:0 12px}
+.btn.main{background:var(--verm);border-color:var(--verm);color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.big{grid-template-columns:repeat(2,minmax(0,1fr))}.btns{grid-template-columns:1fr}table{font-size:14px}th,td{padding:7px 4px}.pad .g{grid-template-columns:repeat(5,minmax(40px,52px))}.k{height:44px}}
+.nav{display:flex;gap:4px;flex-wrap:wrap}.nav a{color:inherit;text-decoration:none;padding:6px 10px;border-radius:8px;font-size:14px;font-weight:500;opacity:.85}.nav a:hover{opacity:1;background:rgba(255,255,255,.14)}.nav a[aria-current=page]{opacity:1;background:rgba(255,255,255,.2)}
+@media(max-width:600px){.top .w{flex-wrap:wrap}.nav{width:100%}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w"><span class="logo" aria-hidden="true">いぬ</span><h1 id="h1">Hiragana word writing</h1><nav class="nav" aria-label="Site"><a href="index.html">Home</a><a href="kana.html">Kana typing</a><a href="words.html?m=write">Write words</a><a href="words.html?m=read">Read words</a><a href="words.html?m=cards">Word flashcards</a></nav></div></header>
+<main>
+
+<section id="start">
+  <p class="lead" id="lead">Hiragana words</p>
+  <p class="sub"><span id="modeNote"></span> Only words made from the rows you pick are used.</p>
+
+  <div id="dirBox" hidden>
+  <h2>Direction</h2>
+  <div class="row" id="dir">
+    <button class="seg dr" data-d="r2k">Romaji → hiragana</button><button class="seg dr" data-d="k2r">Hiragana → romaji</button>
+  </div>
+  </div>
+
+  <h2>Rows to use</h2>
+  <div class="row"><button class="pill" id="allRows" aria-pressed="false">All rows</button><span class="note" id="poolInfo" style="margin:0"></span></div>
+  <div id="groups"></div>
+
+  <h2>Questions per round</h2>
+  <div class="row" id="counts">
+    <button class="seg" data-c="10">10</button><button class="seg" data-c="20">20</button><button class="seg" data-c="50">50</button><button class="seg" data-c="all">All</button>
+    <input class="num" id="customN" type="number" min="1" max="500" inputmode="numeric" placeholder="Custom" aria-label="Custom number of questions">
+  </div>
+
+  <h2>Romaji style</h2>
+  <div class="row" id="style">
+    <button class="seg sty" data-s="H">Hepburn · shi, chi, tsu, fu, ji</button><button class="seg sty" data-s="K">Kunrei · si, ti, tu, hu, zi</button>
+  </div>
+
+  <h2>Options</h2>
+  <div>
+    <label class="tog"><input type="checkbox" id="optHint"><span>Show English meaning<small>Shows what the word means under the romaji.</small></span></label>
+    <label class="tog"><input type="checkbox" id="optPad"><span>On-screen kana keys<small>Tap hiragana keys for the rows you chose. Turn off to type with your own Japanese keyboard.</small></span></label>
+    <label class="tog"><input type="checkbox" id="optMix"><span>Shuffle the keys<small>Mixes up the key order each round, so you find each kana by its shape instead of its place in the chart.</small></span></label>
+    <label class="tog"><input type="checkbox" id="optSound"><span>Sound<small>A short chime for each correct answer. You can also switch it during a round.</small></span></label>
+  </div>
+  <button class="primary" id="go">Start</button>
+  <p class="note" id="pbLine"></p>
+</section>
+
+<section id="game" hidden>
+  <div class="bar">
+    <span class="qn" id="qn">1 / 20</span>
+    <div class="prog" aria-hidden="true"><i id="pf"></i></div>
+    <span class="sc ok" title="Correct">✓ <b id="nok">0</b></span>
+    <span class="sc ng" title="Wrong">✗ <b id="nng">0</b></span>
+    <span class="tm" id="tm">0.0s</span>
+    <button class="ib" id="restart" title="Restart these questions from question 1" aria-label="Restart same questions">↻</button>
+    <button class="ib" id="snd" title="Sound on/off" aria-label="Sound" aria-pressed="true">♪</button>
+    <button class="ib" id="quit" title="Back to settings" aria-label="Back to settings">✕</button>
+  </div>
+  <div class="stage">
+    <div class="prompt" id="prompt"></div>
+    <div class="mean" id="mean"></div>
+    <div class="sheet" id="sheet"></div>
+    <form id="f" autocomplete="off">
+      <input id="inp" type="text" lang="ja" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Your answer in hiragana">
+      <button type="submit" aria-label="Submit">↵</button>
+    </form>
+    <div class="keys" id="keysNote">Press Enter to submit</div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+    <div class="pad" id="pad"></div>
+  </div>
+</section>
+
+<section id="cards" hidden>
+  <div class="bar">
+    <span class="qn" id="cn">1 / 20</span>
+    <div class="prog" aria-hidden="true"><i id="cpf"></i></div>
+    <span class="sc ok" title="Got it">✓ <b id="cok">0</b></span>
+    <span class="sc ng" title="Again">✗ <b id="cng">0</b></span>
+    <button class="ib" id="cshuf" title="Shuffle and start this deck again" aria-label="Shuffle and restart">↻</button>
+    <button class="ib" id="cquit" title="Back to settings" aria-label="Back to settings">✕</button>
+  </div>
+  <div class="stage" id="cstage">
+    <div class="fcwrap">
+      <button class="fc" id="fc" aria-label="Flip card">
+        <div class="fc-in">
+          <div class="face front"><span class="lbl" id="lblF">Romaji</span><div class="rm" id="fcR"></div><div class="mn" id="fcM1"></div><span class="tapn">Tap or press Space to flip</span></div>
+          <div class="face back"><span class="lbl" id="lblB">Hiragana</span><div class="kn" id="fcK"></div><div class="mn" id="fcM2"></div></div>
+        </div>
+      </button>
+    </div>
+    <div class="mark" id="fcMark"></div>
+    <div class="fcbtns" id="fcBtns"></div>
+    <div class="keys">Space flip · 1 or ← again · 2 or → got it · Backspace previous card</div>
+  </div>
+  <div class="stage" id="cdone" hidden>
+    <div class="done">
+      <p class="lead" id="cdT"></p>
+      <p class="sub" id="cdS"></p>
+      <div class="btns">
+        <button class="btn main" id="cdAgain">Review the “again” cards</button>
+        <button class="btn" id="cdNew">New deck</button>
+        <button class="btn" id="cdGame">Practise these in the writing game</button>
+        <button class="btn" id="cdSet">Change settings</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="res" hidden>
+  <p class="lead" id="resTitle">Round complete</p>
+  <p class="sub" id="resSub"></p>
+  <div class="big" id="stats"></div>
+  <div id="pbBox"></div>
+  <div class="btns">
+    <button class="btn main" id="bAgain">Play another round</button>
+    <button class="btn" id="bDrill">Drill my misses and slow ones</button>
+    <button class="btn" id="bRedo">Redo same questions</button>
+    <button class="btn" id="bSet">Change settings</button>
+  </div>
+  <h2>By word type</h2>
+  <div class="scroll"><table id="byRow"></table></div>
+  <h2>Five slowest answers</h2>
+  <div class="scroll"><table id="slow"></table></div>
+  <h2>Every answer</h2>
+  <div class="scroll"><table id="all"></table></div>
+</section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- kana rows: kana|romaji ---------- */
+const R=(id,g,name,s)=>({id,g,name,list:s.split(' ').map(x=>{const[k,r]=x.split('|');return{k,r}})});
+const ROWS=[
+R('a','basic','あ','あ|a い|i う|u え|e お|o'),R('ka','basic','か','か|ka き|ki く|ku け|ke こ|ko'),R('sa','basic','さ','さ|sa し|shi す|su せ|se そ|so'),
+R('ta','basic','た','た|ta ち|chi つ|tsu て|te と|to'),R('na','basic','な','な|na に|ni ぬ|nu ね|ne の|no'),R('ha','basic','は','は|ha ひ|hi ふ|fu へ|he ほ|ho'),
+R('ma','basic','ま','ま|ma み|mi む|mu め|me も|mo'),R('ya','basic','や','や|ya ゆ|yu よ|yo'),R('ra','basic','ら','ら|ra り|ri る|ru れ|re ろ|ro'),
+R('wa','basic','わ','わ|wa を|wo ん|n'),
+R('ga','voiced','が','が|ga ぎ|gi ぐ|gu げ|ge ご|go'),R('za','voiced','ざ','ざ|za じ|ji ず|zu ぜ|ze ぞ|zo'),R('da','voiced','だ','だ|da ぢ|ji づ|zu で|de ど|do'),
+R('ba','voiced','ば','ば|ba び|bi ぶ|bu べ|be ぼ|bo'),R('pa','voiced','ぱ','ぱ|pa ぴ|pi ぷ|pu ぺ|pe ぽ|po'),
+R('kya','combo','きゃ','きゃ|kya きゅ|kyu きょ|kyo'),R('sha','combo','しゃ','しゃ|sha しゅ|shu しょ|sho'),R('cha','combo','ちゃ','ちゃ|cha ちゅ|chu ちょ|cho'),
+R('nya','combo','にゃ','にゃ|nya にゅ|nyu にょ|nyo'),R('hya','combo','ひゃ','ひゃ|hya ひゅ|hyu ひょ|hyo'),R('mya','combo','みゃ','みゃ|mya みゅ|myu みょ|myo'),
+R('rya','combo','りゃ','りゃ|rya りゅ|ryu りょ|ryo'),R('gya','combo','ぎゃ','ぎゃ|gya ぎゅ|gyu ぎょ|gyo'),R('ja','combo','じゃ','じゃ|ja じゅ|ju じょ|jo'),
+R('bya','combo','びゃ','びゃ|bya びゅ|byu びょ|byo'),R('pya','combo','ぴゃ','ぴゃ|pya ぴゅ|pyu ぴょ|pyo'),
+{id:'tsu',g:'extra',name:'っ',list:[{k:'っ',r:''}],desc:'small っ (double consonant)'}
+];
+const GROUPS=[['basic','Basic rows'],['voiced','Dakuten ゛ and handakuten ゜'],['combo','Combinations (yōon)'],['extra','Extras']];
+const ROWBY=Object.fromEntries(ROWS.map(r=>[r.id,r]));
+const ALL={};ROWS.forEach(r=>r.list.forEach(it=>ALL[it.k]=it.r));
+const KUN={'し':'si','ち':'ti','つ':'tu','ふ':'hu','じ':'zi','ぢ':'zi','しゃ':'sya','しゅ':'syu','しょ':'syo','ちゃ':'tya','ちゅ':'tyu','ちょ':'tyo','じゃ':'zya','じゅ':'zyu','じょ':'zyo'};
+
+/* ---------- words: kana|meaning ---------- */
+const WORDS_RAW=`あい|love;あう|to meet;あお|blue;あおい|blue;いい|good;いう|to say;いえ|house;うえ|above;ええ|yes;おい|nephew;おう|king;おおい|many;いいえ|no;
+あか|red;あかい|red;あき|autumn;いか|squid;いく|to go;いけ|pond;えき|station;かお|face;かき|persimmon;かく|to write;きく|to listen;ここ|here;こえ|voice;くうき|air;こい|carp;かい|shellfish;きかい|machine;かう|to buy;おく|to put;こうこう|high school;おおきい|big;けいかく|plan;おか|hill;こけ|moss;きおく|memory;くうこう|airport;かこ|the past;
+あさ|morning;いす|chair;うし|cow;かさ|umbrella;しお|salt;すし|sushi;さけ|salmon;せかい|world;そこ|there;すき|to like;あし|leg, foot;うそ|lie;おかし|sweets;けさ|this morning;すいか|watermelon;せき|seat;いし|stone;すこし|a little;あさい|shallow;おいしい|delicious;すいえい|swimming;せいかく|personality;しかく|square;おさけ|alcohol;あそこ|over there;さいこう|the best;けしき|scenery;さか|slope;しあい|match, game;
+あした|tomorrow;くち|mouth;した|below;たかい|tall, expensive;ちかい|near;つくえ|desk;て|hand;とけい|clock;ちち|father;そと|outside;うた|song;たいこ|drum;つき|moon;ちかてつ|subway;くつ|shoes;たこ|octopus;いと|thread;おと|sound;かた|shoulder;とし|year;あつい|hot;きた|north;おとうと|younger brother;たつ|to stand;いたい|painful;うち|home;たいせつ|important;ちいさい|small;てつ|iron;あいさつ|greeting;くつした|socks;ちかく|nearby;いつ|when;いくつ|how many;たけ|bamboo;とおい|far;あたたかい|warm;おとこ|man;けいたい|mobile phone;ついたち|first day of the month;
+いぬ|dog;なつ|summer;ねこ|cat;なに|what;なか|inside;にく|meat;ぬの|cloth;あに|older brother;あね|older sister;おなか|stomach;きのう|yesterday;ねつ|fever;なく|to cry;いのち|life;くに|country;にし|west;きぬ|silk;ななつ|seven (things);ここのつ|nine (things);なす|eggplant;さかな|fish;おとな|adult;たのしい|fun;かなしい|sad;ない|there isn't;あなた|you;いなか|countryside;おかね|money;こたえ|answer;なかなか|quite;なし|pear;なつかしい|nostalgic;
+はな|flower;ひと|person;ふね|ship;へた|unskilled;ほし|star;はし|bridge;ふく|clothes;へそ|belly button;ほそい|thin;はこ|box;ひこうき|airplane;ふたつ|two (things);ひとつ|one (thing);はは|mother;はたけ|field;ほか|other;ひふ|skin;ふうふ|married couple;はなし|story;ひくい|low;ふかい|deep;へいわ|peace;はい|yes;はなす|to speak;ふつう|usual;はいく|haiku;はたち|twenty years old;ほうこう|direction;はち|eight;
+まど|window;みみ|ear;むし|insect;め|eye;もも|peach;うみ|sea;くも|cloud;あめ|rain;かみ|paper;さむい|cold;まち|town;みせ|shop;むすめ|daughter;もの|thing;いま|now;あたま|head;くま|bear;なまえ|name;こめ|rice;まめ|beans;みち|road;むね|chest;もち|rice cake;まつ|to wait;のむ|to drink;みなみ|south;きのこ|mushroom;はさみ|scissors;ねむい|sleepy;いもうと|younger sister;にもつ|luggage;すむ|to live;もつ|to hold;あまい|sweet;むかし|long ago;まいにち|every day;まえ|front;なみ|wave;さしみ|sashimi;うま|horse;ひま|free time;いみ|meaning;きもち|feeling;しま|island;おもい|heavy;つめたい|cold (to the touch);みなと|port;もし|if;
+やま|mountain;ゆき|snow;よる|night;へや|room;ゆめ|dream;やさい|vegetables;よこ|side;やすみ|holiday;おゆ|hot water;ふゆ|winter;やね|roof;ゆうき|courage;ようふく|clothes;やすい|cheap;よむ|to read;ゆうめい|famous;ゆか|floor;おやつ|snack;やく|to bake;やさしい|kind;よてい|plan;やくそく|promise;よやく|reservation;ゆうひ|sunset;おやすみ|good night;ゆかた|summer kimono;よなか|middle of the night;はやい|fast, early;
+そら|sky;くるま|car;りす|squirrel;ろく|six;はる|spring;さくら|cherry blossom;とり|bird;いろ|colour;ふろ|bath;くすり|medicine;みどり|green;かえる|frog;ある|to be (things);くろい|black;しろい|white;あたらしい|new;からい|spicy;れきし|history;こおり|ice;まくら|pillow;もり|forest;はれ|sunny;つくる|to make;あるく|to walk;はしる|to run;ねる|to sleep;おきる|to wake up;くる|to come;する|to do;いる|to be (people);しる|to know;ひかり|light;うれしい|happy;よろしく|nice to meet you;ふるい|old;さる|monkey;くらい|dark;みる|to see;うしろ|behind;ひる|noon;ひろい|wide;おもしろい|interesting;あかるい|bright;りか|science (school subject);これ|this;それ|that;あれ|that over there;かれ|he, boyfriend;きれい|pretty, clean;くり|chestnut;つり|fishing;とまる|to stop;おくる|to send;はいる|to enter;かえり|way back;ひとり|one person, alone;やきとり|grilled chicken;まるい|round;くらす|to live;こまる|to be in trouble;ならう|to learn;おしえる|to teach;かりる|to borrow;あける|to open;しめる|to close;あらう|to wash;うるさい|noisy;
+わたし|I, me;かわ|river;にわ|garden;わに|crocodile;ほん|book;みかん|mandarin orange;にほん|Japan;せんせい|teacher;てんき|weather;おんな|woman;えん|yen;かわいい|cute;こわい|scary;わかる|to understand;あんない|guidance;みんな|everyone;ふたり|two people;ほんや|bookshop;わすれる|to forget;さんかく|triangle;しんせつ|kind;おんせん|hot spring;ほんとう|true;たくさん|a lot;わらう|to laugh;こんや|tonight;きんえん|no smoking;すわる|to sit;おわり|end;わかい|young;わるい|bad;かんたん|easy;にんき|popularity;さようなら|goodbye;しんかんせん|bullet train;はんたい|opposite;けんか|quarrel;うんてん|driving;さんすう|arithmetic;せんたく|laundry;ほんやく|translation;わたしたち|we;わけ|reason;
+かぎ|key;めがね|glasses;ごご|afternoon;かぐ|furniture;げんき|well, lively;ごはん|meal;にがい|bitter;ながい|long;えいが|movie;かがみ|mirror;ぎんこう|bank;ひがし|east;まご|grandchild;りんご|apple;たまご|egg;おみやげ|souvenir;うさぎ|rabbit;さがす|to look for;およぐ|to swim;しごと|work;ごめん|sorry;ひらがな|hiragana;かたかな|katakana;がくせい|student;げんかん|entrance hall;がいこく|foreign country;ごみ|rubbish;げた|wooden sandals;ありがとう|thank you;かがく|science;おんがく|music;まんが|manga, comics;えいご|English;にほんご|Japanese (language);いそがしい|busy;すごい|amazing;ごうかく|passing an exam;にんげん|human being;みぎ|right (side);ねぎ|green onion;ふしぎ|mysterious;かいぎ|meeting;
+ちず|map;みず|water;かぜ|wind;ぞう|elephant;かぞく|family;じかん|time;かじ|fire;ひざ|knee;すずしい|cool;しずか|quiet;かんじ|kanji;ふじさん|Mount Fuji;みじかい|short;なぜ|why;むずかしい|difficult;じこ|accident;ぜんぜん|not at all;ねずみ|mouse;すずめ|sparrow;じぶん|oneself;ざんねん|too bad;ぜんぶ|all;じしん|earthquake;みずうみ|lake;ひじ|elbow;ぜひ|by all means;あじ|taste;にじ|rainbow;ひつじ|sheep;もじ|letter, character;かず|number;まずい|tastes bad;そうじ|cleaning;にんじん|carrot;おなじ|same;はじめまして|how do you do;
+だいがく|university;どこ|where;からだ|body;そで|sleeve;だれ|who;ともだち|friend;まだ|not yet;はなぢ|nosebleed;つづく|to continue;うで|arm;どうぞ|please;でぐち|exit;いど|well (for water);おとうさん|father;でんき|electricity;ひだり|left;どうして|why;だいどころ|kitchen;でんわ|telephone;ほんだな|bookshelf;ひきだし|drawer;くだもの|fruit;できる|to be able to;でる|to go out;どうぶつ|animal;おどる|to dance;だんだん|gradually;そだてる|to raise;こども|child;でも|but;どちら|which (of two);どれ|which one;だす|to take out;ふだん|usually;ちぢむ|to shrink;こづつみ|parcel;みかづき|crescent moon;
+かばん|bag;くちびる|lips;ばら|rose;そば|soba noodles;ぶた|pig;ことば|word;べんとう|boxed lunch;ぼうし|hat;あぶない|dangerous;えび|shrimp;くび|neck;なべ|pot;たべる|to eat;ゆび|finger;ばんごはん|dinner;しんぶん|newspaper;おばあさん|grandmother;あそぶ|to play;よぶ|to call;ならぶ|to line up;かべ|wall;きんようび|Friday;ぶどう|grapes;ばんごう|number;ぼく|I (boys);べんり|convenient;ぶんか|culture;あぶら|oil;たばこ|cigarette;そぼ|grandmother;かびん|vase;べつ|separate, different;えらぶ|to choose;とぶ|to fly;むすぶ|to tie;ころぶ|to fall over;しらべる|to look up;くらべる|to compare;ばんぐみ|TV programme;おばさん|aunt;おじいさん|grandfather;おじさん|uncle;
+さんぽ|a walk;かんぱい|cheers;てんぷら|tempura;えんぴつ|pencil;しんぱい|worry;ぺらぺら|fluent;ぴかぴか|shiny;ぽかぽか|nice and warm;たんぽぽ|dandelion;ぺこぺこ|starving;さんぷん|three minutes;よんぷん|four minutes;しんぽ|progress;
+きょう|today;きゃく|guest;きゅうり|cucumber;しゃしん|photo;しゅくだい|homework;としょかん|library;おちゃ|tea;ちゅうい|caution;こんにゃく|konjac;ぎゅうにゅう|milk;ひゃく|hundred;みょうじ|surname;りょこう|travel;りゅう|dragon;ぎゃく|opposite;きんぎょ|goldfish;じゃま|in the way;じゅぎょう|class, lesson;じょうず|skilful;びょうき|illness;さんびゃく|three hundred;でんしゃ|train;じてんしゃ|bicycle;じしょ|dictionary;いしゃ|doctor;かいしゃ|company;しゅみ|hobby;しょうゆ|soy sauce;ちゃわん|rice bowl;きょうしつ|classroom;とうきょう|Tokyo;きょねん|last year;じゅう|ten;しょくじ|meal;りょうり|cooking;ちょうちょ|butterfly;かのじょ|she, girlfriend;びょういん|hospital;ぎゅうにく|beef;ひょう|leopard;みゃく|pulse;にゅうがく|starting school;きゅう|nine;べんきょう|study;しゅうまつ|weekend;しょうがつ|New Year;しゃちょう|company president;ちゅうごく|China;ちょきん|savings;きゅうきゅうしゃ|ambulance;にゅういん|going into hospital;ひゃくえん|100 yen;ぎゅうどん|beef bowl;じゃがいも|potato;じゅんび|preparation;じょせい|woman;せんしゅ|athlete;ちょうど|exactly;きょうだい|siblings;きょうみ|interest;しょうかい|introduction;しゃかい|society;ちゃいろ|brown;じょうほう|information;にんぎょう|doll;ぎょうざ|dumplings;じゅうしょ|address;ゆうびんきょく|post office;りょかん|Japanese inn;りゅうがくせい|international student;きゅうけい|break, rest;きょり|distance;ちゃんと|properly;じゃあ|well then;
+がっこう|school;ざっし|magazine;いっぱい|full;きっぷ|ticket;しっぽ|tail;かっぱ|kappa (water imp);はっぴゃく|eight hundred;ずっと|all along;きって|stamp;みっつ|three (things);よっつ|four (things);むっつ|six (things);やっつ|eight (things);まっすぐ|straight ahead;あさって|day after tomorrow;おっと|husband;せっけん|soap;にっき|diary;きっさてん|café;がっき|musical instrument;けっこん|marriage;さっき|a moment ago;もっと|more;やっと|finally;きっと|surely;ちょっと|a little;いっしょ|together;しゅっぱつ|departure;しょうがっこう|elementary school;ちゅうがっこう|junior high school;にっぽん|Japan;いっぷん|one minute;じゅっぷん|ten minutes;ろっぴゃく|six hundred;ゆっくり|slowly;ぴったり|exactly right;はっきり|clearly;すっかり|completely;びっくり|surprised;がっかり|disappointed;しっかり|firmly;やっぱり|as expected;けっか|result;せっかく|with much effort;はっぱ|leaf;いっかい|once;さっか|author;まっか|bright red;まっしろ|pure white;まっくら|pitch dark;いってきます|I’m off;いってらっしゃい|see you later;けっせき|absence;はっぴょう|presentation`;
+
+/* ---------- helpers ---------- */
+const SMALL='ゃゅょ';
+function units(w){const out=[];for(let i=0;i<w.length;i++){const n=w[i+1];if(n&&SMALL.includes(n)){out.push(w[i]+n);i++}else out.push(w[i])}return out}
+const SI=()=>S.style==='K';
+const R1=u=>(SI()&&KUN[u])||ALL[u]||'';
+function roma(w){const u=units(w);let s='';
+  for(let i=0;i<u.length;i++){const x=u[i];
+    if(x==='っ'){const nx=u[i+1]?R1(u[i+1]):'';s+=nx.startsWith('ch')?'t':(nx[0]||'');continue}
+    let r=R1(x);if(x==='ん'&&u[i+1]&&/^[aeiouy]/.test(R1(u[i+1])))r="n'";s+=r}
+  return s}
+function ropts(u){const o=[R1(u)];if(u==='ん')o.push('nn');if(u==='を')o.push('o');return o}
+function romaAll(w){const u=units(w);let acc=[''];
+  for(let i=0;i<u.length;i++){const x=u[i],nx=[];
+    if(x==='っ'){const nopts=u[i+1]?ropts(u[i+1]):[''];const cons=[...new Set(nopts.flatMap(r=>r.startsWith('ch')?['t','c']:[r[0]||'']))];acc.forEach(a=>cons.forEach(c=>nx.push(a+c)))}
+    else ropts(x).forEach(r=>acc.forEach(a=>nx.push(a+r)));
+    acc=[...new Set(nx)].slice(0,64)}
+  return acc}
+const rnorm=s=>s.normalize('NFKC').toLowerCase().replace(/[\s\-'’`.,·]/g,'').replace(/[āâ]/g,'aa').replace(/[īî]/g,'ii').replace(/[ūû]/g,'uu').replace(/[ēê]/g,'ee').replace(/[ōô]/g,'ou');
+const isK2R=()=>S.dir==='k2r';
+const checkAns=(q,raw)=>isK2R()?romaAll(q.k).includes(rnorm(raw)):norm(raw)===q.k;
+const otherStyle=w=>{const k=S.style;S.style=k==='K'?'H':'K';const r=romaAll(w);S.style=k;return r};
+function diagnoseR(w,raw){const t=rnorm(raw),exp=roma(w).replace(/'/g,'');
+  if(!t)return 'No answer counts as wrong.';
+  if(/[\u3040-\u30ff]/.test(raw))return 'Type it in romaji (English letters), not kana. Your keyboard may be in Japanese mode.';
+  if(otherStyle(w).includes(t))return `That’s the ${S.style==='K'?'Hepburn':'Kunrei'} spelling. You chose ${S.style==='K'?'Kunrei':'Hepburn'}, so type ${exp}.`;
+  if(w.includes('っ')&&t===exp.replace(/([bcdfghjkmprstwz])\1/g,'$1').replace(/tch/g,'ch'))return `The small っ doubles the next consonant: ${exp}.`;
+  if(t.length===exp.length-1){for(let i=0;i<exp.length;i++)if(exp.slice(0,i)+exp.slice(i+1)===t&&'aiueo'.includes(exp[i]))return `Every kana is spelled out, so long sounds keep both vowels: ${exp}.`}
+  if(/[ゃゅょ]/.test(w)){const split=units(w).map(u=>u.length===2?R1(u[0])+({'ゃ':'ya','ゅ':'yu','ょ':'yo'})[u[1]]:R1(u)).join('');
+    if(t===split)return `A small ゃ/ゅ/ょ blends with the kana before it into one syllable, so ${units(w).find(u=>u.length===2)} is ${R1(units(w).find(u=>u.length===2))}.`}
+  if(w.includes('ん')&&t.length<exp.length&&t===exp.replace(/n(?=[^aeiouy]|$)/,''))return 'Don’t forget ん: it’s written n.';
+  return null}
+const DAKU={};'かが きぎ くぐ けげ こご さざ しじ すず せぜ そぞ ただ ちぢ つづ てで とど はば ひび ふぶ へべ ほぼ'.split(' ').forEach(p=>DAKU[p[1]]=p[0]);
+const HANDA={};'はぱ ひぴ ふぷ へぺ ほぽ'.split(' ').forEach(p=>HANDA[p[1]]=p[0]);
+function cat(w){if(w.includes('っ'))return 'Small っ';if(/[ゃゅょ]/.test(w))return 'Combinations';if([...w].some(c=>DAKU[c]||HANDA[c]))return 'Dakuten ゛゜';return 'Basic'}
+const CATS=['Basic','Dakuten ゛゜','Combinations','Small っ'];
+const WORDS=[];{const seen=new Set();WORDS_RAW.replace(/\n/g,'').split(';').forEach(x=>{const[k,m]=x.split('|');if(k&&!seen.has(k)){seen.add(k);WORDS.push({k,m,c:cat(k)})}})}
+const LOOK=[['ぬ','め','ぬ ends in a small loop; め does not.'],['ね','れ','ね ends in a loop; れ kicks out to the right.'],['ね','わ','ね ends in a loop; わ curves round with no loop.'],
+['れ','わ','れ kicks out to the right at the end; わ curves round.'],['る','ろ','る has a loop at the bottom; ろ is open.'],['さ','ち','ち looks a bit like a 5, its belly on the right; さ’s curve faces the other way.'],
+['き','さ','き has two crossbars; さ has one.'],['は','ほ','ほ has a bar across the top; は is open at the top.'],['け','は','は ends in a loop; け has none.'],
+['い','り','り’s right stroke is long and drops down; い has two short strokes.'],['こ','に','に has a vertical stroke on the left; こ is just two lines.'],
+['た','な','な ends in a loop; た has two short lines.'],['あ','お','お has a little dot at the top right; あ does not.'],['ま','も','ま’s line goes through two bars and loops; も hooks up to the right.'],
+['く','へ','く points left like <; へ is a roof like ^.'],['め','あ','あ has a crossbar on top; め does not.'],['ぬ','ね','ぬ starts with a slanted stroke; ね starts with a straight vertical line.'],
+['シ','ツ','']];
+const LK={};LOOK.forEach(([a,b,t])=>{if(t){LK[a+b]=t;LK[b+a]=t}});
+const SAME={'ずづ':1,'づず':1,'じぢ':1,'ぢじ':1,'おを':1,'をお':1};
+
+/* ---------- storage ---------- */
+const KEY='hiraganaWords.v1';
+let S={mode:'game',dir:'r2k',rows:['a','ka'],count:20,hint:true,pad:true,mix:false,style:'H',sound:true};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S={...S,...s}}catch(e){}
+S.rows=S.rows.filter(id=>ROWBY[id]);if(S.style!=='K')S.style='H';if(S.mode!=='cards')S.mode='game';if(S.dir!=='k2r')S.dir='r2k';
+/* page: ?m=write (romaji → hiragana), ?m=read (hiragana → romaji), ?m=cards (flashcards, either direction) */
+const PAGE=({read:'read',cards:'cards'})[new URLSearchParams(location.search).get('m')]||'write';
+S.mode=PAGE==='cards'?'cards':'game';
+S.dir=PAGE==='read'?'k2r':PAGE==='write'?'r2k':((S.cdir||S.dir)==='k2r'?'k2r':'r2k');
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const pbKey=()=>'hiraganaWords.pb.'+S.rows.slice().sort().join(',')+(S.dir==='k2r'?'.k2r.'+S.style:'');
+const getPB=()=>{try{return JSON.parse(localStorage.getItem(pbKey())||'null')}catch(e){return null}};
+const setPB=v=>{try{localStorage.setItem(pbKey(),JSON.stringify(v))}catch(e){}};
+
+/* ---------- sound ---------- */
+let AC=null,unlocked=false;
+function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume().catch(()=>{})}catch(e){AC=null}return AC}
+function unlock(){const a=ac();if(!a)return;if(unlocked&&a.state==='running')return;
+  try{const b=a.createBuffer(1,1,22050),src=a.createBufferSource();src.buffer=b;src.connect(a.destination);src.start(0);unlocked=true}catch(e){}}
+['pointerdown','touchend','keydown','click'].forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&AC.state!=='running')AC.resume().catch(()=>{})});
+function tone(f,at,d,type,vol,retry){const a=ac();if(!a)return;
+  if(a.state!=='running'){if(!retry)a.resume().then(()=>tone(f,at,d,type,vol,true)).catch(()=>{});return}
+  const t=a.currentTime+at,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+const chime=()=>{if(S.sound){tone(1046.5,0,.4,'sine',.3);tone(1568,.08,.55,'sine',.2)}};
+const buzz=()=>{if(S.sound)tone(196,0,.22,'triangle',.15)};
+
+/* ---------- pool ---------- */
+const allowed=()=>{const set=new Set();ROWS.filter(r=>S.rows.includes(r.id)).forEach(r=>r.list.forEach(i=>set.add(i.k)));return set};
+const pool=()=>{const a=allowed();return WORDS.filter(w=>units(w.k).every(u=>a.has(u)))};
+const roundSize=()=>S.count==='all'?pool().length:Math.max(1,Math.min(500,+S.count||20));
+const fmt=ms=>(ms/1000).toFixed(2)+'s';
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const toHira=s=>s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const norm=s=>s.normalize('NFKC').replace(/[\s　・、。]/g,'');
+
+/* ---------- mistake hints ---------- */
+function diagnose(a,raw){const t=norm(raw);
+  if(!t)return 'No answer counts as wrong.';
+  if(/[a-z]/i.test(t))return 'Write it in hiragana, not letters. Use the kana keys or a Japanese keyboard.';
+  if(/[ァ-ヶ]/.test(t)&&toHira(t)===a)return 'That’s katakana. This game uses hiragana.';
+  if(a.includes('っ')){if(t===a.replace(/っ/g,''))return `A doubled consonant (like the “${roma(a).match(/([bcdfghjkmnprstwz])\1|tch/)?.[0]||'kk'}” here) is written with a small っ.`;
+    if(t===a.replace(/っ/g,'つ'))return 'Use the small っ here, not the full-size つ.'}
+  if(/[ゃゅょ]/.test(a)&&t===a.replace(/[ゃゅょ]/g,c=>({'ゃ':'や','ゅ':'ゆ','ょ':'よ'})[c]))return 'Combinations like kyo use a small ゃ, ゅ or ょ, not the full-size や, ゆ, よ.';
+  if(t.length===a.length-1){for(let i=0;i<a.length;i++){if(a.slice(0,i)+a.slice(i+1)===t&&'あいうえおん'.includes(a[i]))return `You missed a ${a[i]}. Long sounds like “ou”, “ii” and “ee” are written out with an extra kana.`}}
+  if(t.length===a.length){const i=[...a].findIndex((c,j)=>c!==t[j]);if(i>=0){const c1=a[i],c2=t[i];
+    if(SAME[c1+c2])return `${c2} and ${c1} sound the same, but this word is spelled with ${c1}.`;
+    if(DAKU[c1]===c2)return `Add the two dots ゛: ${c2} (${ALL[c2]}) → ${c1} (${ALL[c1]}).`;
+    if(DAKU[c2]===c1)return `No dots here: it’s ${c1} (${ALL[c1]}), not ${c2} (${ALL[c2]}).`;
+    if(HANDA[c1]&&(HANDA[c1]===c2||DAKU[c2]===HANDA[c1]))return `p sounds take the small circle ゜: ${c1} (${ALL[c1]}).`;
+    const tip=LK[c1+c2];const r1=ALL[c1],r2=ALL[c2];
+    if(tip||(r1&&r2))return `The ${['1st','2nd','3rd','4th','5th','6th','7th'][i]||(i+1)+'th'} kana should be ${c1}${r1?` (${r1})`:''}; you wrote ${c2}${r2?` (${r2})`:''}.${tip?' '+tip:''}`}}
+  return null}
+
+/* ---------- settings screen ---------- */
+function startLabel(sz,n){if(!n)return 'Start';return S.mode==='cards'?`Start flashcards · ${sz} card${sz>1?'s':''}`:`Start · ${sz} question${sz>1?'s':''}`}
+function begin(){if(!pool().length)return;if(S.mode==='cards')startCards(buildQs());else startRound(buildQs(),false)}
+function renderGroups(){
+  $('#groups').innerHTML=GROUPS.map(([g,name])=>{const rs=ROWS.filter(r=>r.g===g);const all=rs.every(r=>S.rows.includes(r.id));
+    return `<div class="grp"><div class="grp-h"><span>${name}</span>${rs.length>1?`<button class="pill" data-grp="${g}" aria-pressed="${all}">All</button>`:''}</div>
+    <div class="chips">${rs.map(r=>`<button class="chip" data-row="${r.id}" aria-pressed="${S.rows.includes(r.id)}"><b>${r.name}</b><small>${r.desc||r.list.map(i=>i.k).join(' ')}</small></button>`).join('')}</div></div>`}).join('');
+  $('#allRows').setAttribute('aria-pressed',ROWS.every(r=>S.rows.includes(r.id)));
+  const n=pool().length;$('#poolInfo').textContent=S.rows.length?(n?`${n} word${n>1?'s':''} available`:'No words use only these rows yet — add another row'):'Choose at least one row';
+  document.querySelectorAll('#counts .seg').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c)===String(S.count)));
+  document.querySelectorAll('#style .sty').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===S.style)));
+  $('#customN').value=['10','20','50','all'].includes(String(S.count))?'':S.count;
+  document.querySelectorAll('#dir .dr').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.d===S.dir)));
+  const K2R=S.dir==='k2r';
+  $('#modeNote').textContent=S.mode==='cards'?(K2R?'See the hiragana, think of the romaji, flip to check, then mark it “Got it” or “Again”.':'See the romaji, think of the hiragana, flip to check, then mark it “Got it” or “Again”.'):(K2R?'Read the hiragana word and type it in romaji. Timed and scored.':'Read the romaji and write the word in hiragana. Timed and scored.');
+  const sz=roundSize(),go=$('#go');go.disabled=!n;go.textContent=startLabel(sz,n);
+  const pb=getPB();
+  $('#pbLine').textContent=n?(pb?`Personal best for these rows: ${pb.acc}% · ${fmt(pb.avg)} average (${pb.n} questions)`:(sz>n?'Fewer words than questions, so some will repeat.':'')):'';
+}
+$('#groups').addEventListener('click',e=>{const c=e.target.closest('[data-row]'),g=e.target.closest('[data-grp]');
+  if(c){const id=c.dataset.row;S.rows=S.rows.includes(id)?S.rows.filter(x=>x!==id):[...S.rows,id]}
+  else if(g){const ids=ROWS.filter(r=>r.g===g.dataset.grp).map(r=>r.id);const all=ids.every(id=>S.rows.includes(id));S.rows=all?S.rows.filter(x=>!ids.includes(x)):[...new Set([...S.rows,...ids])]}
+  else return;save();renderGroups()});
+$('#allRows').onclick=()=>{const all=ROWS.every(r=>S.rows.includes(r.id));S.rows=all?[]:ROWS.map(r=>r.id);save();renderGroups()};
+$('#counts').addEventListener('click',e=>{const b=e.target.closest('.seg');if(!b)return;S.count=b.dataset.c==='all'?'all':+b.dataset.c;save();renderGroups()});
+$('#customN').addEventListener('input',e=>{const v=parseInt(e.target.value,10);if(v>0){S.count=Math.min(500,v);save();
+  document.querySelectorAll('#counts .seg').forEach(b=>b.setAttribute('aria-pressed','false'));const n=pool().length;if(n)$('#go').textContent=startLabel(roundSize(),n)}});
+$('#customN').addEventListener('blur',renderGroups);
+$('#dir').addEventListener('click',e=>{const b=e.target.closest('.dr');if(!b)return;S.dir=S.cdir=b.dataset.d;save();renderGroups()});
+{const T={write:['Write words','Write words in hiragana.'],read:['Read words','Read hiragana words.'],cards:['Word flashcards','Hiragana word flashcards.']}[PAGE];
+  document.title='Hiragana · '+T[0];$('#h1').textContent=T[0];$('#lead').textContent=T[1];
+  document.querySelector(`.nav a[href="words.html?m=${PAGE}"]`).setAttribute('aria-current','page');
+  $('#dirBox').hidden=PAGE!=='cards';
+  if(PAGE!=='write')['#optPad','#optMix'].forEach(id=>$(id).closest('label').style.display='none')}
+$('#style').addEventListener('click',e=>{const b=e.target.closest('.sty');if(!b)return;S.style=b.dataset.s;save();renderGroups()});
+[['#optHint','hint'],['#optPad','pad'],['#optMix','mix'],['#optSound','sound']].forEach(([id,k])=>{const el=$(id);el.checked=!!S[k];el.onchange=()=>{S[k]=el.checked;save();syncSnd()}});
+function syncSnd(){$('#snd').setAttribute('aria-pressed',String(S.sound));$('#optSound').checked=S.sound}
+
+/* ---------- kana keys ---------- */
+function buildPad(){const pad=$('#pad');if(!S.pad||isK2R()){pad.innerHTML='';return}
+  const groups=[],have=new Set(),add=(arr)=>{const g=arr.filter(c=>!have.has(c));g.forEach(c=>have.add(c));if(g.length)groups.push(g)};
+  ROWS.filter(r=>(r.g==='basic'||r.g==='voiced')&&S.rows.includes(r.id)).forEach(r=>add(r.list.map(i=>i.k).filter(k=>k!=='を')));
+  const combo=ROWS.filter(r=>r.g==='combo'&&S.rows.includes(r.id));
+  if(combo.length)add(combo.map(r=>r.list[0].k[0]));
+  const smalls=[];if(combo.length)smalls.push('ゃ','ゅ','ょ');if(S.rows.includes('tsu'))smalls.push('っ');
+  let keys=groups;
+  if(S.mix)keys=[shuffle(groups.flat())];
+  const key=c=>`<button type="button" class="k${'ゃゅょっ'.includes(c)?' sm':''}" data-k="${c}">${c}</button>`;
+  pad.className='pad'+(S.mix?' mix':'');
+  pad.innerHTML=keys.map(g=>`<div class="g">${g.map(key).join('')}</div>`).join('')+
+    `<div class="g">${smalls.map(key).join('')}<button type="button" class="k fn" data-fn="bs" aria-label="Backspace">⌫ Delete</button><button type="button" class="k fn" data-fn="ok" aria-label="Submit">Enter ↵</button></div>`;
+}
+$('#pad').addEventListener('pointerdown',e=>{if(e.target.closest('.k'))e.preventDefault()});
+$('#pad').addEventListener('click',e=>{const b=e.target.closest('.k');if(!b)return;const inp=$('#inp');
+  if(b.dataset.fn==='ok'){$('#f').requestSubmit();return}
+  if(b.dataset.fn==='bs')inp.value=[...inp.value].slice(0,-1).join('');else inp.value+=b.dataset.k;
+  onInput()});
+
+/* ---------- game ---------- */
+let G={qs:[],i:0,res:[],state:'idle',t0:null,drill:false,to:0};
+function show(id){['start','game','res','cards'].forEach(s=>$('#'+s).hidden=s!==id);window.scrollTo(0,0)}
+function buildQs(){const p=pool(),n=roundSize();let out=[];
+  while(out.length<n){const s=shuffle(p.slice());if(out.length&&s.length>1&&s[0].k===out[out.length-1].k)[s[0],s[1]]=[s[1],s[0]];out.push(...s)}
+  return out.slice(0,n)}
+function startRound(qs,drill){clearTimeout(G.to);ac();G={qs,i:0,res:[],state:'answer',t0:null,drill,to:0};
+  const inp=$('#inp'),k2r=isK2R();inp.setAttribute('inputmode',k2r?'text':(S.pad?'none':'text'));inp.lang=k2r?'en':'ja';inp.classList.toggle('lat',k2r);
+  inp.setAttribute('aria-label',k2r?'Your answer in romaji':'Your answer in hiragana');
+  $('#keysNote').textContent=k2r?'Type the romaji, then press Enter':(S.pad?'Tap the kana keys, then Enter':'Type with a Japanese keyboard, then press Enter');
+  buildPad();show('game');showQ()}
+function updBar(){const n=G.qs.length;$('#qn').textContent=`${Math.min(G.i+1,n)} / ${n}`;$('#pf').style.width=(G.res.length/n*100)+'%';
+  $('#nok').textContent=G.res.filter(r=>r.ok).length;$('#nng').textContent=G.res.filter(r=>!r.ok).length}
+function drawSheet(text){const ch=[...norm(text)];const cells=ch.length?ch:[''];
+  $('#sheet').innerHTML=cells.map(c=>`<div class="cell${'ゃゅょっャュョッ'.includes(c)&&c?' small':''}${c?'':' empty'}"><span>${esc(c)}</span></div>`).join('')+
+  `<svg class="ring" id="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="2" width="96" height="96" rx="40" ry="48" vector-effect="non-scaling-stroke" pathLength="1400"/></svg>`}
+function showQ(){const q=G.qs[G.i],k2r=isK2R();$('#prompt').textContent=k2r?'':roma(q.k);$('#prompt').hidden=k2r;$('#mean').textContent=S.hint?q.m:'';
+  const inp=$('#inp');inp.value='';inp.placeholder=G.i===0?(k2r?'start typing…':'start writing…'):'';inp.classList.remove('bad');
+  $('#fb').innerHTML='';$('#fb').className='fb';$('#sheet').classList.remove('shake');drawSheet(k2r?q.k:'');
+  G.state='answer';G.t0=G.i===0?null:performance.now();$('#tm').textContent='0.0s';updBar();if(!S.pad||!matchMedia('(pointer:coarse)').matches)inp.focus()}
+function onInput(){if(G.state==='answer'&&G.t0==null&&$('#inp').value)G.t0=performance.now();$('#inp').classList.remove('bad');if(!isK2R())drawSheet($('#inp').value)}
+$('#inp').addEventListener('input',onInput);
+const answerHTML=q=>isK2R()?`<div class="ans" style="font-family:inherit;font-weight:700">${esc(roma(q.k))}</div><div class="ex"><b style="font-family:'Klee One';font-size:18px;color:var(--ink)">${esc(q.k)}</b> · ${esc(q.m)}</div>`:`<div class="ans">${esc(q.k)}</div><div class="ex">${esc(roma(q.k))} · ${esc(q.m)}</div>`;
+function next(){G.i++;if(G.i>=G.qs.length)results();else showQ()}
+$('#f').addEventListener('submit',e=>{e.preventDefault();const inp=$('#inp'),q=G.qs[G.i],raw=inp.value,t=norm(raw),fb=$('#fb');
+  if(G.state==='answer'){const ms=G.t0==null?0:performance.now()-G.t0;const ok=checkAns(q,raw);
+    G.res.push({q,typed:raw.trim(),ok,ms});$('#tm').textContent=(ms/1000).toFixed(1)+'s';
+    if(ok){G.state='done';chime();drawSheet(q.k);const r=$('#ring');requestAnimationFrame(()=>r.classList.add('on'));
+      fb.className='fb ok';fb.innerHTML=answerHTML(q);G.to=setTimeout(next,1100)}
+    else{G.state='retype';buzz();const sh=$('#sheet');sh.classList.remove('shake');void sh.offsetWidth;sh.classList.add('shake');
+      const tip=isK2R()?diagnoseR(q.k,raw):diagnose(q.k,raw);const want=isK2R()?roma(q.k).replace(/'/g,''):q.k;fb.className='fb ng';
+      fb.innerHTML=answerHTML(q)+(tip?`<div class="tip">${esc(tip)}</div>`:'')+`<div class="go">${isK2R()?'Type':'Write'} <b style="font-family:${isK2R()?'inherit':"'Klee One'"}">${esc(want)}</b> and press Enter to continue.</div>`;
+      inp.value='';inp.placeholder=want;inp.classList.add('bad');if(!isK2R())drawSheet('')}
+    updBar()}
+  else if(G.state==='retype'){if(checkAns(q,raw)){G.state='done';inp.classList.remove('bad');G.to=setTimeout(next,250)}
+    else{inp.classList.add('bad');const sh=$('#sheet');sh.classList.remove('shake');void sh.offsetWidth;sh.classList.add('shake')}}
+});
+$('#restart').onclick=()=>startRound(G.qs,G.drill);
+$('#quit').onclick=()=>{clearTimeout(G.to);G.state='idle';renderGroups();show('start')};
+$('#snd').onclick=()=>{S.sound=!S.sound;save();syncSnd();if(S.sound)ac()};
+(function tick(){if(G.state==='answer'&&G.t0!=null)$('#tm').textContent=((performance.now()-G.t0)/1000).toFixed(1)+'s';requestAnimationFrame(tick)})();
+
+/* ---------- results ---------- */
+function results(){G.state='idle';const R=G.res,n=R.length,ok=R.filter(r=>r.ok);
+  const acc=Math.round(ok.length/n*100),avgC=mean(ok.map(r=>r.ms)),avgA=mean(R.map(r=>r.ms));
+  const fast=(ok.length?ok:R).reduce((a,b)=>b.ms<a.ms?b:a);
+  $('#resTitle').textContent=acc===100?'Perfect round':acc>=80?'Nicely done':'Round complete';
+  $('#resSub').textContent=`${ok.length} of ${n} correct${G.drill?' · drill round':''}`;
+  $('#stats').innerHTML=[['hero',acc+'%','Accuracy'],['',ok.length?fmt(avgC):'—','Average, correct answers'],['',fmt(avgA),'Average, all answers'],['',fmt(fast.ms),`Fastest (${esc(fast.q.k)})`]]
+    .map(([c,v,l])=>`<div class="stat ${c}"><b>${v}</b><span>${l}</span></div>`).join('');
+  let box='';
+  if(!G.drill&&ok.length){const pb=getPB();const better=!pb||acc>pb.acc||(acc===pb.acc&&avgC<pb.avg);
+    if(better){setPB({acc,avg:Math.round(avgC),n,date:new Date().toISOString().slice(0,10)});
+      box=`<div class="pb new"><b>New personal best for these rows!</b> ${acc}% · ${fmt(avgC)} average${pb?` (was ${pb.acc}% · ${fmt(pb.avg)})`:''}</div>`}
+    else box=`<div class="pb">Personal best for these rows: <b>${pb.acc}% · ${fmt(pb.avg)}</b> average, set ${esc(pb.date||'')}</div>`}
+  else if(G.drill)box='<div class="pb">Drill rounds don’t count toward your personal best.</div>';
+  $('#pbBox').innerHTML=box;
+  $('#byRow').innerHTML='<thead><tr><th>Word type</th><th class="n">Correct</th><th class="n">Average time</th></tr></thead><tbody>'+
+    CATS.filter(c=>R.some(x=>x.q.c===c)).map(c=>{const xs=R.filter(x=>x.q.c===c),k=xs.filter(x=>x.ok).length;
+      return `<tr><td>${c}</td><td class="n">${k} / ${xs.length}</td><td class="n">${fmt(mean(xs.map(x=>x.ms)))}</td></tr>`}).join('')+'</tbody>';
+  const k2r=isK2R();
+  const line=(r,i)=>`<tr><td class="n">${i}</td>${k2r?`<td class="k2">${esc(r.q.k)}</td><td>${esc(roma(r.q.k))}</td>`:`<td>${esc(roma(r.q.k))}</td><td class="k2">${esc(r.q.k)}</td>`}<td class="${r.ok?'typed':'typed-bad'}">${r.typed?esc(r.typed):'<i>(empty)</i>'}</td><td class="n">${fmt(r.ms)}</td><td class="${r.ok?'y':'x'}">${r.ok?'✓':'✗'}</td></tr>`;
+  const head=`<thead><tr><th class="n">#</th><th>Shown</th><th>Answer</th><th>You ${k2r?'typed':'wrote'}</th><th class="n">Time</th><th></th></tr></thead>`;
+  $('#slow').innerHTML=head+'<tbody>'+R.map((r,i)=>({r,i})).sort((a,b)=>b.r.ms-a.r.ms).slice(0,5).map(({r,i})=>line(r,i+1)).join('')+'</tbody>';
+  $('#all').innerHTML=head+'<tbody>'+R.map((r,i)=>line(r,i+1)).join('')+'</tbody>';
+  $('#bDrill').disabled=!drillQs().length;show('res')}
+function drillQs(){const R=G.res,ok=R.filter(r=>r.ok),avg=mean(ok.map(r=>r.ms));
+  const slow=ok.slice().sort((a,b)=>b.ms-a.ms).filter((r,i)=>i<3||r.ms>avg*1.4).filter(r=>r.ms>avg);
+  const seen=new Set(),out=[];[...R.filter(r=>!r.ok),...slow].forEach(r=>{if(!seen.has(r.q.k)){seen.add(r.q.k);out.push(r.q)}});return shuffle(out)}
+$('#bAgain').onclick=()=>startRound(buildQs(),false);
+$('#bDrill').onclick=()=>{const d=drillQs();if(d.length)startRound(d,true)};
+$('#bRedo').onclick=()=>startRound(G.qs,G.drill);
+$('#bSet').onclick=()=>{renderGroups();show('start')};
+$('#go').onclick=begin;
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('#start').hidden&&!e.target.closest('button')&&pool().length){e.preventDefault();begin()}});
+
+/* ---------- flashcards ---------- */
+let C={deck:[],i:0,marks:[],flip:false};
+function startCards(deck){ac();C={deck,i:0,marks:[],flip:false};$('#cstage').hidden=false;$('#cdone').hidden=true;show('cards');showCard()}
+function cardBar(){const n=C.deck.length;$('#cn').textContent=`${Math.min(C.i+1,n)} / ${n}`;
+  $('#cpf').style.width=(C.marks.filter(Boolean).length/n*100)+'%';
+  $('#cok').textContent=C.marks.filter(m=>m==='ok').length;$('#cng').textContent=C.marks.filter(m=>m==='again').length}
+function showCard(){const q=C.deck[C.i],fc=$('#fc');
+  fc.classList.add('nt');fc.classList.remove('flip');C.flip=false;
+  const k2r=isK2R(),fr=$('#fcR'),bk=$('#fcK');
+  fr.textContent=k2r?q.k:roma(q.k);bk.textContent=k2r?roma(q.k):q.k;
+  fr.style.fontFamily=k2r?"'Klee One',serif":'';bk.style.fontFamily=k2r?"'Zen Kaku Gothic New',system-ui,sans-serif":'';bk.style.fontWeight=k2r?'700':'';
+  $('#lblF').textContent=k2r?'Hiragana':'Romaji';$('#lblB').textContent=k2r?'Romaji':'Hiragana';
+  $('#fcM1').textContent=S.hint?q.m:'';$('#fcM2').textContent=`${k2r?q.k:roma(q.k)} · ${q.m}`;
+  void fc.offsetWidth;fc.classList.remove('nt');
+  const m=C.marks[C.i];$('#fcMark').textContent=m?(m==='ok'?'You marked this one “Got it”.':'You marked this one “Again”.'):'';
+  cardBtns();cardBar();fc.focus({preventScroll:true})}
+function cardBtns(){const prev=`<button class="btn" id="fcPrev" ${C.i?'':'disabled'} aria-label="Previous card">←</button>`;
+  $('#fcBtns').innerHTML=C.flip?prev+'<button class="btn again" id="fcAgain">Again</button><button class="btn got" id="fcGot">Got it</button>'
+    :prev+'<button class="btn flipb" id="fcFlip">Flip</button>'}
+function flipCard(){C.flip=!C.flip;$('#fc').classList.toggle('flip',C.flip);cardBtns()}
+function grade(m){if(!C.flip)return;C.marks[C.i]=m;if(m==='ok')chime();
+  if(C.i<C.deck.length-1){C.i++;showCard()}else cardsDone()}
+function prevCard(){if(C.i>0){C.i--;showCard()}}
+function cardsDone(){cardBar();const n=C.deck.length,ok=C.marks.filter(m=>m==='ok').length,again=C.deck.filter((q,i)=>C.marks[i]!=='ok');
+  $('#cdT').textContent=ok===n?'You knew every card':`You knew ${ok} of ${n}`;
+  $('#cdS').textContent=again.length?`${again.length} card${again.length>1?'s':''} to review: ${again.map(q=>q.k).join('、')}`:'Nothing left to review. Try the writing game to practise writing them.';
+  $('#cdAgain').disabled=!again.length;C.again=again;$('#cstage').hidden=true;$('#cdone').hidden=false}
+$('#fc').onclick=flipCard;
+$('#fcBtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='fcFlip')flipCard();else if(b.id==='fcAgain')grade('again');else if(b.id==='fcGot')grade('ok');else if(b.id==='fcPrev')prevCard()});
+$('#cshuf').onclick=()=>startCards(shuffle(C.deck.slice()));
+$('#cquit').onclick=()=>{renderGroups();show('start')};
+$('#cdAgain').onclick=()=>{if(C.again&&C.again.length)startCards(shuffle(C.again.slice()))};
+$('#cdNew').onclick=()=>startCards(buildQs());
+$('#cdGame').onclick=()=>startRound(shuffle(C.deck.slice()),false);
+$('#cdSet').onclick=()=>{renderGroups();show('start')};
+document.addEventListener('keydown',e=>{if(e.defaultPrevented||$('#cards').hidden||!$('#cdone').hidden||e.metaKey||e.ctrlKey||e.altKey)return;
+  const k=e.key;
+  if(k===' '||(k==='Enter'&&!C.flip)){e.preventDefault();flipCard();return}
+  if(C.flip&&(k==='1'||k==='ArrowLeft')){e.preventDefault();grade('again')}
+  else if(C.flip&&(k==='2'||k==='ArrowRight'||k==='Enter')){e.preventDefault();grade('ok')}
+  else if(k==='Backspace'){e.preventDefault();prevCard()}});
+syncSnd();renderGroups();
+}
+</script>
+</body>
+</html>

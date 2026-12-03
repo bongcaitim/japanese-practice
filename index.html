@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hiragana Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Home page for the two hiragana games. Same palette and type as the games:
+   white paper, indigo (ai) ink, vermilion accent; Klee One for kana, Zen Kaku Gothic New for UI. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10131c);--ink:light-dark(#1b1f2a,#e8eaf2);--mute:light-dark(#5d6475,#9aa1b4);
+--ai:light-dark(#24418f,#8fa8ff);--aiSoft:light-dark(#e9edf8,#1c2440);--verm:light-dark(#d6402b,#ff7a5c);
+--line:light-dark(#e3e5ec,#262b3a);--panel:light-dark(#f7f8fb,#161a26);--grid:light-dark(#e7a497,#5a3a35);--on:light-dark(#fff,#0d1222)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+.top{background:var(--ai);color:var(--on)}
+.top .w{display:flex;align-items:center;gap:12px;padding:14px max(5vw,16px);max-width:900px;margin:auto}
+.top h1{font-size:20px;margin:0;font-weight:700;flex:1}
+.logo{font-family:"Klee One";font-size:26px;width:40px;height:40px;display:grid;place-items:center;border:2px solid currentColor;border-radius:8px;line-height:1}
+.nav{display:flex;gap:4px;flex-wrap:wrap}.nav a{color:inherit;text-decoration:none;padding:6px 10px;border-radius:8px;font-size:14px;font-weight:500;opacity:.85}.nav a:hover{opacity:1;background:rgba(255,255,255,.14)}.nav a[aria-current=page]{opacity:1;background:rgba(255,255,255,.2)}
+main{max-width:900px;margin:auto;padding:32px max(5vw,16px) 64px}
+.lead{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 28px;max-width:60ch}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.game{display:flex;flex-direction:column;gap:14px;text-decoration:none;color:inherit;border:1.5px solid var(--line);border-radius:18px;padding:20px;background:var(--bg);transition:border-color .2s,transform .2s}
+.game:hover{border-color:var(--ai);transform:translateY(-2px)}
+.sheet{display:flex}
+.cell{width:64px;height:64px;border:2px solid var(--grid);margin-left:-2px;position:relative;display:grid;place-items:center;font-family:"Klee One",serif;font-size:42px;line-height:1}
+.cell:first-child{margin-left:0}
+.cell::before,.cell::after{content:"";position:absolute;border:0 dashed var(--grid);opacity:.7}
+.cell::before{left:50%;top:0;bottom:0;border-left-width:1px}.cell::after{top:50%;left:0;right:0;border-top-width:1px}
+.cell span{position:relative;z-index:1}
+.arrow{color:var(--mute);font-size:15px;display:flex;align-items:center;gap:10px}
+.arrow b{font-size:22px;color:var(--ink)}
+.game h2{margin:0;font-size:22px}
+.game p{margin:0;color:var(--mute)}
+.game ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
+.go{margin-top:auto;align-self:flex-start;background:var(--verm);color:#fff;border-radius:12px;padding:10px 18px;font-weight:700}
+.foot{margin-top:28px;color:var(--mute);font-size:14px}
+@media (prefers-reduced-motion:reduce){.game{transition:none}.game:hover{transform:none}}
+@media(max-width:600px){.games{grid-template-columns:1fr}.top .w{flex-wrap:wrap}.nav{width:100%}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w"><span class="logo" aria-hidden="true">ひ</span><h1>Hiragana practice</h1><nav class="nav" aria-label="Site"><a href="index.html" aria-current="page">Home</a><a href="kana.html">Kana typing</a><a href="words.html?m=write">Write words</a><a href="words.html?m=read">Read words</a><a href="words.html?m=cards">Word flashcards</a></nav></div></header>
+<main>
+  <p class="lead">Four ways to learn hiragana.</p>
+  <p class="sub">Start with single kana, then move on to real words. Every game lets you choose which rows to practise and remember your settings and personal bests in this browser.</p>
+  <div class="games">
+    <a class="game" href="kana.html">
+      <div class="arrow"><div class="sheet"><div class="cell"><span>し</span></div></div><span>→</span><b>shi</b></div>
+      <h2>Kana typing</h2>
+      <p>See one hiragana, type how it sounds.</p>
+      <ul><li>Basic rows, dakuten and combinations</li><li>Hints for look-alike kana</li><li>Hepburn or Kunrei spelling</li></ul>
+      <span class="go">Play</span>
+    </a>
+    <a class="game" href="words.html?m=write">
+      <div class="arrow"><b>inu</b><span>→</span><div class="sheet"><div class="cell"><span>い</span></div><div class="cell"><span>ぬ</span></div></div></div>
+      <h2>Write words</h2>
+      <p>See a word in romaji, write it in hiragana.</p>
+      <ul><li>Real words from the rows you know</li><li>On-screen kana keys or a Japanese keyboard</li></ul>
+      <span class="go">Play</span>
+    </a>
+    <a class="game" href="words.html?m=read">
+      <div class="arrow"><div class="sheet"><div class="cell"><span>ね</span></div><div class="cell"><span>こ</span></div></div><span>→</span><b>neko</b></div>
+      <h2>Read words</h2>
+      <p>See a word in hiragana, type how it reads.</p>
+      <ul><li>Real words from the rows you know</li><li>Hepburn or Kunrei spelling</li></ul>
+      <span class="go">Play</span>
+    </a>
+    <a class="game" href="words.html?m=cards">
+      <div class="arrow"><b>sora</b><span>⇄</span><div class="sheet"><div class="cell"><span>そ</span></div><div class="cell"><span>ら</span></div></div></div>
+      <h2>Word flashcards</h2>
+      <p>Flip cards, mark “Got it” or “Again”.</p>
+      <ul><li>Either direction</li><li>Review the cards you missed</li></ul>
+      <span class="go">Play</span>
+    </a>
+  </div>
+  <p class="foot">Progress is saved in your browser only.</p>
+</main>
+</body>
+</html>
