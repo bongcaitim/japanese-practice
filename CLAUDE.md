@@ -1,14 +1,14 @@
-# Hiragana Practice
+# Kana Practice
 
-A small static website with two hiragana learning games. No framework, no build step, no backend.
+A small static website for learning hiragana and katakana. No framework, no build step, no backend.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `index.html` | Home page linking both games |
-| `kana.html` | **Kana typing**: one hiragana is shown, the learner types its romaji |
-| `words.html` | Three word games in one file, picked by URL: `?m=write` **Write words** (romaji → hiragana, on-screen kana keys or a Japanese keyboard; the default), `?m=read` **Read words** (hiragana → romaji), `?m=cards` **Word flashcards** (either direction, saved as `cdir`). Real words made only from the selected rows. Each has its own nav entry and home card |
+| `index.html` | Home page: pick a script (step 1), then a game (steps 2 and 3) |
+| `kana.html` | **Kana typing**: one kana is shown, the learner types its romaji |
+| `words.html` | Three word games in one file, picked by URL: `?m=write` **Write words** (romaji → kana, on-screen kana keys, a Japanese keyboard or handwriting; the default), `?m=read` **Read words** (kana → romaji), `?m=cards` **Word flashcards** (either direction, saved as `cdir`). Real words made only from the selected rows. Each has its own nav entry and home card |
 | `tools/check.mjs` | Syntax check for the inline scripts (`node tools/check.mjs`) |
 
 Each page is one self-contained HTML file: its CSS is in `<style>`, its JavaScript is in one `<script>` at the end of `<body>`, wrapped in `{ }`. Keep it that way unless asked to split things up. The only external resource is Google Fonts (Klee One for kana, Zen Kaku Gothic New for UI text).
@@ -27,21 +27,29 @@ python -m http.server 8000
 
 - Colours are CSS variables in `:root` using `light-dark()`: white paper, indigo `--ai`, vermilion `--verm`, practice-grid `--grid`. Dark mode follows the system and `data-theme` on `<html>`.
 - Kana are always set in **Klee One** (textbook stroke shapes). UI text uses Zen Kaku Gothic New.
-- The header (`.top`) carries the same `<nav class="nav">` on every page. When adding a page, add it to the nav in **all** pages and mark the current one with `aria-current="page"`.
+- The header (`.top`) carries the same `<nav class="nav">` on every page. When adding a page, add it to the nav in **all** pages and mark the current one with `aria-current="page"`. Each link has a long label (`.lg`) and a short phone label (`.sm`) so the nav stays on one line below 600px.
 - Correct answers get the vermilion "maru" circle and a chime; wrong answers shake and must be retyped before continuing.
 - Works on phones: 44px tap targets, layouts stack below 600px, nothing may widen a 360px screen.
 - Respect `prefers-reduced-motion`.
 
 ## Data and logic
 
-- **Kana rows** are defined in the `ROWS` array in each game (basic rows, dakuten rows, yōon combination rows; `words.html` also has an "extra" row for small っ).
+- **Scripts**: the site-wide choice is `localStorage` key `kanaScript` (`hira`, `kata` or `both`), set on the home page or any game's settings. Rows and kana are stored **in hiragana**; katakana is derived with `toKata()`, and every lookup (`ALL`, `ALT`, `KUN`, `DAKU`…) uses the hiragana form (`toHira()`, or `q.h` in kana.html).
+- **Kana rows** are defined in the `ROWS` array in each game (basic rows, dakuten rows, yōon combination rows, and the katakana-only "foreign sounds" row ふぁ/てぃ/しぇ… marked `kata:1`; `words.html` also has "extra" rows for small っ and the katakana long-vowel bar ー). Rows marked `kata:1` are hidden when the script is hiragana (`visRows()`).
 - **Spelling styles**: Hepburn (default) or Kunrei. Alternatives live in `ALT` (kana.html) and `KUN` (words.html). を accepts wo/o and ん accepts n/nn in both games.
-- **Word list**: `WORDS_RAW` in `words.html`, format `kana|English meaning;` separated by semicolons. A word is only offered when every kana unit in it belongs to a selected row (see `units()` and `pool()`). Romaji is generated from the kana by `roma()`, so never store romaji by hand. Check new words are real, common Japanese written in hiragana.
+- **Word lists**: `WORDS_RAW` (hiragana) and `KATA_RAW` (katakana, mostly loanwords) in `words.html`, format `kana|English meaning;` separated by semicolons. A word is only offered when every kana unit in it belongs to a selected row (see `units()` and `pool()`). Romaji is generated from the kana by `roma()`, so never store romaji by hand. ー is romanised by repeating the vowel (コーヒー → koohii; ko-hi- and kōhī are also accepted). Check new words are real, common Japanese in the usual script. Avoid words where は/へ/を are particles (the romaji would be wrong).
 - **Mistake hints**: `diagnose()` in both games (and `diagnoseR()` for hiragana → romaji in words.html). Look-alike kana tips are in `LOOK`.
 - **Saved data** is in `localStorage` (always wrapped in try/catch):
   - kana.html: `hiraganaTyping.v1` (settings), `hiraganaTyping.pb.*` (personal bests per row selection)
   - words.html: `hiraganaWords.v1` (settings), `hiraganaWords.pb.*`
+  - all pages: `kanaScript`. Personal-best keys get a `.kata` or `.both` suffix for those scripts (hiragana keys are unchanged).
   If you change the shape of saved settings, keep old saved values working (merge with defaults, as the code does now).
+- **Typing box** (words.html), kept steady for phone keyboards and handwriting input:
+  - The squares are one fixed-height row (`.sheet`, `--n` squares, at least 8 when writing). It must never wrap or change height while typing, or the input below jumps.
+  - The input text is left-aligned so earlier characters don't shift as new ones arrive.
+  - While an IME or handwriting candidate is composing, the answer is not checked, Enter does not submit, and the box is not cleared (`comp`, `pend`, `advance()`).
+  - When writing, an exact match is accepted without Enter. Wrong answers still need Enter.
+  - With on-screen keys, `.fb` reserves room for a tip so the keys don't move.
 - **Sound** uses the Web Audio API and is unlocked on any tap or key press (browsers block audio until then). Don't remove `unlock()`.
 
 ## Before finishing a change

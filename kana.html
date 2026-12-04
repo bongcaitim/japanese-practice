@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hiragana Typing Practice</title>
+<title>Kana typing · Kana practice</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -26,7 +26,7 @@ button{cursor:pointer}
 .top{background:var(--ai);color:light-dark(#fff,#0d1222)}
 .top .w{display:flex;align-items:center;gap:12px;padding:14px max(5vw,16px);max-width:900px;margin:auto}
 .top h1{font-size:20px;margin:0;font-weight:700;flex:1}
-.logo{font-family:"Klee One";font-size:26px;width:40px;height:40px;display:grid;place-items:center;border:2px solid currentColor;border-radius:8px;line-height:1}
+.logo{font-family:"Klee One";font-size:20px;height:40px;padding:0 6px;display:grid;place-items:center;border:2px solid currentColor;border-radius:8px;line-height:1}
 main{max-width:900px;margin:auto;padding:24px max(5vw,16px) 64px}
 h2{font-size:17px;margin:28px 0 10px}
 .lead{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:8px 0 6px;text-wrap:balance}
@@ -42,6 +42,8 @@ h2{font-size:17px;margin:28px 0 10px}
 .pill[aria-pressed=true]{background:var(--ai);border-color:var(--ai);color:light-dark(#fff,#0d1222)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .sty{padding:0 14px}
+.kj{font-family:"Klee One";font-weight:600;font-size:20px}
+#groups.both .chips{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
 .seg{min-width:64px;min-height:44px;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;font-weight:500}
 .seg[aria-pressed=true]{background:var(--ai);border-color:var(--ai);color:light-dark(#fff,#0d1222)}
 .num{width:110px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);font-size:16px}
@@ -80,7 +82,7 @@ h2{font-size:17px;margin:28px 0 10px}
 .formtag{min-height:28px;margin-top:2px}
 .formtag span{display:inline-block;background:var(--aiSoft);color:var(--ai);border-radius:99px;padding:2px 12px;font-size:14px;font-weight:500}
 #f{display:flex;gap:8px;width:min(420px,100%);margin-top:8px}
-#inp{flex:1;min-height:60px;font-size:28px;text-align:center;border:2px solid var(--line);border-radius:14px;background:var(--panel);padding:0 12px;letter-spacing:.04em}
+#inp{flex:1;min-height:60px;font-size:28px;text-align:left;border:2px solid var(--line);border-radius:14px;background:var(--panel);padding:0 12px;letter-spacing:.04em}
 #inp:focus{border-color:var(--ai);outline:none}
 #inp.bad{border-color:var(--verm)}
 #f button{width:60px;border:0;border-radius:14px;background:var(--ai);color:light-dark(#fff,#0d1222);font-size:22px}
@@ -115,17 +117,22 @@ td.k{font-family:"Klee One";font-size:22px;font-weight:600}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .scroll{overflow-x:auto}
 @media(max-width:600px){.big{grid-template-columns:repeat(2,minmax(0,1fr))}.btns{grid-template-columns:1fr}table{font-size:14px}th,td{padding:7px 4px}#inp{font-size:24px}}
-.nav{display:flex;gap:4px;flex-wrap:wrap}.nav a{color:inherit;text-decoration:none;padding:6px 10px;border-radius:8px;font-size:14px;font-weight:500;opacity:.85}.nav a:hover{opacity:1;background:rgba(255,255,255,.14)}.nav a[aria-current=page]{opacity:1;background:rgba(255,255,255,.2)}
-@media(max-width:600px){.top .w{flex-wrap:wrap}.nav{width:100%}}
+.nav{display:flex;gap:4px;flex-wrap:wrap}.nav a{color:inherit;text-decoration:none;padding:6px 10px;border-radius:8px;font-size:14px;font-weight:500;opacity:.85}.nav a:hover{opacity:1;background:rgba(255,255,255,.14)}.nav a[aria-current=page]{opacity:1;background:rgba(255,255,255,.2)}.nav .sm{display:none}
+@media(max-width:600px){.top .w{flex-wrap:wrap;padding:10px 16px;gap:6px 12px}.logo{height:34px}.top h1{font-size:18px}.nav{width:100%;margin:0 -6px}.nav a{padding:6px 8px}.nav .lg{display:none}.nav .sm{display:inline}}
 </style>
 </head>
 <body>
-<header class="top"><div class="w"><span class="logo" aria-hidden="true">ひ</span><h1>Hiragana typing practice</h1><nav class="nav" aria-label="Site"><a href="index.html">Home</a><a href="kana.html" aria-current="page">Kana typing</a><a href="words.html?m=write">Write words</a><a href="words.html?m=read">Read words</a><a href="words.html?m=cards">Word flashcards</a></nav></div></header>
+<header class="top"><div class="w"><span class="logo" aria-hidden="true">あア</span><h1>Kana typing</h1><nav class="nav" aria-label="Site"><a href="index.html">Home</a><a href="kana.html" aria-current="page"><span class="lg">Kana typing</span><span class="sm">Kana</span></a><a href="words.html?m=write"><span class="lg">Write words</span><span class="sm">Write</span></a><a href="words.html?m=read"><span class="lg">Read words</span><span class="sm">Read</span></a><a href="words.html?m=cards"><span class="lg">Word flashcards</span><span class="sm">Cards</span></a></nav></div></header>
 <main>
 
 <section id="start">
-  <p class="lead">See the hiragana, type how it sounds.</p>
+  <p class="lead" id="lead">See a kana, type how it sounds.</p>
   <p class="sub">Pick one or more rows, choose a round length, then press Start (or Enter).</p>
+
+  <h2>Script</h2>
+  <div class="row" id="script">
+    <button class="seg sty scr" data-s="hira"><span class="kj">あ</span> Hiragana</button><button class="seg sty scr" data-s="kata"><span class="kj">ア</span> Katakana</button><button class="seg sty scr" data-s="both">Both</button>
+  </div>
 
   <h2>Rows to practise</h2>
   <div class="row"><button class="pill" id="allRows" aria-pressed="false">All rows</button><span class="note" id="poolInfo" style="margin:0"></span></div>
@@ -202,6 +209,7 @@ td.k{font-family:"Klee One";font-size:22px;font-weight:600}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toKata=s=>s.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60));
 
 /* ---------- data: kana|romaji|example|example romaji|meaning ---------- */
 const R=(id,g,name,lab,s)=>({id,g,name,lab,list:s.split(';').map(x=>{const[k,r,ex,exr,exm]=x.split('|');return{k,r,ex:ex||'',exr:exr||'',exm:exm||'',row:id}})});
@@ -231,23 +239,31 @@ R('rya','combo','りゃ','ry-','りゃ|rya|りゃくご|ryakugo|abbreviation;り
 R('gya','combo','ぎゃ','gy-','ぎゃ|gya|ぎゃく|gyaku|opposite;ぎゅ|gyu|ぎゅうにく|gyuuniku|beef;ぎょ|gyo|きんぎょ|kingyo|goldfish'),
 R('ja','combo','じゃ','j-','じゃ|ja|じゃま|jama|in the way;じゅ|ju|じゅぎょう|jugyou|class, lesson;じょ|jo|じょせい|josei|woman'),
 R('bya','combo','びゃ','by-','びゃ|bya|さんびゃく|sanbyaku|three hundred;びゅ|byu;びょ|byo|びょうき|byouki|illness'),
-R('pya','combo','ぴゃ','py-','ぴゃ|pya|はっぴゃく|happyaku|eight hundred;ぴゅ|pyu|ぴゅう|pyuu|whoosh;ぴょ|pyo|ぴょんぴょん|pyonpyon|hopping')
+R('pya','combo','ぴゃ','py-','ぴゃ|pya|はっぴゃく|happyaku|eight hundred;ぴゅ|pyu|ぴゅう|pyuu|whoosh;ぴょ|pyo|ぴょんぴょん|pyonpyon|hopping'),
+Object.assign(R('fa','ext','ふぁ','foreign sounds','ふぁ|fa;ふぃ|fi;ふぇ|fe;ふぉ|fo;てぃ|ti;でぃ|di;しぇ|she;じぇ|je;ちぇ|che;うぃ|wi;うぇ|we;うぉ|wo'),{kata:1})
 ];
-const GROUPS=[['basic','Basic rows'],['voiced','Dakuten ゛ and handakuten ゜'],['combo','Combinations (yōon)']];
+const GROUPS=[['basic','Basic rows'],['voiced','Dakuten ゛ and handakuten ゜'],['combo','Combinations (yōon)'],['ext','Foreign sounds (katakana only)']];
 const H='Hepburn',K='Kunrei';
 const ALT={'し':[['shi',H],['si',K]],'ち':[['chi',H],['ti',K]],'つ':[['tsu',H],['tu',K]],'ふ':[['fu',H],['hu',K]],'じ':[['ji',H],['zi',K]],
 'ぢ':[['ji',H],['zi',K]],
 'しゃ':[['sha',H],['sya',K]],'しゅ':[['shu',H],['syu',K]],'しょ':[['sho',H],['syo',K]],'ちゃ':[['cha',H],['tya',K]],'ちゅ':[['chu',H],['tyu',K]],'ちょ':[['cho',H],['tyo',K]],
-'じゃ':[['ja',H],['zya',K]],'じゅ':[['ju',H],['zyu',K]],'じょ':[['jo',H],['zyo',K]]};
+'じゃ':[['ja',H],['zya',K]],'じゅ':[['ju',H],['zyu',K]],'じょ':[['jo',H],['zyo',K]],
+'しぇ':[['she',H],['sye',K]],'じぇ':[['je',H],['zye',K]],'ちぇ':[['che',H],['tye',K]]};
 const EXTRA={'ん':['nn'],'を':['o'],'ぢ':['di'],'づ':['du'],'ちゃ':['cya'],'ちゅ':['cyu'],'ちょ':['cyo'],'じゃ':['jya'],'じゅ':['jyu'],'じょ':['jyo']};
-const ALL={};ROWS.forEach(r=>r.list.forEach(it=>ALL[it.k]=it));
+const ALL={};ROWS.forEach(r=>r.list.forEach(it=>ALL[it.k]={...it,x:!!r.kata}));
 const ROWBY=Object.fromEntries(ROWS.map(r=>[r.id,r]));
 const LOOK=[['ぬ','め','ぬ ends in a small loop; め does not.'],['ね','れ','ね ends in a loop; れ kicks out to the right.'],['ね','わ','ね ends in a loop; わ curves round with no loop.'],
 ['れ','わ','れ kicks out to the right at the end; わ curves round.'],['る','ろ','る has a loop at the bottom; ろ is open.'],['さ','ち','ち looks a bit like a 5, its belly on the right; さ’s curve faces the other way.'],
 ['き','さ','き has two crossbars; さ has one.'],['は','ほ','ほ has a bar across the top; は is open at the top.'],['け','は','は ends in a loop; け has none.'],
 ['い','り','り’s right stroke is long and drops down; い has two short strokes.'],['こ','に','に has a vertical stroke on the left; こ is just two lines.'],
 ['た','な','な ends in a loop; た has two short lines.'],['あ','お','お has a little dot at the top right; あ does not.'],['ま','も','ま’s line goes through two bars and loops; も hooks up to the right.'],
-['く','へ','く points left like <; へ is a roof like ^.'],['め','あ','あ has a crossbar on top; め does not.'],['ぬ','ね','ぬ starts with a slanted stroke; ね starts with a straight vertical line.']];
+['く','へ','く points left like <; へ is a roof like ^.'],['め','あ','あ has a crossbar on top; め does not.'],['ぬ','ね','ぬ starts with a slanted stroke; ね starts with a straight vertical line.'],
+['シ','ツ','シ’s dots sit on the left and its long stroke sweeps up from the bottom; ツ’s dots sit on top and its long stroke sweeps down from the top.'],
+['ソ','ン','ソ’s strokes both come down from the top; ン’s long stroke sweeps up from the bottom.'],['ク','ケ','ケ has a flat bar with a stroke dropping from it; ク’s top curves round and down.'],
+['ク','タ','タ has an extra short stroke inside; ク does not.'],['ワ','ウ','ウ has a short stroke on top; ワ does not.'],['フ','ワ','ワ has a short stroke down the left side; フ does not.'],
+['チ','テ','テ has two flat bars on top; チ’s top stroke slants.'],['ス','ヌ','ヌ has an extra short stroke crossing it; ス does not.'],['コ','ユ','ユ’s bottom bar sticks out past the side; コ’s corners are closed.'],
+['コ','ロ','ロ is a closed box; コ is open on the left.'],['マ','ム','マ is a bar that hooks down; ム is a slanted angle with a dot on the right.'],['ナ','メ','ナ has a flat crossbar; メ is two slanted strokes.'],
+['ヲ','ラ','ヲ has two bars and a long slanting stroke; ラ has a short top bar and a hook.'],['ハ','ル','ル’s right stroke kicks up at the end; ハ’s does not.']];
 const LK={};LOOK.forEach(([a,b,t])=>{LK[a+b]=t;LK[b+a]=t});
 const DAKU={};'かが きぎ くぐ けげ こご さざ しじ すず せぜ そぞ ただ ちぢ つづ てで とど はば ひび ふぶ へべ ほぼ'.split(' ').forEach(p=>DAKU[p[1]]=p[0]);
 const HANDA={};'はぱ ひぴ ふぷ へぺ ほぽ'.split(' ').forEach(p=>HANDA[p[1]]=p[0]);
@@ -259,7 +275,12 @@ let S={rows:['a'],count:20,hint:false,style:'H',sound:true};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)S={...S,...s}}catch(e){}
 S.rows=S.rows.filter(id=>ROWBY[id]);if(S.style!=='K')S.style='H';delete S.any;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const pbKey=()=>'hiraganaTyping.pb.'+S.rows.slice().sort().join(',')+'.'+S.style;
+/* script (hiragana / katakana / both) is shared by every page of the site */
+let SCRIPT='hira';try{SCRIPT=localStorage.getItem('kanaScript')||'hira'}catch(e){}if(!['hira','kata','both'].includes(SCRIPT))SCRIPT='hira';
+const visRows=()=>ROWS.filter(r=>!r.kata||SCRIPT!=='hira');
+const rowTxt=(r,s)=>r.kata||SCRIPT==='kata'?toKata(s):s;
+const rowName=r=>SCRIPT==='both'&&!r.kata?r.name+' '+toKata(r.name):rowTxt(r,r.name);
+const pbKey=()=>'hiraganaTyping.pb.'+visRows().filter(r=>S.rows.includes(r.id)).map(r=>r.id).sort().join(',')+'.'+S.style+(SCRIPT==='hira'?'':'.'+SCRIPT);
 const getPB=()=>{try{return JSON.parse(localStorage.getItem(pbKey())||'null')}catch(e){return null}};
 const setPB=v=>{try{localStorage.setItem(pbKey(),JSON.stringify(v))}catch(e){}};
 
@@ -282,40 +303,43 @@ const buzz=()=>{if(S.sound)tone(196,0,.22,'triangle',.15)};
 const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[\s\-'’`.,·]/g,'');
 const allReadings=k=>[...(ALT[k]?ALT[k].map(a=>a[0]):[ALL[k].r]),...(EXTRA[k]||[])];
 const SI=()=>S.style==='K'?1:0;
-const expected=q=>ALT[q.k]?ALT[q.k][SI()][0]:q.r;
-const accepted=q=>[expected(q),...(EXTRA[q.k]||[])];
+const expected=q=>ALT[q.h]?ALT[q.h][SI()][0]:q.r;
+const accepted=q=>[expected(q),...(EXTRA[q.h]||[])];
 const fmt=ms=>(ms/1000).toFixed(2)+'s';
 const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const rowLabel=q=>{const r=ROWBY[q.row];return `${r.name} row (${r.lab})`};
-const pool=()=>ROWS.filter(r=>S.rows.includes(r.id)).flatMap(r=>r.list);
+const rowLabel=q=>{const r=ROWBY[q.row];return `${q.s==='kata'?toKata(r.name):r.name} row (${r.lab})`};
+const pool=()=>visRows().filter(r=>S.rows.includes(r.id)).flatMap(r=>r.list.flatMap(it=>(r.kata?['kata']:SCRIPT==='both'?['hira','kata']:[SCRIPT]).map(sc=>({...it,h:it.k,k:sc==='kata'?toKata(it.k):it.k,s:sc,x:!!r.kata}))));
 const roundSize=()=>S.count==='all'?pool().length:Math.max(1,Math.min(500,+S.count||20));
 
-function diagnose(q,t,raw){
+function diagnose(q,t,raw){const h=q.h,d=c=>q.s==='kata'?toKata(c):c;
   if(!t)return 'No answer counts as wrong.';
   if(/[぀-ヿ]/.test(raw))return 'Your keyboard seems to be in Japanese mode. Switch to English letters and type the romaji.';
-  if(ALT[q.k]){const a=ALT[q.k].find(a=>a[0]===t);if(a&&a[0]!==expected(q))return `“${t}” is the ${a[1]} spelling. You chose ${ALT[q.k][SI()][1]}, so type ${expected(q)}.`}
-  if(q.k==='は'&&t==='wa')return 'は is read ha. It only sounds like wa when used as the topic particle (わたしは…).';
-  if(q.k==='へ'&&t==='e')return 'へ is read he. It only sounds like e when used as the direction particle (がっこうへ).';
-  if(q.k==='を')return 'を is the object particle: pronounced o, typed wo on a Japanese keyboard.';
-  const c0=q.k[0],rest=q.k.slice(1);
-  if(DAKU[c0]){const base=DAKU[c0]+rest;if(ALL[base]&&allReadings(base).includes(t))return `The two dots ゛ make the sound voiced: ${base} ${ALL[base].r} → ${q.k} ${q.r}.`}
-  if(HANDA[c0]){const base=HANDA[c0]+rest;if(ALL[base]&&allReadings(base).includes(t))return `The small circle ゜ turns h into p: ${base} ${ALL[base].r} → ${q.k} ${q.r}.`;
-    const v=VOICED_OF[HANDA[c0]]+rest;if(ALL[v]&&allReadings(v).includes(t))return `Circle ゜ means p; two dots ゛ mean b. ${q.k} is ${q.r}, ${v} is ${ALL[v].r}.`}
+  if(ALT[h]){const a=ALT[h].find(a=>a[0]===t);if(a&&a[0]!==expected(q))return `“${t}” is the ${a[1]} spelling. You chose ${ALT[h][SI()][1]}, so type ${expected(q)}.`}
+  if(q.s==='hira'&&h==='は'&&t==='wa')return 'は is read ha. It only sounds like wa when used as the topic particle (わたしは…).';
+  if(q.s==='hira'&&h==='へ'&&t==='e')return 'へ is read he. It only sounds like e when used as the direction particle (がっこうへ).';
+  if(h==='を')return q.s==='kata'?'ヲ is read o (typed wo on a Japanese keyboard). It is almost never used in katakana words.':'を is the object particle: pronounced o, typed wo on a Japanese keyboard.';
+  const c0=h[0],rest=h.slice(1);
+  if(DAKU[c0]){const base=DAKU[c0]+rest;if(ALL[base]&&allReadings(base).includes(t))return `The two dots ゛ make the sound voiced: ${d(base)} ${ALL[base].r} → ${q.k} ${q.r}.`}
+  if(HANDA[c0]){const base=HANDA[c0]+rest;if(ALL[base]&&allReadings(base).includes(t))return `The small circle ゜ turns h into p: ${d(base)} ${ALL[base].r} → ${q.k} ${q.r}.`;
+    const v=VOICED_OF[HANDA[c0]]+rest;if(ALL[v]&&allReadings(v).includes(t))return `Circle ゜ means p; two dots ゛ mean b. ${q.k} is ${q.r}, ${d(v)} is ${ALL[v].r}.`}
   if(rest&&'ゃゅょ'.includes(rest)){const big={'ゃ':'ya','ゅ':'yu','ょ':'yo'}[rest];const r0=ALL[c0]?ALL[c0].r:'';
-    if(r0&&(t===r0+big||t===r0+big.slice(1)||t===r0))return `The small ${rest} blends into one syllable: ${c0} + ${rest} = ${q.r}, not ${r0} + ${big}.`}
-  const other=Object.keys(ALL).find(k=>k!==q.k&&allReadings(k).includes(t));
-  if(other){const tip=LK[q.k+other]||'';return `“${t}” is ${other}. This one is ${q.k} (${q.r}).${tip?' '+tip:''}`}
-  if(q.k==='ぢ'||q.k==='づ')return `${q.k} is rare; it sounds the same as ${q.k==='ぢ'?'じ':'ず'} and is mostly used when ${q.k==='ぢ'?'ち':'つ'} gets voiced in compound words.`;
+    if(r0&&(t===r0+big||t===r0+big.slice(1)||t===r0))return `The small ${d(rest)} blends into one syllable: ${d(c0)} + ${d(rest)} = ${q.r}, not ${r0} + ${big}.`}
+  if(rest&&'ぁぃぅぇぉ'.includes(rest)){const big=ALL[String.fromCharCode(rest.charCodeAt(0)+1)].r,r0=ALL[c0]?ALL[c0].r:'';
+    if(r0&&(t===r0+big||t===r0))return `The small ${d(rest)} joins ${d(c0)} into one sound: ${q.k} = ${q.r}.`}
+  const other=Object.keys(ALL).find(k=>k!==h&&(q.s==='kata'||!ALL[k].x)&&allReadings(k).includes(t));
+  if(other){const o=d(other),tip=LK[q.k+o]||'';return `“${t}” is ${o}. This one is ${q.k} (${q.r}).${tip?' '+tip:''}`}
+  if(h==='ぢ'||h==='づ')return `${q.k} is rare; it sounds the same as ${d(h==='ぢ'?'じ':'ず')} and is mostly used when ${d(h==='ぢ'?'ち':'つ')} gets voiced in compound words.`;
   return null;
 }
 
 /* ---------- settings screen ---------- */
 function renderGroups(){
-  $('#groups').innerHTML=GROUPS.map(([g,name])=>{const rs=ROWS.filter(r=>r.g===g);const all=rs.every(r=>S.rows.includes(r.id));
+  $('#groups').innerHTML=GROUPS.map(([g,name])=>{const rs=visRows().filter(r=>r.g===g);if(!rs.length)return '';const all=rs.every(r=>S.rows.includes(r.id));
     return `<div class="grp"><div class="grp-h"><span>${name}</span><button class="pill" data-grp="${g}" aria-pressed="${all}">All</button></div>
-    <div class="chips">${rs.map(r=>`<button class="chip" data-row="${r.id}" aria-pressed="${S.rows.includes(r.id)}"><b>${r.name}</b><small>${r.list.map(i=>i.k).join(' ')}</small></button>`).join('')}</div></div>`}).join('');
-  $('#allRows').setAttribute('aria-pressed',ROWS.every(r=>S.rows.includes(r.id)));
+    <div class="chips">${rs.map(r=>`<button class="chip" data-row="${r.id}" aria-pressed="${S.rows.includes(r.id)}"><b>${rowName(r)}</b><small>${rowTxt(r,r.list.map(i=>i.k).join(' '))}</small></button>`).join('')}</div></div>`}).join('');
+  $('#allRows').setAttribute('aria-pressed',visRows().every(r=>S.rows.includes(r.id)));$('#groups').classList.toggle('both',SCRIPT==='both');
+  document.querySelectorAll('#script .scr').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===SCRIPT)));
   const n=pool().length;$('#poolInfo').textContent=n?`${n} kana selected`:'Choose at least one row';
   document.querySelectorAll('#counts .seg').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c)===String(S.count)));
   document.querySelectorAll('#style .sty').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===S.style)));
@@ -327,9 +351,10 @@ function renderGroups(){
 }
 $('#groups').addEventListener('click',e=>{const c=e.target.closest('[data-row]'),g=e.target.closest('[data-grp]');
   if(c){const id=c.dataset.row;S.rows=S.rows.includes(id)?S.rows.filter(x=>x!==id):[...S.rows,id]}
-  else if(g){const ids=ROWS.filter(r=>r.g===g.dataset.grp).map(r=>r.id);const all=ids.every(id=>S.rows.includes(id));S.rows=all?S.rows.filter(x=>!ids.includes(x)):[...new Set([...S.rows,...ids])]}
+  else if(g){const ids=visRows().filter(r=>r.g===g.dataset.grp).map(r=>r.id);const all=ids.every(id=>S.rows.includes(id));S.rows=all?S.rows.filter(x=>!ids.includes(x)):[...new Set([...S.rows,...ids])]}
   else return;save();renderGroups()});
-$('#allRows').onclick=()=>{const all=ROWS.every(r=>S.rows.includes(r.id));S.rows=all?[]:ROWS.map(r=>r.id);save();renderGroups()};
+$('#allRows').onclick=()=>{const all=visRows().every(r=>S.rows.includes(r.id));S.rows=all?[]:visRows().map(r=>r.id);save();renderGroups()};
+$('#script').addEventListener('click',e=>{const b=e.target.closest('.scr');if(!b)return;SCRIPT=b.dataset.s;try{localStorage.setItem('kanaScript',SCRIPT)}catch(e){}renderGroups()});
 $('#counts').addEventListener('click',e=>{const b=e.target.closest('.seg');if(!b)return;S.count=b.dataset.c==='all'?'all':+b.dataset.c;save();renderGroups()});
 $('#customN').addEventListener('input',e=>{const v=parseInt(e.target.value,10);if(v>0){S.count=Math.min(500,v);save();
   document.querySelectorAll('#counts .seg').forEach(b=>b.setAttribute('aria-pressed','false'));const sz=roundSize();$('#go').textContent=`Start · ${sz} question${sz>1?'s':''}`}});
@@ -356,8 +381,10 @@ function showQ(){const q=G.qs[G.i];const k=$('#kana');k.textContent=q.k;k.classN
   G.state='answer';G.t0=G.i===0?null:performance.now();$('#tm').textContent='0.0s';updBar();inp.focus()}
 function answerHTML(q){
   return `<div class="ans">${esc(q.k)} = ${esc(expected(q))}</div>`+
-  (q.ex?`<div class="ex"><b>${esc(q.ex)}</b> ${esc(q.exr)} · ${esc(q.exm)}</div>`:'')}
+  (q.s==='kata'?(q.x?'':`<div class="ex">Same sound as hiragana <b>${esc(q.h)}</b></div>`):q.ex?`<div class="ex"><b>${esc(q.ex)}</b> ${esc(q.exr)} · ${esc(q.exm)}</div>`:'')}
 function next(){G.i++;if(G.i>=G.qs.length)results();else showQ()}
+// an Enter that only confirms an IME candidate must not submit the answer
+$('#inp').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.isComposing||e.keyCode===229))e.preventDefault()});
 $('#inp').addEventListener('input',()=>{if(G.state==='answer'&&G.t0==null&&$('#inp').value)G.t0=performance.now();$('#inp').classList.remove('bad')});
 $('#f').addEventListener('submit',e=>{e.preventDefault();const inp=$('#inp'),q=G.qs[G.i],raw=inp.value,t=norm(raw),fb=$('#fb');
   if(G.state==='answer'){const ms=G.t0==null?0:performance.now()-G.t0;const ok=accepted(q).includes(t);
@@ -397,7 +424,7 @@ function results(){G.state='idle';const R=G.res,n=R.length,ok=R.filter(r=>r.ok);
   const rows=ROWS.filter(r=>R.some(x=>x.q.row===r.id));
   $('#byRow').innerHTML=`<thead><tr><th>Row</th><th class="n">Correct</th><th class="n">Average time</th></tr></thead><tbody>`+
     rows.map(r=>{const xs=R.filter(x=>x.q.row===r.id),c=xs.filter(x=>x.ok).length;
-      return `<tr><td><span style="font-family:'Klee One';font-size:20px;font-weight:600">${r.name}</span> row</td><td class="n">${c} / ${xs.length}</td><td class="n">${fmt(mean(xs.map(x=>x.ms)))}</td></tr>`}).join('')+'</tbody>';
+      return `<tr><td><span style="font-family:'Klee One';font-size:20px;font-weight:600">${rowName(r)}</span> row</td><td class="n">${c} / ${xs.length}</td><td class="n">${fmt(mean(xs.map(x=>x.ms)))}</td></tr>`}).join('')+'</tbody>';
   const line=(r,i)=>`<tr><td class="n">${i}</td><td class="k">${esc(r.q.k)}</td><td>${esc(expected(r.q))}</td><td class="${r.ok?'':'typed-bad'}">${r.typed?esc(r.typed):'<i>(empty)</i>'}</td><td class="n">${fmt(r.ms)}</td><td class="${r.ok?'y':'x'}">${r.ok?'✓':'✗'}</td></tr>`;
   const head='<thead><tr><th class="n">#</th><th>Kana</th><th>Answer</th><th>You typed</th><th class="n">Time</th><th></th></tr></thead>';
   $('#slow').innerHTML=head+'<tbody>'+R.map((r,i)=>({r,i})).sort((a,b)=>b.r.ms-a.r.ms).slice(0,5).map(({r,i})=>line(r,i+1)).join('')+'</tbody>';

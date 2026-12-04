@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hiragana Practice</title>
+<title>Kana practice: hiragana and katakana</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* Home page for the two hiragana games. Same palette and type as the games:
+/* Home page: pick a script, then a game. Same palette and type as the games:
    white paper, indigo (ai) ink, vermilion accent; Klee One for kana, Zen Kaku Gothic New for UI. */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#10131c);--ink:light-dark(#1b1f2a,#e8eaf2);--mute:light-dark(#5d6475,#9aa1b4);
@@ -17,71 +17,124 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--ai);outline-offset:2px}
 .top{background:var(--ai);color:var(--on)}
 .top .w{display:flex;align-items:center;gap:12px;padding:14px max(5vw,16px);max-width:900px;margin:auto}
 .top h1{font-size:20px;margin:0;font-weight:700;flex:1}
-.logo{font-family:"Klee One";font-size:26px;width:40px;height:40px;display:grid;place-items:center;border:2px solid currentColor;border-radius:8px;line-height:1}
-.nav{display:flex;gap:4px;flex-wrap:wrap}.nav a{color:inherit;text-decoration:none;padding:6px 10px;border-radius:8px;font-size:14px;font-weight:500;opacity:.85}.nav a:hover{opacity:1;background:rgba(255,255,255,.14)}.nav a[aria-current=page]{opacity:1;background:rgba(255,255,255,.2)}
+.logo{font-family:"Klee One";font-size:20px;height:40px;padding:0 6px;display:grid;place-items:center;border:2px solid currentColor;border-radius:8px;line-height:1}
+.nav{display:flex;gap:4px;flex-wrap:wrap}.nav a{color:inherit;text-decoration:none;padding:6px 10px;border-radius:8px;font-size:14px;font-weight:500;opacity:.85}.nav a:hover{opacity:1;background:rgba(255,255,255,.14)}.nav a[aria-current=page]{opacity:1;background:rgba(255,255,255,.2)}.nav .sm{display:none}
 main{max-width:900px;margin:auto;padding:32px max(5vw,16px) 64px}
 .lead{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
-.sub{color:var(--mute);margin:0 0 28px;max-width:60ch}
-.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.game{display:flex;flex-direction:column;gap:14px;text-decoration:none;color:inherit;border:1.5px solid var(--line);border-radius:18px;padding:20px;background:var(--bg);transition:border-color .2s,transform .2s}
+.sub{color:var(--mute);margin:0 0 24px;max-width:62ch}
+.step{display:flex;align-items:center;gap:10px;font-size:17px;margin:30px 0 12px}
+.step i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--ai);color:var(--on);display:grid;place-items:center;font-size:14px;flex:none}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.scr{min-height:64px;border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:8px 12px;display:flex;align-items:center;gap:10px;text-align:left;font-weight:500}
+.scr b{font-family:"Klee One";font-size:30px;font-weight:600;line-height:1}
+.scr small{display:block;color:var(--mute);font-size:13px;font-weight:400}
+.scr[aria-pressed=true]{border-color:var(--ai);background:var(--aiSoft);box-shadow:inset 0 0 0 1px var(--ai)}
+.games{display:grid;gap:16px}
+.games.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.game{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;border:1.5px solid var(--line);border-radius:18px;padding:20px;background:var(--bg);transition:border-color .2s,transform .2s}
 .game:hover{border-color:var(--ai);transform:translateY(-2px)}
+.games.one .game{flex-direction:row;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.games.one .txt{flex:1 1 260px;display:flex;flex-direction:column;gap:8px}
+.demo{display:flex;flex-direction:column;gap:8px}
+.arrow{color:var(--mute);font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.arrow b{font-size:20px;color:var(--ink)}
 .sheet{display:flex}
-.cell{width:64px;height:64px;border:2px solid var(--grid);margin-left:-2px;position:relative;display:grid;place-items:center;font-family:"Klee One",serif;font-size:42px;line-height:1}
+.cell{width:48px;height:48px;border:2px solid var(--grid);margin-left:-2px;position:relative;display:grid;place-items:center;font-family:"Klee One",serif;font-size:32px;line-height:1}
 .cell:first-child{margin-left:0}
 .cell::before,.cell::after{content:"";position:absolute;border:0 dashed var(--grid);opacity:.7}
 .cell::before{left:50%;top:0;bottom:0;border-left-width:1px}.cell::after{top:50%;left:0;right:0;border-top-width:1px}
 .cell span{position:relative;z-index:1}
-.arrow{color:var(--mute);font-size:15px;display:flex;align-items:center;gap:10px}
-.arrow b{font-size:22px;color:var(--ink)}
-.game h2{margin:0;font-size:22px}
+.cell.big{width:72px;height:72px;font-size:50px}
+/* show the examples for the chosen script (both when "Both") */
+[data-script=hira] .k,[data-script=kata] .h{display:none}
+.game h3{margin:0;font-size:21px}
 .game p{margin:0;color:var(--mute)}
 .game ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px}
 .go{margin-top:auto;align-self:flex-start;background:var(--verm);color:#fff;border-radius:12px;padding:10px 18px;font-weight:700}
 .foot{margin-top:28px;color:var(--mute);font-size:14px}
 @media (prefers-reduced-motion:reduce){.game{transition:none}.game:hover{transform:none}}
-@media(max-width:600px){.games{grid-template-columns:1fr}.top .w{flex-wrap:wrap}.nav{width:100%}}
+@media(max-width:760px){.games.three{grid-template-columns:1fr}}
+@media(max-width:600px){.top .w{flex-wrap:wrap;padding:10px 16px;gap:6px 12px}.logo{height:34px}.top h1{font-size:18px}.nav{width:100%;margin:0 -6px}.nav a{padding:6px 8px}.nav .lg{display:none}.nav .sm{display:inline}.pick{grid-template-columns:1fr}.scr{min-height:56px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="w"><span class="logo" aria-hidden="true">ひ</span><h1>Hiragana practice</h1><nav class="nav" aria-label="Site"><a href="index.html" aria-current="page">Home</a><a href="kana.html">Kana typing</a><a href="words.html?m=write">Write words</a><a href="words.html?m=read">Read words</a><a href="words.html?m=cards">Word flashcards</a></nav></div></header>
+<header class="top"><div class="w"><span class="logo" aria-hidden="true">かな</span><h1>Kana practice</h1><nav class="nav" aria-label="Site"><a href="index.html" aria-current="page">Home</a><a href="kana.html"><span class="lg">Kana typing</span><span class="sm">Kana</span></a><a href="words.html?m=write"><span class="lg">Write words</span><span class="sm">Write</span></a><a href="words.html?m=read"><span class="lg">Read words</span><span class="sm">Read</span></a><a href="words.html?m=cards"><span class="lg">Word flashcards</span><span class="sm">Cards</span></a></nav></div></header>
 <main>
-  <p class="lead">Four ways to learn hiragana.</p>
-  <p class="sub">Start with single kana, then move on to real words. Every game lets you choose which rows to practise and remember your settings and personal bests in this browser.</p>
-  <div class="games">
+  <p class="lead">Learn hiragana and katakana.</p>
+  <p class="sub">Choose a script, start with single kana, then move on to real words. Every game lets you pick which rows to practise, and remembers your settings and personal bests in this browser.</p>
+
+  <h2 class="step"><i>1</i>Choose a script</h2>
+  <div class="pick" id="script" role="group" aria-label="Script">
+    <button class="scr" data-s="hira" aria-pressed="false"><b>あ</b><span>Hiragana<small>Native Japanese words</small></span></button>
+    <button class="scr" data-s="kata" aria-pressed="false"><b>ア</b><span>Katakana<small>Loanwords and foreign names</small></span></button>
+    <button class="scr" data-s="both" aria-pressed="false"><b>あア</b><span>Both<small>Mixed together</small></span></button>
+  </div>
+
+  <h2 class="step"><i>2</i>Learn the kana</h2>
+  <div class="games one">
     <a class="game" href="kana.html">
-      <div class="arrow"><div class="sheet"><div class="cell"><span>し</span></div></div><span>→</span><b>shi</b></div>
-      <h2>Kana typing</h2>
-      <p>See one hiragana, type how it sounds.</p>
-      <ul><li>Basic rows, dakuten and combinations</li><li>Hints for look-alike kana</li><li>Hepburn or Kunrei spelling</li></ul>
-      <span class="go">Play</span>
+      <div class="demo">
+        <div class="arrow h"><div class="sheet"><div class="cell big"><span>し</span></div></div><span>→</span><b>shi</b></div>
+        <div class="arrow k"><div class="sheet"><div class="cell big"><span>シ</span></div></div><span>→</span><b>shi</b></div>
+      </div>
+      <div class="txt">
+        <h3>Kana typing</h3>
+        <p>See one kana, type how it sounds. The best place to start.</p>
+        <ul><li>Basic rows, dakuten, combinations and katakana foreign sounds</li><li>Hints for look-alike kana such as シ and ツ</li></ul>
+        <span class="go">Play</span>
+      </div>
     </a>
+  </div>
+
+  <h2 class="step"><i>3</i>Use them in words</h2>
+  <div class="games three">
     <a class="game" href="words.html?m=write">
-      <div class="arrow"><b>inu</b><span>→</span><div class="sheet"><div class="cell"><span>い</span></div><div class="cell"><span>ぬ</span></div></div></div>
-      <h2>Write words</h2>
-      <p>See a word in romaji, write it in hiragana.</p>
-      <ul><li>Real words from the rows you know</li><li>On-screen kana keys or a Japanese keyboard</li></ul>
+      <div class="demo">
+        <div class="arrow h"><b>inu</b><span>→</span><div class="sheet"><div class="cell"><span>い</span></div><div class="cell"><span>ぬ</span></div></div></div>
+        <div class="arrow k"><b>pan</b><span>→</span><div class="sheet"><div class="cell"><span>パ</span></div><div class="cell"><span>ン</span></div></div></div>
+      </div>
+      <h3>Write words</h3>
+      <p>See a word in romaji, write it in kana.</p>
+      <ul><li>On-screen kana keys, a Japanese keyboard or handwriting</li></ul>
       <span class="go">Play</span>
     </a>
     <a class="game" href="words.html?m=read">
-      <div class="arrow"><div class="sheet"><div class="cell"><span>ね</span></div><div class="cell"><span>こ</span></div></div><span>→</span><b>neko</b></div>
-      <h2>Read words</h2>
-      <p>See a word in hiragana, type how it reads.</p>
-      <ul><li>Real words from the rows you know</li><li>Hepburn or Kunrei spelling</li></ul>
+      <div class="demo">
+        <div class="arrow h"><div class="sheet"><div class="cell"><span>ね</span></div><div class="cell"><span>こ</span></div></div><span>→</span><b>neko</b></div>
+        <div class="arrow k"><div class="sheet"><div class="cell"><span>テ</span></div><div class="cell"><span>レ</span></div><div class="cell"><span>ビ</span></div></div><span>→</span><b>terebi</b></div>
+      </div>
+      <h3>Read words</h3>
+      <p>See a word in kana, type how it reads.</p>
+      <ul><li>Hepburn or Kunrei spelling</li></ul>
       <span class="go">Play</span>
     </a>
     <a class="game" href="words.html?m=cards">
-      <div class="arrow"><b>sora</b><span>⇄</span><div class="sheet"><div class="cell"><span>そ</span></div><div class="cell"><span>ら</span></div></div></div>
-      <h2>Word flashcards</h2>
+      <div class="demo">
+        <div class="arrow h"><b>sora</b><span>⇄</span><div class="sheet"><div class="cell"><span>そ</span></div><div class="cell"><span>ら</span></div></div></div>
+        <div class="arrow k"><b>basu</b><span>⇄</span><div class="sheet"><div class="cell"><span>バ</span></div><div class="cell"><span>ス</span></div></div></div>
+      </div>
+      <h3>Word flashcards</h3>
       <p>Flip cards, mark “Got it” or “Again”.</p>
-      <ul><li>Either direction</li><li>Review the cards you missed</li></ul>
+      <ul><li>Either direction, then review your misses</li></ul>
       <span class="go">Play</span>
     </a>
   </div>
   <p class="foot">Progress is saved in your browser only.</p>
 </main>
+<script>
+{
+// the script choice is shared with every game (localStorage 'kanaScript')
+let s='hira';try{s=localStorage.getItem('kanaScript')||'hira'}catch(e){}if(!['hira','kata','both'].includes(s))s='hira';
+const btns=document.querySelectorAll('#script .scr');
+const set=v=>{s=v;document.documentElement.dataset.script=v;btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===v)));try{localStorage.setItem('kanaScript',v)}catch(e){}};
+btns.forEach(b=>b.onclick=()=>set(b.dataset.s));
+set(s);
+}
+</script>
 </body>
 </html>

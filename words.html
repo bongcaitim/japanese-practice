@@ -59,29 +59,36 @@ h2{font-size:17px;margin:28px 0 10px}
 .stage{display:flex;flex-direction:column;align-items:center;padding-top:clamp(16px,4vh,40px)}
 .prompt{font-size:clamp(40px,10vw,64px);font-weight:700;line-height:1.05;letter-spacing:.02em;color:var(--ink);text-align:center;overflow-wrap:anywhere}
 .mean{min-height:26px;color:var(--mute);margin-top:4px;text-align:center}
-.sheet{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:0;margin-top:18px;min-height:76px;padding:0 6px}
-.cell{--s:clamp(54px,13vw,72px);width:var(--s);height:var(--s);border:2px solid var(--grid);margin-left:-2px;position:relative;display:grid;place-items:center;font-family:"Klee One",serif;font-size:calc(var(--s)*.66);line-height:1;background:var(--bg)}
-.cell:first-child{margin-left:0}
+/* One fixed-height row of squares (--n set by JS). It never wraps or changes height while you type, so the input below never moves. */
+.sheet{--h:clamp(48px,13vw,72px);position:relative;display:flex;justify-content:center;align-items:center;margin-top:14px;height:var(--h);width:min(100%,calc(var(--n,8)*var(--h)))}
+.cell{flex:0 0 calc(100% / var(--n,8));max-width:var(--h);aspect-ratio:1;border:2px solid var(--grid);border-left-width:0;position:relative;display:grid;place-items:center;font-family:"Klee One",serif;line-height:1;background:var(--bg);container-type:inline-size}
+.cell:first-child{border-left-width:2px}
 .cell::before,.cell::after{content:"";position:absolute;border:0 dashed var(--grid);opacity:.7}
 .cell::before{left:50%;top:0;bottom:0;border-left-width:1px}.cell::after{top:50%;left:0;right:0;border-top-width:1px}
-.cell span{position:relative;z-index:1}
-.cell.small span{font-size:.62em;transform:translate(-12%,12%)}
+.cell span{position:relative;z-index:1;font-size:calc(var(--h)*.6);font-size:66cqi}
+.cell.small span{font-size:calc(var(--h)*.38);font-size:41cqi;transform:translate(-12%,12%)}
 .cell.empty{opacity:.55}
 .ring{position:absolute;inset:-14px;pointer-events:none;width:calc(100% + 28px);height:calc(100% + 28px);z-index:2}
-.ring rect{fill:none;stroke:var(--verm);stroke-width:4;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400;opacity:.85}
-.ring.on rect{animation:draw .5s ease-out forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
+/* the box is stretched to any width, so stroke dashes can't be sized; reveal the whole circle left to right instead */
+.ring:not(.on){visibility:hidden}
+.ring rect{fill:none;stroke:var(--verm);stroke-width:4;opacity:.85}
+.ring.on{animation:wipe .5s ease-out both}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 .shake{animation:sh .35s}
 @keyframes sh{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
-@media (prefers-reduced-motion:reduce){.ring.on rect{animation:none;stroke-dashoffset:0}.shake{animation:none}.prog i{transition:none}}
+@media (prefers-reduced-motion:reduce){.ring.on{animation:none}.shake{animation:none}.prog i{transition:none}}
 #f{display:flex;gap:8px;width:min(440px,100%);margin-top:16px}
-#inp{flex:1;min-height:58px;font-family:"Klee One",serif;font-size:28px;text-align:center;border:2px solid var(--line);border-radius:14px;background:var(--panel);padding:0 12px}
+#inp{flex:1;min-height:58px;font-family:"Klee One",serif;font-size:28px;text-align:left;border:2px solid var(--line);border-radius:14px;background:var(--panel);padding:0 12px}
 #inp:focus{border-color:var(--ai);outline:none}#inp.lat{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;letter-spacing:.04em}
 #inp.bad{border-color:var(--verm)}
 #inp::placeholder{font-family:"Zen Kaku Gothic New";font-size:16px;color:var(--mute)}
 #f button{width:60px;border:0;border-radius:14px;background:var(--ai);color:var(--on);font-size:22px}
-.keys{color:var(--mute);font-size:13px;margin-top:6px;text-align:center}
-.fb{min-height:96px;width:min(480px,100%);margin-top:10px;text-align:center}
+.keys{color:var(--mute);font-size:13px;margin-top:6px;text-align:center;min-height:40px;max-width:440px}
+.fb{min-height:96px;width:min(480px,100%);margin-top:4px;text-align:center}
+.padon .fb{min-height:150px} /* room for a tip, so the kana keys below don't jump on a wrong answer */
+.stag{font-size:13px;font-weight:700;color:var(--ai);background:var(--aiSoft);border-radius:99px;padding:2px 12px;margin-bottom:6px}
+.kj{font-family:"Klee One";font-weight:600;font-size:20px}
+#groups.both .chips{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
 .fb .ans{font-family:"Klee One";font-size:32px;font-weight:600}
 .fb .ex{color:var(--mute)}
 .fb.ok .ans{color:var(--ai)}.fb.ng .ans{color:var(--verm)}
@@ -129,22 +136,27 @@ td.k2{font-family:"Klee One";font-size:20px;font-weight:600;white-space:nowrap}
 .btn.main{background:var(--verm);border-color:var(--verm);color:#fff}.btn:disabled{opacity:.45;cursor:not-allowed}
 .scroll{overflow-x:auto}
 @media(max-width:600px){.big{grid-template-columns:repeat(2,minmax(0,1fr))}.btns{grid-template-columns:1fr}table{font-size:14px}th,td{padding:7px 4px}.pad .g{grid-template-columns:repeat(5,minmax(40px,52px))}.k{height:44px}}
-.nav{display:flex;gap:4px;flex-wrap:wrap}.nav a{color:inherit;text-decoration:none;padding:6px 10px;border-radius:8px;font-size:14px;font-weight:500;opacity:.85}.nav a:hover{opacity:1;background:rgba(255,255,255,.14)}.nav a[aria-current=page]{opacity:1;background:rgba(255,255,255,.2)}
-@media(max-width:600px){.top .w{flex-wrap:wrap}.nav{width:100%}}
+.nav{display:flex;gap:4px;flex-wrap:wrap}.nav a{color:inherit;text-decoration:none;padding:6px 10px;border-radius:8px;font-size:14px;font-weight:500;opacity:.85}.nav a:hover{opacity:1;background:rgba(255,255,255,.14)}.nav a[aria-current=page]{opacity:1;background:rgba(255,255,255,.2)}.nav .sm{display:none}
+@media(max-width:600px){.top .w{flex-wrap:wrap;padding:10px 16px;gap:6px 12px}.logo{height:34px}.top h1{font-size:18px}.nav{width:100%;margin:0 -6px}.nav a{padding:6px 8px}.nav .lg{display:none}.nav .sm{display:inline}}
 </style>
 </head>
 <body>
-<header class="top"><div class="w"><span class="logo" aria-hidden="true">いぬ</span><h1 id="h1">Hiragana word writing</h1><nav class="nav" aria-label="Site"><a href="index.html">Home</a><a href="kana.html">Kana typing</a><a href="words.html?m=write">Write words</a><a href="words.html?m=read">Read words</a><a href="words.html?m=cards">Word flashcards</a></nav></div></header>
+<header class="top"><div class="w"><span class="logo" aria-hidden="true">かな</span><h1 id="h1">Word games</h1><nav class="nav" aria-label="Site"><a href="index.html">Home</a><a href="kana.html"><span class="lg">Kana typing</span><span class="sm">Kana</span></a><a href="words.html?m=write"><span class="lg">Write words</span><span class="sm">Write</span></a><a href="words.html?m=read"><span class="lg">Read words</span><span class="sm">Read</span></a><a href="words.html?m=cards"><span class="lg">Word flashcards</span><span class="sm">Cards</span></a></nav></div></header>
 <main>
 
 <section id="start">
   <p class="lead" id="lead">Hiragana words</p>
   <p class="sub"><span id="modeNote"></span> Only words made from the rows you pick are used.</p>
 
+  <h2>Script</h2>
+  <div class="row" id="script">
+    <button class="seg scr" data-s="hira"><span class="kj">あ</span> Hiragana</button><button class="seg scr" data-s="kata"><span class="kj">ア</span> Katakana</button><button class="seg scr" data-s="both">Both</button>
+  </div>
+
   <div id="dirBox" hidden>
   <h2>Direction</h2>
   <div class="row" id="dir">
-    <button class="seg dr" data-d="r2k">Romaji → hiragana</button><button class="seg dr" data-d="k2r">Hiragana → romaji</button>
+    <button class="seg dr" data-d="r2k">Romaji → kana</button><button class="seg dr" data-d="k2r">Kana → romaji</button>
   </div>
   </div>
 
@@ -166,7 +178,7 @@ td.k2{font-family:"Klee One";font-size:20px;font-weight:600;white-space:nowrap}
   <h2>Options</h2>
   <div>
     <label class="tog"><input type="checkbox" id="optHint"><span>Show English meaning<small>Shows what the word means under the romaji.</small></span></label>
-    <label class="tog"><input type="checkbox" id="optPad"><span>On-screen kana keys<small>Tap hiragana keys for the rows you chose. Turn off to type with your own Japanese keyboard.</small></span></label>
+    <label class="tog"><input type="checkbox" id="optPad"><span>On-screen kana keys<small>Tap kana keys for the rows you chose. Turn off to type or hand-write with your own Japanese keyboard.</small></span></label>
     <label class="tog"><input type="checkbox" id="optMix"><span>Shuffle the keys<small>Mixes up the key order each round, so you find each kana by its shape instead of its place in the chart.</small></span></label>
     <label class="tog"><input type="checkbox" id="optSound"><span>Sound<small>A short chime for each correct answer. You can also switch it during a round.</small></span></label>
   </div>
@@ -185,7 +197,8 @@ td.k2{font-family:"Klee One";font-size:20px;font-weight:600;white-space:nowrap}
     <button class="ib" id="snd" title="Sound on/off" aria-label="Sound" aria-pressed="true">♪</button>
     <button class="ib" id="quit" title="Back to settings" aria-label="Back to settings">✕</button>
   </div>
-  <div class="stage">
+  <div class="stage" id="gstage">
+    <div class="stag" id="stag"></div>
     <div class="prompt" id="prompt"></div>
     <div class="mean" id="mean"></div>
     <div class="sheet" id="sheet"></div>
@@ -259,6 +272,8 @@ td.k2{font-family:"Klee One";font-size:20px;font-weight:600;white-space:nowrap}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toHira=s=>s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+const toKata=s=>s.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60));
 
 /* ---------- kana rows: kana|romaji ---------- */
 const R=(id,g,name,s)=>({id,g,name,list:s.split(' ').map(x=>{const[k,r]=x.split('|');return{k,r}})});
@@ -273,12 +288,14 @@ R('kya','combo','きゃ','きゃ|kya きゅ|kyu きょ|kyo'),R('sha','combo','�
 R('nya','combo','にゃ','にゃ|nya にゅ|nyu にょ|nyo'),R('hya','combo','ひゃ','ひゃ|hya ひゅ|hyu ひょ|hyo'),R('mya','combo','みゃ','みゃ|mya みゅ|myu みょ|myo'),
 R('rya','combo','りゃ','りゃ|rya りゅ|ryu りょ|ryo'),R('gya','combo','ぎゃ','ぎゃ|gya ぎゅ|gyu ぎょ|gyo'),R('ja','combo','じゃ','じゃ|ja じゅ|ju じょ|jo'),
 R('bya','combo','びゃ','びゃ|bya びゅ|byu びょ|byo'),R('pya','combo','ぴゃ','ぴゃ|pya ぴゅ|pyu ぴょ|pyo'),
-{id:'tsu',g:'extra',name:'っ',list:[{k:'っ',r:''}],desc:'small っ (double consonant)'}
+{id:'tsu',g:'extra',name:'っ',list:[{k:'っ',r:''}],desc:'small っ (double consonant)'},
+{id:'long',g:'extra',name:'ー',list:[{k:'ー',r:''}],desc:'long vowel bar',kata:1},
+Object.assign(R('fa','ext','ふぁ','ふぁ|fa ふぃ|fi ふぇ|fe ふぉ|fo てぃ|ti でぃ|di しぇ|she じぇ|je ちぇ|che うぃ|wi うぇ|we うぉ|wo'),{kata:1})
 ];
-const GROUPS=[['basic','Basic rows'],['voiced','Dakuten ゛ and handakuten ゜'],['combo','Combinations (yōon)'],['extra','Extras']];
+const GROUPS=[['basic','Basic rows'],['voiced','Dakuten ゛ and handakuten ゜'],['combo','Combinations (yōon)'],['ext','Foreign sounds (katakana only)'],['extra','Extras']];
 const ROWBY=Object.fromEntries(ROWS.map(r=>[r.id,r]));
 const ALL={};ROWS.forEach(r=>r.list.forEach(it=>ALL[it.k]=it.r));
-const KUN={'し':'si','ち':'ti','つ':'tu','ふ':'hu','じ':'zi','ぢ':'zi','しゃ':'sya','しゅ':'syu','しょ':'syo','ちゃ':'tya','ちゅ':'tyu','ちょ':'tyo','じゃ':'zya','じゅ':'zyu','じょ':'zyo'};
+const KUN={'し':'si','ち':'ti','つ':'tu','ふ':'hu','じ':'zi','ぢ':'zi','しゃ':'sya','しゅ':'syu','しょ':'syo','ちゃ':'tya','ちゅ':'tyu','ちょ':'tyo','じゃ':'zya','じゅ':'zyu','じょ':'zyo','しぇ':'sye','じぇ':'zye','ちぇ':'tye'};
 
 /* ---------- words: kana|meaning ---------- */
 const WORDS_RAW=`あい|love;あう|to meet;あお|blue;あおい|blue;いい|good;いう|to say;いえ|house;うえ|above;ええ|yes;おい|nephew;おう|king;おおい|many;いいえ|no;
@@ -299,49 +316,66 @@ const WORDS_RAW=`あい|love;あう|to meet;あお|blue;あおい|blue;いい|go
 きょう|today;きゃく|guest;きゅうり|cucumber;しゃしん|photo;しゅくだい|homework;としょかん|library;おちゃ|tea;ちゅうい|caution;こんにゃく|konjac;ぎゅうにゅう|milk;ひゃく|hundred;みょうじ|surname;りょこう|travel;りゅう|dragon;ぎゃく|opposite;きんぎょ|goldfish;じゃま|in the way;じゅぎょう|class, lesson;じょうず|skilful;びょうき|illness;さんびゃく|three hundred;でんしゃ|train;じてんしゃ|bicycle;じしょ|dictionary;いしゃ|doctor;かいしゃ|company;しゅみ|hobby;しょうゆ|soy sauce;ちゃわん|rice bowl;きょうしつ|classroom;とうきょう|Tokyo;きょねん|last year;じゅう|ten;しょくじ|meal;りょうり|cooking;ちょうちょ|butterfly;かのじょ|she, girlfriend;びょういん|hospital;ぎゅうにく|beef;ひょう|leopard;みゃく|pulse;にゅうがく|starting school;きゅう|nine;べんきょう|study;しゅうまつ|weekend;しょうがつ|New Year;しゃちょう|company president;ちゅうごく|China;ちょきん|savings;きゅうきゅうしゃ|ambulance;にゅういん|going into hospital;ひゃくえん|100 yen;ぎゅうどん|beef bowl;じゃがいも|potato;じゅんび|preparation;じょせい|woman;せんしゅ|athlete;ちょうど|exactly;きょうだい|siblings;きょうみ|interest;しょうかい|introduction;しゃかい|society;ちゃいろ|brown;じょうほう|information;にんぎょう|doll;ぎょうざ|dumplings;じゅうしょ|address;ゆうびんきょく|post office;りょかん|Japanese inn;りゅうがくせい|international student;きゅうけい|break, rest;きょり|distance;ちゃんと|properly;じゃあ|well then;
 がっこう|school;ざっし|magazine;いっぱい|full;きっぷ|ticket;しっぽ|tail;かっぱ|kappa (water imp);はっぴゃく|eight hundred;ずっと|all along;きって|stamp;みっつ|three (things);よっつ|four (things);むっつ|six (things);やっつ|eight (things);まっすぐ|straight ahead;あさって|day after tomorrow;おっと|husband;せっけん|soap;にっき|diary;きっさてん|café;がっき|musical instrument;けっこん|marriage;さっき|a moment ago;もっと|more;やっと|finally;きっと|surely;ちょっと|a little;いっしょ|together;しゅっぱつ|departure;しょうがっこう|elementary school;ちゅうがっこう|junior high school;にっぽん|Japan;いっぷん|one minute;じゅっぷん|ten minutes;ろっぴゃく|six hundred;ゆっくり|slowly;ぴったり|exactly right;はっきり|clearly;すっかり|completely;びっくり|surprised;がっかり|disappointed;しっかり|firmly;やっぱり|as expected;けっか|result;せっかく|with much effort;はっぱ|leaf;いっかい|once;さっか|author;まっか|bright red;まっしろ|pure white;まっくら|pitch dark;いってきます|I’m off;いってらっしゃい|see you later;けっせき|absence;はっぴょう|presentation`;
 
+/* katakana words (mostly loanwords): kana|meaning */
+const KATA_RAW=`アイス|ice cream (short form);ココア|cocoa;カメラ|camera;テレビ|television;ラジオ|radio;ホテル|hotel;トマト|tomato;バナナ|banana;ピアノ|piano;ペン|pen;パン|bread;メロン|melon;レモン|lemon;ミルク|milk;パンダ|panda;ゴリラ|gorilla;コアラ|koala;ライオン|lion;キリン|giraffe;ペンギン|penguin;アニメ|anime;ドア|door;ナイフ|knife;テニス|tennis;ゴルフ|golf;バス|bus;レストラン|restaurant;トイレ|toilet;シャツ|shirt;ズボン|trousers;ネクタイ|necktie;ボタン|button;マスク|face mask;サラダ|salad;ワイン|wine;パスタ|pasta;ピザ|pizza;オレンジ|orange;キウイ|kiwi fruit;テスト|test;クラス|class;ポスト|postbox;ピンク|pink;ドラマ|TV drama;ビデオ|video;ガス|gas;アイロン|iron (for clothes);タオル|towel;ハム|ham;ハンカチ|handkerchief;エアコン|air conditioner;パソコン|computer;スマホ|smartphone;コンビニ|convenience store;ビル|building;マンション|apartment block;フライパン|frying pan;ドライブ|drive;バイク|motorbike;プレゼント|present;クリスマス|Christmas;ゼロ|zero;キロ|kilo;グラム|gram;
+イギリス|the UK;アメリカ|America;フランス|France;ドイツ|Germany;イタリア|Italy;カナダ|Canada;ロシア|Russia;ベトナム|Vietnam;タイ|Thailand;インド|India;ブラジル|Brazil;メキシコ|Mexico;エジプト|Egypt;スペイン|Spain;アジア|Asia;アフリカ|Africa;ロンドン|London;パリ|Paris;
+ペット|pet;ロボット|robot;カップ|cup;コップ|glass, tumbler;ベッド|bed;チケット|ticket;ポケット|pocket;マッチ|match (for fire);サンドイッチ|sandwich;パイナップル|pineapple;
+ノート|notebook;スプーン|spoon;スキー|skiing;ゲーム|game;ニュース|news;タクシー|taxi;スカート|skirt;セーター|sweater;コート|coat;テーブル|table;カレー|curry;ラーメン|ramen;ケーキ|cake;チーズ|cheese;バター|butter;ジュース|juice;コーヒー|coffee;ビール|beer;アイスクリーム|ice cream;チョコレート|chocolate;ハンバーガー|hamburger;トースト|toast;ドーナツ|doughnut;クッキー|cookie;メニュー|menu;カード|card;エレベーター|lift, elevator;メール|email;インターネット|internet;データ|data;ボール|ball;ボールペン|ballpoint pen;サッカー|football, soccer;グループ|group;スポーツ|sports;ギター|guitar;コピー|photocopy;ページ|page;ルール|rule;デパート|department store;スーパー|supermarket;アパート|apartment;ベーコン|bacon;スープ|soup;ソース|sauce;ソーセージ|sausage;ステーキ|steak;マンゴー|mango;ピーマン|green pepper;シャワー|shower;シャンプー|shampoo;メートル|metre;オーストラリア|Australia;ヨーロッパ|Europe;ニューヨーク|New York;
+パーティー|party;ティッシュ|tissue;ファイル|file;フィルム|film;カフェ|café;フォーク|fork;ソファ|sofa;チェック|check;シェフ|chef;ジェットコースター|roller coaster;ファン|fan;ファミレス|family restaurant;フィンランド|Finland;ウェブサイト|website;ハロウィン|Halloween;ウォーキング|walking`;
+
 /* ---------- helpers ---------- */
-const SMALL='ゃゅょ';
+const SMALL='ゃゅょぁぃぅぇぉャュョァィゥェォ';
 function units(w){const out=[];for(let i=0;i<w.length;i++){const n=w[i+1];if(n&&SMALL.includes(n)){out.push(w[i]+n);i++}else out.push(w[i])}return out}
 const SI=()=>S.style==='K';
-const R1=u=>(SI()&&KUN[u])||ALL[u]||'';
+const R1=u=>{u=toHira(u);return (SI()&&KUN[u])||ALL[u]||''};
 function roma(w){const u=units(w);let s='';
-  for(let i=0;i<u.length;i++){const x=u[i];
+  for(let i=0;i<u.length;i++){const x=toHira(u[i]);
     if(x==='っ'){const nx=u[i+1]?R1(u[i+1]):'';s+=nx.startsWith('ch')?'t':(nx[0]||'');continue}
+    if(x==='ー'){s+=(s.match(/[aeiou]$/)||[''])[0];continue}
     let r=R1(x);if(x==='ん'&&u[i+1]&&/^[aeiouy]/.test(R1(u[i+1])))r="n'";s+=r}
   return s}
-function ropts(u){const o=[R1(u)];if(u==='ん')o.push('nn');if(u==='を')o.push('o');return o}
+function ropts(u){u=toHira(u);const o=[R1(u)];if(u==='ん')o.push('nn');if(u==='を')o.push('o');return o}
 function romaAll(w){const u=units(w);let acc=[''];
-  for(let i=0;i<u.length;i++){const x=u[i],nx=[];
+  for(let i=0;i<u.length;i++){const x=toHira(u[i]),nx=[];
     if(x==='っ'){const nopts=u[i+1]?ropts(u[i+1]):[''];const cons=[...new Set(nopts.flatMap(r=>r.startsWith('ch')?['t','c']:[r[0]||'']))];acc.forEach(a=>cons.forEach(c=>nx.push(a+c)))}
+    else if(x==='ー')acc.forEach(a=>{const v=(a.match(/[aeiou]$/)||[''])[0];[v,'-',v==='o'?'u':v].forEach(c=>nx.push(a+c))}); // koohii, ko-hi-, kōhī
     else ropts(x).forEach(r=>acc.forEach(a=>nx.push(a+r)));
     acc=[...new Set(nx)].slice(0,64)}
   return acc}
-const rnorm=s=>s.normalize('NFKC').toLowerCase().replace(/[\s\-'’`.,·]/g,'').replace(/[āâ]/g,'aa').replace(/[īî]/g,'ii').replace(/[ūû]/g,'uu').replace(/[ēê]/g,'ee').replace(/[ōô]/g,'ou');
+const rnorm=s=>s.normalize('NFKC').toLowerCase().replace(/[\s'’`.,·]/g,'').replace(/[āâ]/g,'aa').replace(/[īî]/g,'ii').replace(/[ūû]/g,'uu').replace(/[ēê]/g,'ee').replace(/[ōô]/g,'ou');
 const isK2R=()=>S.dir==='k2r';
-const checkAns=(q,raw)=>isK2R()?romaAll(q.k).includes(rnorm(raw)):norm(raw)===q.k;
+const checkAns=(q,raw)=>{if(!isK2R())return norm(raw)===q.k;const t=rnorm(raw),all=romaAll(q.k);return all.includes(t)||all.includes(t.replace(/-/g,''))};
 const otherStyle=w=>{const k=S.style;S.style=k==='K'?'H':'K';const r=romaAll(w);S.style=k;return r};
-function diagnoseR(w,raw){const t=rnorm(raw),exp=roma(w).replace(/'/g,'');
+function diagnoseR(w,raw){const t=rnorm(raw).replace(/-/g,''),exp=roma(w).replace(/'/g,''),h=toHira(w),u=units(w),d=c=>h===w?c:toKata(c);
   if(!t)return 'No answer counts as wrong.';
-  if(/[\u3040-\u30ff]/.test(raw))return 'Type it in romaji (English letters), not kana. Your keyboard may be in Japanese mode.';
+  if(/[぀-ヿ]/.test(raw))return 'Type it in romaji (English letters), not kana. Your keyboard may be in Japanese mode.';
   if(otherStyle(w).includes(t))return `That’s the ${S.style==='K'?'Hepburn':'Kunrei'} spelling. You chose ${S.style==='K'?'Kunrei':'Hepburn'}, so type ${exp}.`;
-  if(w.includes('っ')&&t===exp.replace(/([bcdfghjkmprstwz])\1/g,'$1').replace(/tch/g,'ch'))return `The small っ doubles the next consonant: ${exp}.`;
-  if(t.length===exp.length-1){for(let i=0;i<exp.length;i++)if(exp.slice(0,i)+exp.slice(i+1)===t&&'aiueo'.includes(exp[i]))return `Every kana is spelled out, so long sounds keep both vowels: ${exp}.`}
-  if(/[ゃゅょ]/.test(w)){const split=units(w).map(u=>u.length===2?R1(u[0])+({'ゃ':'ya','ゅ':'yu','ょ':'yo'})[u[1]]:R1(u)).join('');
-    if(t===split)return `A small ゃ/ゅ/ょ blends with the kana before it into one syllable, so ${units(w).find(u=>u.length===2)} is ${R1(units(w).find(u=>u.length===2))}.`}
-  if(w.includes('ん')&&t.length<exp.length&&t===exp.replace(/n(?=[^aeiouy]|$)/,''))return 'Don’t forget ん: it’s written n.';
+  if(h.includes('っ')&&t===exp.replace(/([bcdfghjkmprstwz])\1/g,'$1').replace(/tch/g,'ch'))return `The small ${d('っ')} doubles the next consonant: ${exp}.`;
+  if(t.length===exp.length-1){for(let i=0;i<exp.length;i++)if(exp.slice(0,i)+exp.slice(i+1)===t&&'aiueo'.includes(exp[i]))return h.includes('ー')?`The bar ー makes the vowel before it long, so write that vowel twice: ${exp}.`:`Every kana is spelled out, so long sounds keep both vowels: ${exp}.`}
+  // read the small kana as full-size ones (シャ as shiya, フォ as fuo): that's the usual mistake
+  const big=re=>roma(w.replace(re,c=>String.fromCharCode(c.charCodeAt(0)+1))).replace(/'/g,'');
+  const yo=u.find(x=>x.length===2&&'ゃゅょャュョ'.includes(x[1])),sm=u.find(x=>x.length===2&&'ぁぃぅぇぉァィゥェォ'.includes(x[1]));
+  if(yo&&t===big(/[ゃゅょャュョ]/g))return `A small ${d('ゃ')}/${d('ゅ')}/${d('ょ')} blends with the kana before it into one syllable, so ${yo} is ${R1(yo)}.`;
+  if(sm&&t===big(/[ぁぃぅぇぉァィゥェォ]/g))return `The small ${sm[1]} joins the kana before it into one sound, so ${sm} is ${R1(sm)}.`;
+  if(h.includes('ん')&&t.length<exp.length&&t===exp.replace(/n(?=[^aeiouy]|$)/,''))return `Don’t forget ${d('ん')}: it’s written n.`;
   return null}
 const DAKU={};'かが きぎ くぐ けげ こご さざ しじ すず せぜ そぞ ただ ちぢ つづ てで とど はば ひび ふぶ へべ ほぼ'.split(' ').forEach(p=>DAKU[p[1]]=p[0]);
 const HANDA={};'はぱ ひぴ ふぷ へぺ ほぽ'.split(' ').forEach(p=>HANDA[p[1]]=p[0]);
-function cat(w){if(w.includes('っ'))return 'Small っ';if(/[ゃゅょ]/.test(w))return 'Combinations';if([...w].some(c=>DAKU[c]||HANDA[c]))return 'Dakuten ゛゜';return 'Basic'}
-const CATS=['Basic','Dakuten ゛゜','Combinations','Small っ'];
-const WORDS=[];{const seen=new Set();WORDS_RAW.replace(/\n/g,'').split(';').forEach(x=>{const[k,m]=x.split('|');if(k&&!seen.has(k)){seen.add(k);WORDS.push({k,m,c:cat(k)})}})}
+function cat(h){if(/[ぁぃぅぇぉ]/.test(h))return 'Foreign sounds';if(h.includes('っ'))return 'Small っ';if(/[ゃゅょ]/.test(h))return 'Combinations';if(h.includes('ー'))return 'Long ー';if([...h].some(c=>DAKU[c]||HANDA[c]))return 'Dakuten ゛゜';return 'Basic'}
+const CATS=['Basic','Dakuten ゛゜','Long ー','Combinations','Small っ','Foreign sounds'];
+const WORDS=[];{const seen=new Set();[WORDS_RAW,KATA_RAW].forEach(raw=>raw.replace(/\n/g,'').split(';').forEach(x=>{const[k,m]=x.split('|');if(k&&!seen.has(k)){seen.add(k);const h=toHira(k);WORDS.push({k,m,h,s:h===k?'hira':'kata',c:cat(h)})}}))}
 const LOOK=[['ぬ','め','ぬ ends in a small loop; め does not.'],['ね','れ','ね ends in a loop; れ kicks out to the right.'],['ね','わ','ね ends in a loop; わ curves round with no loop.'],
 ['れ','わ','れ kicks out to the right at the end; わ curves round.'],['る','ろ','る has a loop at the bottom; ろ is open.'],['さ','ち','ち looks a bit like a 5, its belly on the right; さ’s curve faces the other way.'],
 ['き','さ','き has two crossbars; さ has one.'],['は','ほ','ほ has a bar across the top; は is open at the top.'],['け','は','は ends in a loop; け has none.'],
 ['い','り','り’s right stroke is long and drops down; い has two short strokes.'],['こ','に','に has a vertical stroke on the left; こ is just two lines.'],
 ['た','な','な ends in a loop; た has two short lines.'],['あ','お','お has a little dot at the top right; あ does not.'],['ま','も','ま’s line goes through two bars and loops; も hooks up to the right.'],
 ['く','へ','く points left like <; へ is a roof like ^.'],['め','あ','あ has a crossbar on top; め does not.'],['ぬ','ね','ぬ starts with a slanted stroke; ね starts with a straight vertical line.'],
-['シ','ツ','']];
+['シ','ツ','シ’s dots sit on the left and its long stroke sweeps up from the bottom; ツ’s dots sit on top and its long stroke sweeps down from the top.'],
+['ソ','ン','ソ’s strokes both come down from the top; ン’s long stroke sweeps up from the bottom.'],['ク','ケ','ケ has a flat bar with a stroke dropping from it; ク’s top curves round and down.'],
+['ク','タ','タ has an extra short stroke inside; ク does not.'],['ワ','ウ','ウ has a short stroke on top; ワ does not.'],['フ','ワ','ワ has a short stroke down the left side; フ does not.'],
+['チ','テ','テ has two flat bars on top; チ’s top stroke slants.'],['ス','ヌ','ヌ has an extra short stroke crossing it; ス does not.'],['コ','ユ','ユ’s bottom bar sticks out past the side; コ’s corners are closed.'],
+['コ','ロ','ロ is a closed box; コ is open on the left.'],['マ','ム','マ is a bar that hooks down; ム is a slanted angle with a dot on the right.'],['ナ','メ','ナ has a flat crossbar; メ is two slanted strokes.'],
+['ヲ','ラ','ヲ has two bars and a long slanting stroke; ラ has a short top bar and a hook.'],['ハ','ル','ル’s right stroke kicks up at the end; ハ’s does not.']];
 const LK={};LOOK.forEach(([a,b,t])=>{if(t){LK[a+b]=t;LK[b+a]=t}});
 const SAME={'ずづ':1,'づず':1,'じぢ':1,'ぢじ':1,'おを':1,'をお':1};
 
@@ -355,7 +389,14 @@ const PAGE=({read:'read',cards:'cards'})[new URLSearchParams(location.search).ge
 S.mode=PAGE==='cards'?'cards':'game';
 S.dir=PAGE==='read'?'k2r':PAGE==='write'?'r2k':((S.cdir||S.dir)==='k2r'?'k2r':'r2k');
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const pbKey=()=>'hiraganaWords.pb.'+S.rows.slice().sort().join(',')+(S.dir==='k2r'?'.k2r.'+S.style:'');
+/* script (hiragana / katakana / both) is shared by every page of the site */
+let SCRIPT='hira';try{SCRIPT=localStorage.getItem('kanaScript')||'hira'}catch(e){}if(!['hira','kata','both'].includes(SCRIPT))SCRIPT='hira';
+const useScript=s=>SCRIPT==='both'||SCRIPT===s;
+const visRows=()=>ROWS.filter(r=>!r.kata||SCRIPT!=='hira');
+const rowTxt=(r,s)=>r.kata||SCRIPT==='kata'?toKata(s):s;
+const rowName=r=>SCRIPT==='both'&&!r.kata?r.name+' '+toKata(r.name):rowTxt(r,r.name);
+const SW=()=>({hira:'hiragana',kata:'katakana',both:'kana'})[SCRIPT];
+const pbKey=()=>'hiraganaWords.pb.'+visRows().filter(r=>S.rows.includes(r.id)).map(r=>r.id).sort().join(',')+(S.dir==='k2r'?'.k2r.'+S.style:'')+(SCRIPT==='hira'?'':'.'+SCRIPT);
 const getPB=()=>{try{return JSON.parse(localStorage.getItem(pbKey())||'null')}catch(e){return null}};
 const setPB=v=>{try{localStorage.setItem(pbKey(),JSON.stringify(v))}catch(e){}};
 
@@ -374,64 +415,69 @@ const chime=()=>{if(S.sound){tone(1046.5,0,.4,'sine',.3);tone(1568,.08,.55,'sine
 const buzz=()=>{if(S.sound)tone(196,0,.22,'triangle',.15)};
 
 /* ---------- pool ---------- */
-const allowed=()=>{const set=new Set();ROWS.filter(r=>S.rows.includes(r.id)).forEach(r=>r.list.forEach(i=>set.add(i.k)));return set};
-const pool=()=>{const a=allowed();return WORDS.filter(w=>units(w.k).every(u=>a.has(u)))};
+const allowed=()=>{const set=new Set();visRows().filter(r=>S.rows.includes(r.id)).forEach(r=>r.list.forEach(i=>set.add(i.k)));return set};
+const pool=()=>{const a=allowed();return WORDS.filter(w=>useScript(w.s)&&units(w.h).every(u=>a.has(u)))};
 const roundSize=()=>S.count==='all'?pool().length:Math.max(1,Math.min(500,+S.count||20));
 const fmt=ms=>(ms/1000).toFixed(2)+'s';
 const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const toHira=s=>s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
-const norm=s=>s.normalize('NFKC').replace(/[\s　・、。]/g,'');
+const norm=s=>s.normalize('NFKC').replace(/[\s　・、。]/g,'').replace(/-/g,'ー');
 
 /* ---------- mistake hints ---------- */
-function diagnose(a,raw){const t=norm(raw);
+function diagnose(a,raw){const t=norm(raw),kata=a!==toHira(a),A=toHira(a),T=toHira(t),d=c=>kata?toKata(c):c;
   if(!t)return 'No answer counts as wrong.';
-  if(/[a-z]/i.test(t))return 'Write it in hiragana, not letters. Use the kana keys or a Japanese keyboard.';
-  if(/[ァ-ヶ]/.test(t)&&toHira(t)===a)return 'That’s katakana. This game uses hiragana.';
-  if(a.includes('っ')){if(t===a.replace(/っ/g,''))return `A doubled consonant (like the “${roma(a).match(/([bcdfghjkmnprstwz])\1|tch/)?.[0]||'kk'}” here) is written with a small っ.`;
-    if(t===a.replace(/っ/g,'つ'))return 'Use the small っ here, not the full-size つ.'}
-  if(/[ゃゅょ]/.test(a)&&t===a.replace(/[ゃゅょ]/g,c=>({'ゃ':'や','ゅ':'ゆ','ょ':'よ'})[c]))return 'Combinations like kyo use a small ゃ, ゅ or ょ, not the full-size や, ゆ, よ.';
-  if(t.length===a.length-1){for(let i=0;i<a.length;i++){if(a.slice(0,i)+a.slice(i+1)===t&&'あいうえおん'.includes(a[i]))return `You missed a ${a[i]}. Long sounds like “ou”, “ii” and “ee” are written out with an extra kana.`}}
-  if(t.length===a.length){const i=[...a].findIndex((c,j)=>c!==t[j]);if(i>=0){const c1=a[i],c2=t[i];
-    if(SAME[c1+c2])return `${c2} and ${c1} sound the same, but this word is spelled with ${c1}.`;
-    if(DAKU[c1]===c2)return `Add the two dots ゛: ${c2} (${ALL[c2]}) → ${c1} (${ALL[c1]}).`;
-    if(DAKU[c2]===c1)return `No dots here: it’s ${c1} (${ALL[c1]}), not ${c2} (${ALL[c2]}).`;
-    if(HANDA[c1]&&(HANDA[c1]===c2||DAKU[c2]===HANDA[c1]))return `p sounds take the small circle ゜: ${c1} (${ALL[c1]}).`;
-    const tip=LK[c1+c2];const r1=ALL[c1],r2=ALL[c2];
-    if(tip||(r1&&r2))return `The ${['1st','2nd','3rd','4th','5th','6th','7th'][i]||(i+1)+'th'} kana should be ${c1}${r1?` (${r1})`:''}; you wrote ${c2}${r2?` (${r2})`:''}.${tip?' '+tip:''}`}}
+  if(/[a-z]/i.test(t))return `Write it in ${kata?'katakana':'hiragana'}, not letters. Use the kana keys or a Japanese keyboard.`;
+  if(T===A&&t!==a)return kata?'This word is written in katakana, but you used hiragana.':'This word is written in hiragana, but you used katakana.';
+  if(kata&&a.includes('ー')&&!t.includes('ー')&&t.length===a.length)return `Katakana writes long vowels with the bar ー, not an extra vowel: ${a}.`;
+  if(A.includes('っ')){if(T===A.replace(/っ/g,''))return `A doubled consonant (like the “${roma(a).match(/([bcdfghjkmnprstwz])\1|tch/)?.[0]||'kk'}” here) is written with a small ${d('っ')}.`;
+    if(T===A.replace(/っ/g,'つ'))return `Use the small ${d('っ')} here, not the full-size ${d('つ')}.`}
+  if(/[ゃゅょ]/.test(A)&&T===A.replace(/[ゃゅょ]/g,c=>({'ゃ':'や','ゅ':'ゆ','ょ':'よ'})[c]))return `Combinations like kyo use a small ${d('ゃ')}, ${d('ゅ')} or ${d('ょ')}, not the full-size ${d('や')}, ${d('ゆ')}, ${d('よ')}.`;
+  if(/[ぁぃぅぇぉ]/.test(A)&&T===A.replace(/[ぁぃぅぇぉ]/g,c=>String.fromCharCode(c.charCodeAt(0)+1)))return `Sounds like fa, ti and she use a small ${d('ぁ')}, ${d('ぃ')} or ${d('ぇ')} after the kana, not a full-size one.`;
+  if(T.length===A.length-1){for(let i=0;i<A.length;i++){if(A.slice(0,i)+A.slice(i+1)===T&&'あいうえおんー'.includes(A[i]))return A[i]==='ー'?'You missed the long vowel bar ー.':`You missed a ${d(A[i])}. Long sounds like “ou”, “ii” and “ee” are written out with an extra kana.`}}
+  if(T.length===A.length){const i=[...A].findIndex((c,j)=>c!==T[j]);if(i>=0){const c1=A[i],c2=T[i],k1=a[i],k2=t[i];
+    if(SAME[c1+c2])return `${k2} and ${k1} sound the same, but this word is spelled with ${k1}.`;
+    if(DAKU[c1]===c2)return `Add the two dots ゛: ${k2} (${ALL[c2]}) → ${k1} (${ALL[c1]}).`;
+    if(DAKU[c2]===c1)return `No dots here: it’s ${k1} (${ALL[c1]}), not ${k2} (${ALL[c2]}).`;
+    if(HANDA[c1]&&(HANDA[c1]===c2||DAKU[c2]===HANDA[c1]))return `p sounds take the small circle ゜: ${k1} (${ALL[c1]}).`;
+    const tip=LK[k1+k2];const r1=ALL[c1],r2=ALL[c2];
+    if(tip||(r1&&r2))return `The ${['1st','2nd','3rd','4th','5th','6th','7th'][i]||(i+1)+'th'} kana should be ${k1}${r1?` (${r1})`:''}; you wrote ${k2}${r2?` (${r2})`:''}.${tip?' '+tip:''}`}}
   return null}
 
 /* ---------- settings screen ---------- */
 function startLabel(sz,n){if(!n)return 'Start';return S.mode==='cards'?`Start flashcards · ${sz} card${sz>1?'s':''}`:`Start · ${sz} question${sz>1?'s':''}`}
 function begin(){if(!pool().length)return;if(S.mode==='cards')startCards(buildQs());else startRound(buildQs(),false)}
 function renderGroups(){
-  $('#groups').innerHTML=GROUPS.map(([g,name])=>{const rs=ROWS.filter(r=>r.g===g);const all=rs.every(r=>S.rows.includes(r.id));
+  $('#groups').innerHTML=GROUPS.map(([g,name])=>{const rs=visRows().filter(r=>r.g===g);if(!rs.length)return '';const all=rs.every(r=>S.rows.includes(r.id));
     return `<div class="grp"><div class="grp-h"><span>${name}</span>${rs.length>1?`<button class="pill" data-grp="${g}" aria-pressed="${all}">All</button>`:''}</div>
-    <div class="chips">${rs.map(r=>`<button class="chip" data-row="${r.id}" aria-pressed="${S.rows.includes(r.id)}"><b>${r.name}</b><small>${r.desc||r.list.map(i=>i.k).join(' ')}</small></button>`).join('')}</div></div>`}).join('');
-  $('#allRows').setAttribute('aria-pressed',ROWS.every(r=>S.rows.includes(r.id)));
-  const n=pool().length;$('#poolInfo').textContent=S.rows.length?(n?`${n} word${n>1?'s':''} available`:'No words use only these rows yet — add another row'):'Choose at least one row';
+    <div class="chips">${rs.map(r=>`<button class="chip" data-row="${r.id}" aria-pressed="${S.rows.includes(r.id)}"><b>${rowName(r)}</b><small>${rowTxt(r,r.desc||r.list.map(i=>i.k).join(' '))}</small></button>`).join('')}</div></div>`}).join('');
+  $('#allRows').setAttribute('aria-pressed',visRows().every(r=>S.rows.includes(r.id)));$('#groups').classList.toggle('both',SCRIPT==='both');
+  document.querySelectorAll('#script .scr').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===SCRIPT)));
+  $('#lead').textContent={write:`Write words in ${SW()}.`,read:`Read words in ${SW()}.`,cards:`Word flashcards in ${SW()}.`}[PAGE];
+  const n=pool().length,needLong=useScript('kata')&&!S.rows.includes('long');
+  $('#poolInfo').textContent=S.rows.length?(n?`${n} word${n>1?'s':''} available`:'No words use only these rows yet — add another row')+(needLong?' · Most katakana words also need ー (in Extras)':''):'Choose at least one row';
   document.querySelectorAll('#counts .seg').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c)===String(S.count)));
   document.querySelectorAll('#style .sty').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===S.style)));
   $('#customN').value=['10','20','50','all'].includes(String(S.count))?'':S.count;
   document.querySelectorAll('#dir .dr').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.d===S.dir)));
   const K2R=S.dir==='k2r';
-  $('#modeNote').textContent=S.mode==='cards'?(K2R?'See the hiragana, think of the romaji, flip to check, then mark it “Got it” or “Again”.':'See the romaji, think of the hiragana, flip to check, then mark it “Got it” or “Again”.'):(K2R?'Read the hiragana word and type it in romaji. Timed and scored.':'Read the romaji and write the word in hiragana. Timed and scored.');
+  $('#modeNote').textContent=S.mode==='cards'?(K2R?`See the ${SW()}, think of the romaji, flip to check, then mark it “Got it” or “Again”.`:`See the romaji, think of the ${SW()}, flip to check, then mark it “Got it” or “Again”.`):(K2R?`Read the ${SW()} word and type it in romaji. Timed and scored.`:`Read the romaji and write the word in ${SW()}. Timed and scored.`);
   const sz=roundSize(),go=$('#go');go.disabled=!n;go.textContent=startLabel(sz,n);
   const pb=getPB();
   $('#pbLine').textContent=n?(pb?`Personal best for these rows: ${pb.acc}% · ${fmt(pb.avg)} average (${pb.n} questions)`:(sz>n?'Fewer words than questions, so some will repeat.':'')):'';
 }
 $('#groups').addEventListener('click',e=>{const c=e.target.closest('[data-row]'),g=e.target.closest('[data-grp]');
   if(c){const id=c.dataset.row;S.rows=S.rows.includes(id)?S.rows.filter(x=>x!==id):[...S.rows,id]}
-  else if(g){const ids=ROWS.filter(r=>r.g===g.dataset.grp).map(r=>r.id);const all=ids.every(id=>S.rows.includes(id));S.rows=all?S.rows.filter(x=>!ids.includes(x)):[...new Set([...S.rows,...ids])]}
+  else if(g){const ids=visRows().filter(r=>r.g===g.dataset.grp).map(r=>r.id);const all=ids.every(id=>S.rows.includes(id));S.rows=all?S.rows.filter(x=>!ids.includes(x)):[...new Set([...S.rows,...ids])]}
   else return;save();renderGroups()});
-$('#allRows').onclick=()=>{const all=ROWS.every(r=>S.rows.includes(r.id));S.rows=all?[]:ROWS.map(r=>r.id);save();renderGroups()};
+$('#allRows').onclick=()=>{const all=visRows().every(r=>S.rows.includes(r.id));S.rows=all?[]:visRows().map(r=>r.id);save();renderGroups()};
 $('#counts').addEventListener('click',e=>{const b=e.target.closest('.seg');if(!b)return;S.count=b.dataset.c==='all'?'all':+b.dataset.c;save();renderGroups()});
 $('#customN').addEventListener('input',e=>{const v=parseInt(e.target.value,10);if(v>0){S.count=Math.min(500,v);save();
   document.querySelectorAll('#counts .seg').forEach(b=>b.setAttribute('aria-pressed','false'));const n=pool().length;if(n)$('#go').textContent=startLabel(roundSize(),n)}});
 $('#customN').addEventListener('blur',renderGroups);
 $('#dir').addEventListener('click',e=>{const b=e.target.closest('.dr');if(!b)return;S.dir=S.cdir=b.dataset.d;save();renderGroups()});
-{const T={write:['Write words','Write words in hiragana.'],read:['Read words','Read hiragana words.'],cards:['Word flashcards','Hiragana word flashcards.']}[PAGE];
-  document.title='Hiragana · '+T[0];$('#h1').textContent=T[0];$('#lead').textContent=T[1];
+$('#script').addEventListener('click',e=>{const b=e.target.closest('.scr');if(!b)return;SCRIPT=b.dataset.s;try{localStorage.setItem('kanaScript',SCRIPT)}catch(e){}renderGroups()});
+{const T={write:'Write words',read:'Read words',cards:'Word flashcards'}[PAGE];
+  document.title=T+' · Kana practice';$('#h1').textContent=T;
   document.querySelector(`.nav a[href="words.html?m=${PAGE}"]`).setAttribute('aria-current','page');
   $('#dirBox').hidden=PAGE!=='cards';
   if(PAGE!=='write')['#optPad','#optMix'].forEach(id=>$(id).closest('label').style.display='none')}
@@ -440,15 +486,16 @@ $('#style').addEventListener('click',e=>{const b=e.target.closest('.sty');if(!b)
 function syncSnd(){$('#snd').setAttribute('aria-pressed',String(S.sound));$('#optSound').checked=S.sound}
 
 /* ---------- kana keys ---------- */
-function buildPad(){const pad=$('#pad');if(!S.pad||isK2R()){pad.innerHTML='';return}
+function buildPad(sc){const pad=$('#pad');G.padScript=sc;if(!S.pad||isK2R()){pad.innerHTML='';return}
+  const K=c=>sc==='kata'?toKata(c):c,rows=visRows().filter(r=>S.rows.includes(r.id));
   const groups=[],have=new Set(),add=(arr)=>{const g=arr.filter(c=>!have.has(c));g.forEach(c=>have.add(c));if(g.length)groups.push(g)};
-  ROWS.filter(r=>(r.g==='basic'||r.g==='voiced')&&S.rows.includes(r.id)).forEach(r=>add(r.list.map(i=>i.k).filter(k=>k!=='を')));
-  const combo=ROWS.filter(r=>r.g==='combo'&&S.rows.includes(r.id));
-  if(combo.length)add(combo.map(r=>r.list[0].k[0]));
-  const smalls=[];if(combo.length)smalls.push('ゃ','ゅ','ょ');if(S.rows.includes('tsu'))smalls.push('っ');
+  rows.filter(r=>r.g==='basic'||r.g==='voiced').forEach(r=>add(r.list.map(i=>i.k).filter(k=>k!=='を')));
+  const combo=rows.filter(r=>r.g==='combo'),ext=sc==='kata'?rows.filter(r=>r.g==='ext'):[];
+  add([...combo.map(r=>r.list[0].k[0]),...ext.flatMap(r=>r.list.map(i=>i.k[0]))]);
+  const smalls=[];if(combo.length)smalls.push('ゃ','ゅ','ょ');if(ext.length)smalls.push('ぁ','ぃ','ぇ','ぉ');if(S.rows.includes('tsu'))smalls.push('っ');if(sc==='kata'&&S.rows.includes('long'))smalls.push('ー');
   let keys=groups;
   if(S.mix)keys=[shuffle(groups.flat())];
-  const key=c=>`<button type="button" class="k${'ゃゅょっ'.includes(c)?' sm':''}" data-k="${c}">${c}</button>`;
+  const key=c=>{c=K(c);return `<button type="button" class="k${SMALLS.includes(c)?' sm':''}" data-k="${c}">${c}</button>`};
   pad.className='pad'+(S.mix?' mix':'');
   pad.innerHTML=keys.map(g=>`<div class="g">${g.map(key).join('')}</div>`).join('')+
     `<div class="g">${smalls.map(key).join('')}<button type="button" class="k fn" data-fn="bs" aria-label="Backspace">⌫ Delete</button><button type="button" class="k fn" data-fn="ok" aria-label="Submit">Enter ↵</button></div>`;
@@ -461,43 +508,58 @@ $('#pad').addEventListener('click',e=>{const b=e.target.closest('.k');if(!b)retu
 
 /* ---------- game ---------- */
 let G={qs:[],i:0,res:[],state:'idle',t0:null,drill:false,to:0};
+let comp=false,pend=false; // an IME (keyboard or handwriting) is composing; an advance is waiting for it to finish
+const SMALLS='ゃゅょっぁぃぅぇぉャュョッァィゥェォ';
 function show(id){['start','game','res','cards'].forEach(s=>$('#'+s).hidden=s!==id);window.scrollTo(0,0)}
 function buildQs(){const p=pool(),n=roundSize();let out=[];
   while(out.length<n){const s=shuffle(p.slice());if(out.length&&s.length>1&&s[0].k===out[out.length-1].k)[s[0],s[1]]=[s[1],s[0]];out.push(...s)}
   return out.slice(0,n)}
-function startRound(qs,drill){clearTimeout(G.to);ac();G={qs,i:0,res:[],state:'answer',t0:null,drill,to:0};
+function startRound(qs,drill){clearTimeout(G.to);ac();pend=false;G={qs,i:0,res:[],state:'answer',t0:null,drill,to:0};
   const inp=$('#inp'),k2r=isK2R();inp.setAttribute('inputmode',k2r?'text':(S.pad?'none':'text'));inp.lang=k2r?'en':'ja';inp.classList.toggle('lat',k2r);
   inp.setAttribute('aria-label',k2r?'Your answer in romaji':'Your answer in hiragana');
-  $('#keysNote').textContent=k2r?'Type the romaji, then press Enter':(S.pad?'Tap the kana keys, then Enter':'Type with a Japanese keyboard, then press Enter');
-  buildPad();show('game');showQ()}
+  G.note=k2r?'Type the romaji, then press Enter.':(S.pad?'Tap the kana keys. A correct answer goes through by itself.':'Type or hand-write with a Japanese keyboard. A correct answer goes through by itself.');
+  $('#gstage').classList.toggle('padon',S.pad&&!k2r);show('game');showQ()}
 function updBar(){const n=G.qs.length;$('#qn').textContent=`${Math.min(G.i+1,n)} / ${n}`;$('#pf').style.width=(G.res.length/n*100)+'%';
   $('#nok').textContent=G.res.filter(r=>r.ok).length;$('#nng').textContent=G.res.filter(r=>!r.ok).length}
-function drawSheet(text){const ch=[...norm(text)];const cells=ch.length?ch:[''];
-  $('#sheet').innerHTML=cells.map(c=>`<div class="cell${'ゃゅょっャュョッ'.includes(c)&&c?' small':''}${c?'':' empty'}"><span>${esc(c)}</span></div>`).join('')+
-  `<svg class="ring" id="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="2" width="96" height="96" rx="40" ry="48" vector-effect="non-scaling-stroke" pathLength="1400"/></svg>`}
-function showQ(){const q=G.qs[G.i],k2r=isK2R();$('#prompt').textContent=k2r?'':roma(q.k);$('#prompt').hidden=k2r;$('#mean').textContent=S.hint?q.m:'';
-  const inp=$('#inp');inp.value='';inp.placeholder=G.i===0?(k2r?'start typing…':'start writing…'):'';inp.classList.remove('bad');
+function drawSheet(text){const q=G.qs[G.i],ch=[...norm(text)],sh=$('#sheet');
+  // writing: always at least 8 squares, so their size and place don't change as you type (and don't give away the length)
+  const n=Math.max(isK2R()?1:8,[...q.k].length,ch.length);sh.style.setProperty('--n',n);
+  sh.innerHTML=Array.from({length:n},(_,i)=>ch[i]||'').map(c=>`<div class="cell${c&&SMALLS.includes(c)?' small':''}${c?'':' empty'}"><span>${esc(c)}</span></div>`).join('')+
+  `<svg class="ring" id="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="2" width="96" height="96" rx="40" ry="48" vector-effect="non-scaling-stroke"/></svg>`}
+function showQ(){const q=G.qs[G.i],k2r=isK2R();$('#stag').textContent=q.s==='kata'?'カタカナ · katakana':'ひらがな · hiragana';
+  $('#prompt').textContent=k2r?'':roma(q.k);$('#prompt').hidden=k2r;$('#mean').textContent=S.hint?q.m:'';
+  if(G.padScript!==q.s)buildPad(q.s);
+  const inp=$('#inp');inp.value='';inp.placeholder=G.i===0?(k2r?'start typing…':'start writing…'):'';inp.classList.remove('bad');$('#keysNote').textContent=G.note;
   $('#fb').innerHTML='';$('#fb').className='fb';$('#sheet').classList.remove('shake');drawSheet(k2r?q.k:'');
-  G.state='answer';G.t0=G.i===0?null:performance.now();$('#tm').textContent='0.0s';updBar();if(!S.pad||!matchMedia('(pointer:coarse)').matches)inp.focus()}
-function onInput(){if(G.state==='answer'&&G.t0==null&&$('#inp').value)G.t0=performance.now();$('#inp').classList.remove('bad');if(!isK2R())drawSheet($('#inp').value)}
+  G.state='answer';G.t0=G.i===0?null:performance.now();$('#tm').textContent='0.0s';updBar();if(!S.pad||k2r||!matchMedia('(pointer:coarse)').matches)inp.focus()}
+function onInput(){const inp=$('#inp');if(G.state==='answer'&&G.t0==null&&inp.value)G.t0=performance.now();
+  if(G.state!=='answer'&&G.state!=='retype')return; // keep the answer and its circle on screen once it's done
+  inp.classList.remove('bad');
+  if(!isK2R()){drawSheet(inp.value);if(!comp&&norm(inp.value)===G.qs[G.i].k)$('#f').requestSubmit()}}
 $('#inp').addEventListener('input',onInput);
+$('#inp').addEventListener('compositionstart',()=>{comp=true});
+$('#inp').addEventListener('compositionend',()=>{comp=false;if(pend){pend=false;if(G.state==='done')next()}else onInput()});
+// an Enter that only confirms an IME or handwriting candidate must not submit the answer
+$('#inp').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.isComposing||e.keyCode===229||comp))e.preventDefault()});
+function advance(){if(comp)pend=true;else next()} // never clear the box mid-composition: the IME would put the text back
 const answerHTML=q=>isK2R()?`<div class="ans" style="font-family:inherit;font-weight:700">${esc(roma(q.k))}</div><div class="ex"><b style="font-family:'Klee One';font-size:18px;color:var(--ink)">${esc(q.k)}</b> · ${esc(q.m)}</div>`:`<div class="ans">${esc(q.k)}</div><div class="ex">${esc(roma(q.k))} · ${esc(q.m)}</div>`;
 function next(){G.i++;if(G.i>=G.qs.length)results();else showQ()}
 $('#f').addEventListener('submit',e=>{e.preventDefault();const inp=$('#inp'),q=G.qs[G.i],raw=inp.value,t=norm(raw),fb=$('#fb');
   if(G.state==='answer'){const ms=G.t0==null?0:performance.now()-G.t0;const ok=checkAns(q,raw);
     G.res.push({q,typed:raw.trim(),ok,ms});$('#tm').textContent=(ms/1000).toFixed(1)+'s';
     if(ok){G.state='done';chime();drawSheet(q.k);const r=$('#ring');requestAnimationFrame(()=>r.classList.add('on'));
-      fb.className='fb ok';fb.innerHTML=answerHTML(q);G.to=setTimeout(next,1100)}
+      fb.className='fb ok';fb.innerHTML=answerHTML(q);G.to=setTimeout(advance,1100)}
     else{G.state='retype';buzz();const sh=$('#sheet');sh.classList.remove('shake');void sh.offsetWidth;sh.classList.add('shake');
       const tip=isK2R()?diagnoseR(q.k,raw):diagnose(q.k,raw);const want=isK2R()?roma(q.k).replace(/'/g,''):q.k;fb.className='fb ng';
-      fb.innerHTML=answerHTML(q)+(tip?`<div class="tip">${esc(tip)}</div>`:'')+`<div class="go">${isK2R()?'Type':'Write'} <b style="font-family:${isK2R()?'inherit':"'Klee One'"}">${esc(want)}</b> and press Enter to continue.</div>`;
+      fb.innerHTML=answerHTML(q)+(tip?`<div class="tip">${esc(tip)}</div>`:'');
+      $('#keysNote').innerHTML=`${isK2R()?'Type':'Write'} <b style="font-family:${isK2R()?'inherit':"'Klee One'"};font-size:17px;color:var(--ink)">${esc(want)}</b> to continue${isK2R()?', then press Enter':''}.`;
       inp.value='';inp.placeholder=want;inp.classList.add('bad');if(!isK2R())drawSheet('')}
     updBar()}
-  else if(G.state==='retype'){if(checkAns(q,raw)){G.state='done';inp.classList.remove('bad');G.to=setTimeout(next,250)}
+  else if(G.state==='retype'){if(checkAns(q,raw)){G.state='done';inp.classList.remove('bad');G.to=setTimeout(advance,250)}
     else{inp.classList.add('bad');const sh=$('#sheet');sh.classList.remove('shake');void sh.offsetWidth;sh.classList.add('shake')}}
 });
 $('#restart').onclick=()=>startRound(G.qs,G.drill);
-$('#quit').onclick=()=>{clearTimeout(G.to);G.state='idle';renderGroups();show('start')};
+$('#quit').onclick=()=>{clearTimeout(G.to);pend=false;G.state='idle';renderGroups();show('start')};
 $('#snd').onclick=()=>{S.sound=!S.sound;save();syncSnd();if(S.sound)ac()};
 (function tick(){if(G.state==='answer'&&G.t0!=null)$('#tm').textContent=((performance.now()-G.t0)/1000).toFixed(1)+'s';requestAnimationFrame(tick)})();
 
@@ -546,7 +608,7 @@ function showCard(){const q=C.deck[C.i],fc=$('#fc');
   const k2r=isK2R(),fr=$('#fcR'),bk=$('#fcK');
   fr.textContent=k2r?q.k:roma(q.k);bk.textContent=k2r?roma(q.k):q.k;
   fr.style.fontFamily=k2r?"'Klee One',serif":'';bk.style.fontFamily=k2r?"'Zen Kaku Gothic New',system-ui,sans-serif":'';bk.style.fontWeight=k2r?'700':'';
-  $('#lblF').textContent=k2r?'Hiragana':'Romaji';$('#lblB').textContent=k2r?'Romaji':'Hiragana';
+  const sn=q.s==='kata'?'Katakana':'Hiragana';$('#lblF').textContent=k2r?sn:'Romaji → '+sn.toLowerCase();$('#lblB').textContent=k2r?'Romaji':sn;
   $('#fcM1').textContent=S.hint?q.m:'';$('#fcM2').textContent=`${k2r?q.k:roma(q.k)} · ${q.m}`;
   void fc.offsetWidth;fc.classList.remove('nt');
   const m=C.marks[C.i];$('#fcMark').textContent=m?(m==='ok'?'You marked this one “Got it”.':'You marked this one “Again”.'):'';

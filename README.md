@@ -1,10 +1,10 @@
-# Hiragana Practice
+# Kana Practice
 
-Browser games for learning hiragana:
+Browser games for learning hiragana and katakana (pick the script on the home page or in any game):
 
-- **Kana typing** (`kana.html`): see a hiragana, type how it sounds.
-- **Write words** (`words.html?m=write`): see a word in romaji, write it in hiragana.
-- **Read words** (`words.html?m=read`): see a word in hiragana, type it in romaji.
+- **Kana typing** (`kana.html`): see a kana, type how it sounds.
+- **Write words** (`words.html?m=write`): see a word in romaji, write it in kana (on-screen keys, Japanese keyboard or handwriting).
+- **Read words** (`words.html?m=read`): see a word in kana, type it in romaji.
 - **Word flashcards** (`words.html?m=cards`): flip cards in either direction.
 
 The word games only use real words made from the rows you choose.
@@ -19,4 +19,4 @@ Open a terminal in this folder and run:
 claude
 ```
 
-Claude Code reads `CLAUDE.md` for how the site is put together. Try asking for things like "add katakana rows to both games" or "add 50 more words for the ma and ra rows".
+Claude Code reads `CLAUDE.md` for how the site is put together. Try asking for things like "add more katakana loanwords" or "add 50 more words for the ma and ra rows".
