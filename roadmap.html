@@ -47,7 +47,7 @@ main{max-width:900px;margin:auto;padding:32px max(5vw,16px) 64px}
 .phase>summary::-webkit-details-marker{display:none}
 .phase>summary i{font-style:normal;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;flex:none;color:var(--mute)}
 .phase.cur>summary i{border-color:var(--ai);background:var(--ai);color:var(--on)}
-.phase.done>summary i{border-color:var(--verm);color:var(--verm)}
+.phase.done>summary i{border-color:var(--verm);background:var(--verm);color:#fff}
 .cnt{margin-left:auto;color:var(--mute);font-size:14px;font-weight:500;white-space:nowrap}
 .phase>summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:translateY(-2px) rotate(45deg);margin-right:4px}
 .phase[open]>summary::after{transform:translateY(2px) rotate(225deg)}
@@ -62,7 +62,8 @@ label.item{cursor:pointer}
 .item .st{flex:none;color:var(--mute);font-size:13.5px;white-space:nowrap}
 /* the vermilion "maru" marks a finished step, as in the games */
 .maru{flex:none;appearance:none;margin:0;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:transparent;cursor:pointer}
-.ok .maru{border:3px solid var(--verm)}
+.ok .maru{border-color:var(--verm);background:var(--verm) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.ok .txt,.ok .txt a{color:var(--mute)}
 .les{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:0 0 12px}
 .les button{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-weight:500;color:var(--mute)}
 .les button[aria-pressed=true]{border-color:var(--verm);color:var(--verm);font-weight:700}
