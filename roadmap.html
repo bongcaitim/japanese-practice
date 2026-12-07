@@ -27,51 +27,70 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nav{display:flex;gap:4px;flex-wrap:wrap}.nav a{color:inherit;text-decoration:none;padding:6px 10px;border-radius:8px;font-size:14px;font-weight:500;opacity:.85}.nav a:hover{opacity:1;background:rgba(255,255,255,.14)}.nav a[aria-current=page]{opacity:1;background:rgba(255,255,255,.2)}.nav .sm{display:none}
 main{max-width:900px;margin:auto;padding:32px max(5vw,16px) 64px}
 .lead{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
-.sub{color:var(--mute);margin:0 0 16px;max-width:62ch}
-.now{display:inline-block;background:var(--aiSoft);color:var(--ai);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
-.phase{border-top:1.5px solid var(--line);margin-top:28px;padding-top:4px}
-.step{display:flex;align-items:center;gap:10px;font-size:19px;margin:20px 0 4px}
-.step i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--ai);color:var(--on);display:grid;place-items:center;font-size:14px;flex:none}
-.phase.done .step i{background:var(--verm)}
-.step .cnt{margin-left:auto;color:var(--mute);font-size:14px;font-weight:500;white-space:nowrap}
-.when{color:var(--mute);margin:0 0 6px;font-size:15px}
-.goal{margin:0 0 6px;font-weight:700}
-.intro{margin:0 0 12px;max-width:66ch}
-.list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
-.item{display:flex;gap:12px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;min-height:56px}
+.sub{color:var(--mute);margin:0 0 24px;max-width:62ch}
+/* where you are: five steps in a strip */
+.path{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.path li{border-top:4px solid var(--line);padding-top:6px;font-size:13px;color:var(--mute);line-height:1.3}
+.path b{display:block;font-size:15px}
+.path .done{border-color:var(--verm)}.path .cur{border-color:var(--ai);color:var(--ink)}.path .cur b{color:var(--ai)}
+/* the focus: the one thing to do next */
+.next{background:var(--aiSoft);border-radius:18px;padding:22px 24px;margin:0 0 36px}
+.next .lab{margin:0;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ai)}
+.next h2{font-size:24px;line-height:1.25;margin:4px 0 8px}
+.next p{margin:0 0 6px;max-width:60ch}
+.next .prog{color:var(--mute);font-size:15px}
+.next ol{margin:4px 0 6px;padding-left:22px;max-width:60ch}
+.btn{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;background:var(--verm);color:#fff;border:0;border-radius:12px;padding:10px 18px;font-weight:700;text-decoration:none}
+/* the steps: plain rows, only the current one open */
+.phase{border-top:1px solid var(--line)}
+.phase>summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:58px;cursor:pointer;font-size:18px;font-weight:700}
+.phase>summary::-webkit-details-marker{display:none}
+.phase>summary i{font-style:normal;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;flex:none;color:var(--mute)}
+.phase.cur>summary i{border-color:var(--ai);background:var(--ai);color:var(--on)}
+.phase.done>summary i{border-color:var(--verm);color:var(--verm)}
+.cnt{margin-left:auto;color:var(--mute);font-size:14px;font-weight:500;white-space:nowrap}
+.phase>summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:translateY(-2px) rotate(45deg);margin-right:4px}
+.phase[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.body{padding:0 0 20px 40px}
+.when{color:var(--mute);margin:0 0 12px;font-size:15px;max-width:62ch}
+.list{list-style:none;margin:0;padding:0}.list>li+li{border-top:1px solid var(--line)}
+.item{display:flex;gap:12px;align-items:center;padding:10px 0;min-height:52px}
 label.item{cursor:pointer}
-.item.ok{border-color:var(--verm);background:var(--vermSoft)}
 .item .txt{flex:1}
+.item a{color:inherit;font-weight:500;text-decoration:none}.item a:hover{color:var(--ai);text-decoration:underline}
 .item small{display:block;color:var(--mute);font-size:13.5px}
+.item .st{flex:none;color:var(--mute);font-size:13.5px;white-space:nowrap}
 /* the vermilion "maru" marks a finished step, as in the games */
-.maru{flex:none;appearance:none;margin:0;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:var(--bg)}
-.ok .maru{border:3.5px solid var(--verm)}
-.go{flex:none;align-self:center;color:var(--ai);font-weight:700;text-decoration:none;padding:10px 4px;min-height:44px;display:grid;place-items:center}
+.maru{flex:none;appearance:none;margin:0;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:transparent;cursor:pointer}
+.ok .maru{border:3px solid var(--verm)}
 .les{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:0 0 12px}
-.les button{height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-weight:700}
-.les button[aria-pressed=true]{border-color:var(--verm);background:var(--vermSoft);color:var(--verm)}
-details{margin:0 0 12px}summary{cursor:pointer;color:var(--ai);font-weight:500;min-height:44px;display:flex;align-items:center}
+.les button{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-weight:500;color:var(--mute)}
+.les button[aria-pressed=true]{border-color:var(--verm);color:var(--verm);font-weight:700}
+.rounds{border-top:1px solid var(--line);margin-top:24px}
+.rounds h2{display:flex;align-items:center;font-size:18px;margin:18px 0 4px}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:14.5px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 th{color:var(--mute);font-weight:500}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .foot{margin-top:28px;color:var(--mute);font-size:14px}
-@media(max-width:600px){.top .w{flex-wrap:wrap;padding:10px 16px;gap:6px 12px}.logo{height:34px}.top h1{font-size:18px}.nav{width:100%;margin:0 -6px}.nav a{padding:6px 8px}.nav .lg{display:none}.nav .sm{display:inline}.item{padding:10px 12px}}
+@media(max-width:600px){.top .w{flex-wrap:wrap;padding:10px 16px;gap:6px 12px}.logo{height:34px}.top h1{font-size:18px}.nav{width:100%;margin:0 -6px}.nav a{padding:6px 8px}.nav .lg{display:none}.nav .sm{display:inline}
+  .path span{display:none}.path b{font-size:13px}.next{padding:18px;margin-left:-4px;margin-right:-4px}.next h2{font-size:21px}.body{padding-left:0}.phase>summary{font-size:17px}}
 </style>
 </head>
 <body>
 <header class="top"><div class="w"><span class="logo" aria-hidden="true">日本語</span><h1>Roadmap</h1><nav class="nav" aria-label="Site"><a href="index.html">Home</a><a href="kana.html"><span class="lg">Kana typing</span><span class="sm">Kana</span></a><a href="words.html?m=write"><span class="lg">Write words</span><span class="sm">Write</span></a><a href="words.html?m=read"><span class="lg">Read words</span><span class="sm">Read</span></a><a href="words.html?m=cards"><span class="lg">Word flashcards</span><span class="sm">Cards</span></a><a href="roadmap.html" aria-current="page"><span class="lg">Roadmap</span><span class="sm">Plan</span></a></nav></div></header>
 <main>
   <p class="lead">From kana to JLPT N4.</p>
-  <p class="sub">Kana first, then Minna no Nihongo I and II, learning each lesson’s words just before the lesson. About 10–12 months at an hour a day. The kana steps tick themselves from your game rounds; tick the rest yourself.</p>
-  <p class="now" id="now"></p>
+  <p class="sub">Kana first, then Minna no Nihongo I and II. About 10–12 months at an hour a day. Kana steps tick themselves from your game rounds; tick the rest yourself.</p>
+  <ol class="path" id="path" aria-label="Your progress"></ol>
+  <section class="next" id="next" aria-live="polite"></section>
   <div id="phases"></div>
-  <section class="phase">
-    <h2 class="step">Your recent rounds</h2>
-    <p class="when">Timed rounds from the kana and word games (not drills or flashcards).</p>
+  <section class="rounds">
+    <h2>Your saved rounds<span class="cnt" id="nlog"></span></h2>
+    <p class="when">Every timed round of Kana typing, Read words and Write words is saved in this browser. Drill rounds and flashcards aren’t.</p>
     <div class="scroll"><table id="log"></table></div>
   </section>
-  <p class="foot">Daily beats cramming: an hour every day does far more than seven hours at the weekend. Never skip Anki, even if you only have 10 minutes. Progress is saved in your browser only.</p>
+  <p class="foot">An hour every day does far more than seven hours at the weekend. Never skip Anki, even if you only have 10 minutes.</p>
 </main>
 <script>
 {
@@ -108,52 +127,70 @@ const passed=id=>{const d=passDays(M[id]);return d.length>=DAYS?d[DAYS-1]:''};
 const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 const reviews=(a,b)=>range(0,(b-a+1)/5-1).map(i=>({id:`rev${a+i*5}`,t:`Review lessons ${a+i*5}–${a+i*5+4} (2–3 days, the 復習 pages)`}));
 const PH=[
-  {t:'Get ready',when:'A few days',items:[
+  {t:'Get ready',short:'Ready',len:'Days',when:'A few days.',items:[
     {id:'book',t:'Get Minna no Nihongo Shokyū I: the main book, the Vietnamese translation and grammar book, and the audio'},
     {id:'anki',t:'Install Anki and add a Minna no Nihongo deck with Vietnamese meanings'}]},
-  {t:'Hiragana and katakana',when:'2–3 weeks: hiragana in week 1, katakana in week 2, then review until reading is automatic',goal:'Goal: read a hiragana sentence without stopping.',
-    intro:`These tick themselves. Each needs a round of at least ${MIN_N} questions with those rows selected, passed on ${DAYS} different days, so one lucky round isn’t enough. Drill rounds don’t count. Also write each new kana by hand and say it aloud. Learn 10–15 new kana a day.`,
+  {t:'Hiragana and katakana',short:'Kana',len:'2–3 weeks',when:`2–3 weeks. Hiragana in week 1, katakana in week 2, then review. Learn 10–15 new kana a day, writing each by hand and saying it aloud. Goal: read a hiragana sentence without stopping. Each step needs a round of ${MIN_N}+ questions passed on ${DAYS} different days.`,
     metrics:Object.keys(M)},
-  {t:'First words',when:'2 weeks',intro:'Before lesson 1, learn the words of lessons 1–5 in Anki (about 150–200 words): 15–20 new words a day, and finish all your reviews. Learn them in kana first and listen to the audio for the pronunciation. Tick a lesson when its words are done.',lessons:[1,5],pre:'v',unit:'words'},
-  {t:'Minna no Nihongo I',when:'4–5 months, 2–3 lessons a week',goal:'Goal: about JLPT N5.',cycle:true,lessons:[1,25],pre:'m',items:[
-    {id:'kanji',t:'Start kanji at about lesson 6: 3–5 a day, from Basic Kanji Book or the kanji in each lesson’s words'},...reviews(1,25)]},
-  {t:'Minna no Nihongo II',when:'4–5 months, same lesson cycle',goal:'Goal: about JLPT N4.',lessons:[26,50],pre:'m',items:[
-    {id:'listen',t:'Listen every day: Nihongo con Teppei for Beginners, or Comprehensible Japanese videos'},
-    {id:'tadoku',t:'Read easy graded readers (Tadoku 多読, levels 0–1, free to download)'},...reviews(26,50),
+  {t:'First words',short:'Words',len:'2 weeks',when:'2 weeks. Before lesson 1, learn the words of lessons 1–5 in Anki: 15–20 new words a day, in kana first, with the audio.',lessons:[1,5],pre:'v',unit:'words'},
+  {t:'Minna no Nihongo I',short:'Minna I',len:'4–5 months',when:'4–5 months, 2–3 lessons a week. Goal: about JLPT N5.',lessons:[1,25],pre:'m',items:[
+    {id:'kanji',t:'Start kanji at about lesson 6: 3–5 a day'},...reviews(1,25)]},
+  {t:'Minna no Nihongo II',short:'Minna II',len:'4–5 months',when:'4–5 months, same lesson cycle. Goal: about JLPT N4.',lessons:[26,50],pre:'m',items:[
+    {id:'listen',t:'Listen every day: Nihongo con Teppei for Beginners, or Comprehensible Japanese'},
+    {id:'tadoku',t:'Read easy graded readers (Tadoku 多読, levels 0–1, free)'},...reviews(26,50),
     {id:'n4',t:'Take JLPT N4 (held in July and December)'}]},
 ];
-const CYCLE=[['1','Learn the words of the next lesson (stay one lesson ahead)'],['2','Read the grammar in the translation book; watch a video lesson if needed'],['3','Do practice A, B and C in the main book'],['4','Listen to and shadow the conversation; do the 問題 exercises'],['5','Review, and write 5–10 sentences with the new grammar']];
+const CYCLE=['Learn the words of the next lesson, so you stay one ahead','Read the grammar in the translation book; watch a video lesson if needed','Do practice A, B and C in the main book','Listen to the conversation and shadow it; do the 問題 exercises','Review, and write 5–10 sentences with the new grammar'];
 
-function metricHTML(id){const m=M[id],rs=rounds(m),p=passed(id),d=passDays(m).length,[gn,href]=GAME[m.g];
-  const best=rs.slice().sort((a,b)=>b.acc-a.acc||a.avg-b.avg)[0];
-  const st=p?`Passed on ${p}`:best?`Best: ${best.acc}%${m.avg?` · ${fmt(best.avg)} average`:''} on ${esc(best.d)} · met on ${Math.min(d,DAYS)} of ${DAYS} days`:'No rounds with these rows yet';
-  return `<li class="item${p?' ok':''}"><span class="maru" role="img" aria-label="${p?'Done':'Not done yet'}"></span><span class="txt"><b>${m.t}</b>
-    <small>${gn}, ${m.rows}: ${m.acc}% or better${m.avg?`, ${(m.avg/1000).toFixed(1)}s or faster on average`:` (${m.note})`}</small><small>${st}</small></span>
-    <a class="go" href="${href}" data-s="${m.s}">Practise</a></li>`}
+const ids=p=>[...(p.metrics||[]),...(p.lessons?range(...p.lessons).map(n=>p.pre+n):[]),...(p.items||[]).map(x=>x.id)];
+const isDone=id=>M[id]?passed(id):D[id];
+const crit=m=>`${GAME[m.g][0]} · ${m.rows} · ${m.acc}%${m.avg?` · ${(m.avg/1000).toFixed(1)}s`:''}`;
+
+function metricHTML(id){const m=M[id],p=passed(id),d=passDays(m).length,n=rounds(m).length;
+  return `<li><div class="item${p?' ok':''}"><span class="maru" role="img" aria-label="${p?'Done':'Not done yet'}"></span>
+    <span class="txt"><a href="${GAME[m.g][1]}" data-s="${m.s}">${m.t}</a><small>${crit(m)}</small></span>
+    <span class="st">${p?`Done ${p}`:n?`${Math.min(d,DAYS)} of ${DAYS} days`:''}</span></div></li>`}
 function itemHTML(it){const d=D[it.id];
-  return `<li><label class="item${d?' ok':''}"><input type="checkbox" class="maru" data-id="${it.id}"${d?' checked':''}><span class="txt">${esc(it.t)}${d?`<small>Done ${esc(d)}</small>`:''}</span></label></li>`}
+  return `<li><label class="item${d?' ok':''}"><input type="checkbox" class="maru" data-id="${it.id}"${d?' checked':''}><span class="txt">${esc(it.t)}</span>${d?`<span class="st">Done ${esc(d)}</span>`:''}</label></li>`}
 
-function render(){let cur=-1;
-  $('#phases').innerHTML=PH.map((p,i)=>{
-    const ids=[...(p.metrics||[]),...(p.items||[]).map(x=>x.id),...(p.lessons?range(...p.lessons).map(n=>p.pre+n):[])];
-    const done=ids.filter(id=>M[id]?passed(id):D[id]).length,all=done===ids.length;if(!all&&cur<0)cur=i;
-    return `<section class="phase${all?' done':''}"><h2 class="step"><i>${all?'✓':i}</i>${p.t}<span class="cnt">${done} / ${ids.length}</span></h2>
-      <p class="when">${p.when}</p>${p.goal?`<p class="goal">${p.goal}</p>`:''}${p.intro?`<p class="intro">${p.intro}</p>`:''}
-      ${p.cycle?`<details><summary>Each lesson in 4–5 days</summary><div class="scroll"><table><tbody>${CYCLE.map(([d,t])=>`<tr><td>Day ${d}</td><td>${t}</td></tr>`).join('')}</tbody></table></div></details>`:''}
+// the focus card: the first unfinished thing in the current step
+function nextHTML(cur){if(cur<0)return '<p class="lab">All done</p><h2>おめでとう! You finished the roadmap.</h2>';
+  const p=PH[cur],lab=`<p class="lab">Up next · step ${cur}, ${p.short}</p>`;
+  const mid=(p.metrics||[]).find(id=>!passed(id));
+  if(mid){const m=M[mid],best=rounds(m).sort((a,b)=>b.acc-a.acc||a.avg-b.avg)[0],d=Math.min(passDays(m).length,DAYS),[gn,href]=GAME[m.g];
+    return lab+`<h2>${m.t}</h2><p>In ${gn}, select ${m.rows}. Score ${m.acc}% or better${m.avg?` at ${(m.avg/1000).toFixed(1)}s or faster on average`:` (${m.note})`}, on ${DAYS} different days.</p>
+      <p class="prog">${best?`Best so far: ${best.acc}%${m.avg?` · ${fmt(best.avg)}`:''} · passed on ${d} of ${DAYS} days`:'No rounds with these rows yet.'}</p>
+      <a class="btn" href="${href}" data-s="${m.s}">Practise in ${gn}</a>`}
+  const n=p.lessons&&range(...p.lessons).find(n=>!D[p.pre+n]);
+  if(n)return lab+(p.unit?`<h2>Lesson ${n} words</h2><p>Learn them in Anki: 15–20 new words a day, and finish your reviews.</p>`
+      :`<h2>Lesson ${n}</h2><p>One lesson in 4–5 days:</p><ol>${CYCLE.map(t=>`<li>${t}</li>`).join('')}</ol>`)+
+    `<button class="btn" data-id="${p.pre+n}">Mark lesson ${n}${p.unit?' words':''} done</button>`;
+  const it=p.items.find(x=>!D[x.id]);
+  return lab+`<h2>${esc(it.t)}</h2><button class="btn" data-id="${it.id}">Mark done</button>`}
+
+function render(){
+  const all=PH.map(p=>ids(p).filter(isDone).length),cur=PH.findIndex((p,i)=>all[i]<ids(p).length);
+  const was=[...document.querySelectorAll('#phases details')].map(d=>d.open);
+  $('#path').innerHTML=PH.map((p,i)=>`<li class="${all[i]===ids(p).length?'done':i===cur?'cur':''}"${i===cur?' aria-current="step"':''}><b>${p.short}</b><span>${p.len}</span></li>`).join('');
+  $('#next').innerHTML=nextHTML(cur);
+  $('#phases').innerHTML=PH.map((p,i)=>{const n=ids(p).length,dn=all[i]===n;
+    return `<details class="phase${dn?' done':i===cur?' cur':''}"${(was.length?was[i]:i===cur)?' open':''}><summary><i>${dn?'✓':i}</i>${p.t}<span class="cnt">${all[i]} / ${n}</span></summary><div class="body">
+      <p class="when">${p.when}</p>
       ${p.lessons?`<div class="les" role="group" aria-label="${p.t}: lessons">${range(...p.lessons).map(n=>{const d=D[p.pre+n];
         return `<button data-id="${p.pre+n}" aria-pressed="${!!d}" aria-label="Lesson ${n}${p.unit?' '+p.unit:''}"${d?` title="Done ${esc(d)}"`:''}>${n}</button>`}).join('')}</div>`:''}
-      <ul class="list">${(p.metrics||[]).map(metricHTML).join('')}${(p.items||[]).map(itemHTML).join('')}</ul></section>`}).join('');
-  $('#now').textContent=cur<0?'All done. おめでとう!':`Now: step ${cur}, ${PH[cur].t}`;
+      <ul class="list">${(p.metrics||[]).map(metricHTML).join('')}${(p.items||[]).map(itemHTML).join('')}</ul></div></details>`}).join('');
   const NAME={basic:'basic',voiced:'dakuten',combo:'combinations',extra:'っ ー',ext:'foreign sounds'},SC={hira:'Hiragana',kata:'Katakana',both:'Both'};
+  $('#nlog').textContent=LOG.length?`${LOG.length} saved`:'';
   $('#log').innerHTML=LOG.length?`<thead><tr><th>Date</th><th>Game</th><th>Script</th><th>Full row groups</th><th class="n">Questions</th><th class="n">Correct</th><th class="n">Average</th></tr></thead><tbody>`+
     LOG.slice(-15).reverse().map(r=>`<tr><td>${esc(r.d)}</td><td>${GAME[r.g]?GAME[r.g][0]:esc(r.g)}</td><td>${SC[r.s]||esc(r.s)}</td><td>${(r.full||[]).map(g=>NAME[g]||esc(g)).join(', ')||'some rows'}</td><td class="n">${+r.n}</td><td class="n">${+r.acc}%</td><td class="n">${fmt(+r.avg)}</td></tr>`).join('')+'</tbody>'
     :'<tbody><tr><td>No rounds yet. Play a round of Kana typing to start.</td></tr></tbody>'}
 
-$('#phases').addEventListener('click',e=>{
-  const a=e.target.closest('a.go');if(a){try{localStorage.setItem('kanaScript',a.dataset.s)}catch(x){}return}
-  const b=e.target.closest('.les button');if(b){const id=b.dataset.id;if(D[id])delete D[id];else D[id]=today();save();render();$(`.les button[data-id="${id}"]`).focus()}});
-$('#phases').addEventListener('change',e=>{const c=e.target.closest('input[data-id]');if(!c)return;const id=c.dataset.id;
-  if(c.checked)D[id]=today();else delete D[id];save();render();$(`input[data-id="${id}"]`).focus()});
+const toggle=id=>{if(D[id])delete D[id];else D[id]=today();save();render()};
+$('main').addEventListener('click',e=>{
+  const a=e.target.closest('a[data-s]');if(a){try{localStorage.setItem('kanaScript',a.dataset.s)}catch(x){}return}
+  const b=e.target.closest('button[data-id]');if(b){const id=b.dataset.id,inCard=!!b.closest('#next');toggle(id);
+    (inCard?$('#next .btn'):$(`.les button[data-id="${id}"]`))?.focus()}});
+$('#phases').addEventListener('change',e=>{const c=e.target.closest('input[data-id]');if(!c)return;toggle(c.dataset.id);$(`input[data-id="${c.dataset.id}"]`)?.focus()});
 render();
 }
 </script>
