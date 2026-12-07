@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kana typing · Kana practice</title>
+<title>Kana typing · Japanese practice</title>
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -124,7 +124,7 @@ td.k{font-family:"Klee One";font-size:22px;font-weight:600}
 </style>
 </head>
 <body>
-<header class="top"><div class="w"><span class="logo" aria-hidden="true">あア</span><h1>Kana typing</h1><nav class="nav" aria-label="Site"><a href="index.html">Home</a><a href="kana.html" aria-current="page"><span class="lg">Kana typing</span><span class="sm">Kana</span></a><a href="words.html?m=write"><span class="lg">Write words</span><span class="sm">Write</span></a><a href="words.html?m=read"><span class="lg">Read words</span><span class="sm">Read</span></a><a href="words.html?m=cards"><span class="lg">Word flashcards</span><span class="sm">Cards</span></a></nav></div></header>
+<header class="top"><div class="w"><span class="logo" aria-hidden="true">あア</span><h1>Kana typing</h1><nav class="nav" aria-label="Site"><a href="index.html">Home</a><a href="kana.html" aria-current="page"><span class="lg">Kana typing</span><span class="sm">Kana</span></a><a href="words.html?m=write"><span class="lg">Write words</span><span class="sm">Write</span></a><a href="words.html?m=read"><span class="lg">Read words</span><span class="sm">Read</span></a><a href="words.html?m=cards"><span class="lg">Word flashcards</span><span class="sm">Cards</span></a><a href="roadmap.html"><span class="lg">Roadmap</span><span class="sm">Plan</span></a></nav></div></header>
 <main>
 
 <section id="start">
@@ -416,6 +416,10 @@ function results(){G.state='idle';const R=G.res,n=R.length,ok=R.filter(r=>r.ok);
     .map(([c,v,l])=>`<div class="stat ${c}"><b>${v}</b><span>${l}</span></div>`).join('');
   // personal best
   let box='';
+  // round log for roadmap.html: which row groups were fully selected, so milestones can check coverage
+  if(!G.drill&&ok.length)try{const L=JSON.parse(localStorage.getItem('kanaLog.v1')||'[]'),V=visRows();
+    L.push({d:new Date().toLocaleDateString('sv'),g:'kana',s:SCRIPT,full:[...new Set(V.map(r=>r.g))].filter(g=>V.every(r=>r.g!==g||S.rows.includes(r.id))),n,acc,avg:Math.round(avgC)});
+    localStorage.setItem('kanaLog.v1',JSON.stringify(L.slice(-500)))}catch(e){}
   if(!G.drill&&ok.length){const pb=getPB();const better=!pb||acc>pb.acc||(acc===pb.acc&&avgC<pb.avg);
     if(better){setPB({acc,avg:Math.round(avgC),n,date:new Date().toISOString().slice(0,10)});
       box=`<div class="pb new"><b>New personal best for these rows!</b> ${acc}% · ${fmt(avgC)} average${pb?` (was ${pb.acc}% · ${fmt(pb.avg)})`:''}</div>`}

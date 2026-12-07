@@ -1,6 +1,6 @@
-# Kana Practice
+# Japanese Practice
 
-A small static website for learning hiragana and katakana. No framework, no build step, no backend.
+A small static website for learning Japanese: kana games and a study roadmap, with more Japanese learning tools to come. No framework, no build step, no backend.
 
 ## Files
 
@@ -9,6 +9,7 @@ A small static website for learning hiragana and katakana. No framework, no buil
 | `index.html` | Home page: pick a script (step 1), then a game (steps 2 and 3) |
 | `kana.html` | **Kana typing**: one kana is shown, the learner types its romaji |
 | `words.html` | Three word games in one file, picked by URL: `?m=write` **Write words** (romaji → kana, on-screen kana keys, a Japanese keyboard or handwriting; the default), `?m=read` **Read words** (kana → romaji), `?m=cards` **Word flashcards** (either direction, saved as `cdir`). Real words made only from the selected rows. Each has its own nav entry and home card |
+| `roadmap.html` | **Roadmap** from kana to JLPT N4 (Minna no Nihongo I and II). Kana milestones tick themselves from `kanaLog.v1` (thresholds in `M`: a round of 20+ questions with those row groups fully selected, passed on 2 different days); textbook steps are ticked by hand |
 | `tools/check.mjs` | Syntax check for the inline scripts (`node tools/check.mjs`) |
 
 Each page is one self-contained HTML file: its CSS is in `<style>`, its JavaScript is in one `<script>` at the end of `<body>`, wrapped in `{ }`. Keep it that way unless asked to split things up. The only external resource is Google Fonts (Klee One for kana, Zen Kaku Gothic New for UI text).
@@ -42,6 +43,8 @@ python -m http.server 8000
 - **Saved data** is in `localStorage` (always wrapped in try/catch):
   - kana.html: `hiraganaTyping.v1` (settings), `hiraganaTyping.pb.*` (personal bests per row selection)
   - words.html: `hiraganaWords.v1` (settings), `hiraganaWords.pb.*`
+  - kana.html and words.html append each timed, non-drill round to `kanaLog.v1` (last 500): `{d, g:'kana'|'read'|'write', s, full:[row groups fully selected], n, acc, avg}`; roadmap.html reads it
+  - roadmap.html: `roadmap.v1` (`{stepId: date}` for ticked steps)
   - all pages: `kanaScript`. Personal-best keys get a `.kata` or `.both` suffix for those scripts (hiragana keys are unchanged).
   If you change the shape of saved settings, keep old saved values working (merge with defaults, as the code does now).
 - **Typing box** (words.html), kept steady for phone keyboards and handwriting input:

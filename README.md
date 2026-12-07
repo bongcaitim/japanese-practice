@@ -1,11 +1,12 @@
-# Kana Practice
+# Japanese Practice
 
-Browser games for learning hiragana and katakana (pick the script on the home page or in any game):
+Japanese study tools. For now: browser games for learning hiragana and katakana (pick the script on the home page or in any game):
 
 - **Kana typing** (`kana.html`): see a kana, type how it sounds.
 - **Write words** (`words.html?m=write`): see a word in romaji, write it in kana (on-screen keys, Japanese keyboard or handwriting).
 - **Read words** (`words.html?m=read`): see a word in kana, type it in romaji.
 - **Word flashcards** (`words.html?m=cards`): flip cards in either direction.
+- **Roadmap** (`roadmap.html`): a study plan from kana to JLPT N4 with Minna no Nihongo. The kana steps tick themselves from your game rounds.
 
 The word games only use real words made from the rows you choose.
 
