@@ -66,6 +66,15 @@ th{color:var(--mute);font-weight:500}
 #back{width:100%}
 .say{position:absolute;top:10px;right:10px;width:44px;height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:18px}
 .card .tag{position:absolute;top:10px;left:14px;line-height:44px;font-size:13px;color:var(--mute)}
+.wl{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.wl li{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px 12px;align-items:center}
+.wl .w{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;overflow-wrap:anywhere}
+.wl .k{font-family:"Klee One",serif;font-weight:600;font-size:26px}
+.wl .kj{font-family:"Klee One",serif;font-weight:600;font-size:19px;color:var(--ai)}
+.wl .mn{flex-basis:100%}
+.wl .ex{overflow-wrap:anywhere}.wl .ex span{display:block;color:var(--mute);font-size:15px}.wl .ex .jx{color:var(--ink);font-size:17px}
+.pl{width:44px;height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:18px}
+.pl.s{font-size:14px}
 .card .tap{color:var(--mute);font-size:13px;margin-top:10px}
 .rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(520px,100%);margin:16px auto 0}
 .rate .btn{min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;padding:0 8px}
@@ -101,6 +110,8 @@ th{color:var(--mute);font-weight:500}
     <label>Front<small>The Japanese you read</small><select id="cF"></select></label>
     <label>Back: meaning<small>Shown when you turn the card</small><select id="cM"></select></label>
     <label>Back: also show<small>For example the kanji or the kana</small><select id="cX"></select></label>
+    <label>Example sentence<small>Shown in the word list</small><select id="cS"></select></label>
+    <label>Example meaning<small>Its translation</small><select id="cE"></select></label>
   </div>
   <div class="scroll"><table id="prev"></table></div>
   <div class="row"><button class="btn main" id="useDeck">Use this deck</button><button class="btn" id="mapBack">Choose another file</button></div>
@@ -115,7 +126,7 @@ th{color:var(--mute);font-weight:500}
     <div class="stat"><b id="sKnown">0</b><span>words learned</span></div>
     <div class="stat"><b id="sAll">0</b><span>words in the deck</span></div>
   </div>
-  <button class="btn main" id="go">Study now</button>
+  <div class="row"><button class="btn main" id="go">Study now</button><button class="btn" id="toList">Word list</button></div>
   <h2>Settings</h2>
   <label class="set"><input type="number" id="nNew" min="0" max="200" step="1"><span>new words a day <span style="color:var(--mute)">(the roadmap suggests 15–20)</span></span></label>
   <label class="set" id="lesS"><select id="les"></select><span>where new words come from <span id="lesN" style="color:var(--mute)"></span></span></label>
@@ -123,6 +134,12 @@ th{color:var(--mute);font-weight:500}
   <label class="set"><input type="checkbox" id="auto" style="width:22px;height:22px"><span>Play each word’s audio when its Japanese is shown</span></label>
   <div class="row"><button class="btn" id="replace">Load a different deck</button><button class="btn" id="remove">Remove deck and progress</button></div>
   <p class="foot">New words come in the order of the deck, so a Minna no Nihongo deck goes lesson by lesson. Each card shows its lesson in the corner. Tick each lesson’s words on your <a href="roadmap.html">roadmap</a> when you have seen them all.</p>
+</section>
+
+<section id="list" hidden>
+  <div class="row" style="margin-top:0"><button class="btn" id="lBack">← Back</button><select id="lLes" aria-label="Lesson"></select></div>
+  <p class="sub" id="lSub" style="margin:14px 0 0"></p>
+  <ol class="wl" id="wl"></ol>
 </section>
 
 <section id="study" hidden>
@@ -147,7 +164,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const today=()=>new Date().toLocaleDateString('sv');
 const addDays=(d,n)=>{const t=new Date(d+'T12:00');t.setDate(t.getDate()+n);return t.toLocaleDateString('sv')};
 
-/* vocab.v1 = {cards:[{f,x,m,a:sound file name,t:first tag, e.g. Lesson_01}], name, nNew, auto, dir:'jp'|'vi' (side shown first), les:tag new words come from ('' = all)}; sound files are in IndexedDB 'vocab.audio'; vocab.p.v1 = {p:{'front\tmeaning' ('r\t…' when meaning first):{d:due,i:interval days,e:ease,l:lapses}}, day, nw:new seen that day} */
+/* vocab.v1 = {cards:[{f,x,m,a:sound file name,t:first tag, e.g. Lesson_01,s:example sentence,e:its meaning}], name, nNew, auto, dir:'jp'|'vi' (side shown first), les:tag new words come from ('' = all), ll:lesson shown in the word list}; sound files are in IndexedDB 'vocab.audio'; vocab.p.v1 = {p:{'front\tmeaning' ('r\t…' when meaning first):{d:due,i:interval days,e:ease,l:lapses}}, day, nw:new seen that day} */
 const load=(k,def)=>{try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'?{...def,...v}:def}catch(e){return def}};
 let D=load('vocab.v1',{cards:[],name:'',nNew:20,auto:true,dir:'jp',les:''});
 let P=load('vocab.p.v1',{p:{},day:'',nw:0});
@@ -155,7 +172,7 @@ let P=load('vocab.p.v1',{p:{},day:'',nw:0});
 const save=()=>{try{localStorage.setItem('vocab.v1',JSON.stringify(D));localStorage.setItem('vocab.p.v1',JSON.stringify(P));return true}catch(e){return false}};
 // meaning-first cards are scheduled apart from Japanese-first ones, as Anki does with reverse cards
 const key=c=>(D.dir==='vi'?'r\t':'')+c.f+'\t'+c.m;
-function show(id){['imp','mapS','home','study'].forEach(s=>$('#'+s).hidden=s!==id);window.scrollTo(0,0)}
+function show(id){['imp','mapS','home','list','study'].forEach(s=>$('#'+s).hidden=s!==id);window.scrollTo(0,0)}
 
 /* ---------- sound (same chime as the games) ---------- */
 let AC=null,unlocked=false;
@@ -202,19 +219,24 @@ function guess(){const n=Math.max(...T.rows.map(r=>r.length)),cols=[...Array(n).
   const share=(c,test)=>sample.filter(r=>test(clean(r[c]||'',T.html))).length;
   const by=test=>cols.slice().sort((a,b)=>share(b,test)-share(a,test))[0];
   const f=by(s=>KANA.test(s))??0,m=cols.filter(c=>c!==f).sort((a,b)=>share(b,s=>LAT.test(s)&&!JP.test(s))-share(a,s=>LAT.test(s)&&!JP.test(s)))[0]??f;
-  const x=cols.filter(c=>c!==f&&c!==m).sort((a,b)=>share(b,s=>JP.test(s))-share(a,s=>JP.test(s)))[0];
+  // among the other mostly-Japanese columns, sentences (ending in 。 or long) are the example, the rest the kanji
+  const filled=c=>share(c,s=>!!s),SENT=s=>/[。？！?!]$/.test(s)||s.length>12,most=(c,t)=>filled(c)&&share(c,t)>filled(c)/2;
+  const jpc=cols.filter(c=>c!==f&&c!==m&&most(c,s=>JP.test(s))).sort((a,b)=>filled(b)-filled(a));
+  const sc=jpc.find(c=>most(c,SENT))??-1,x=jpc.find(c=>c!==sc);
+  const ec=sc<0?-1:cols.filter(c=>c!==f&&c!==m&&c!==x&&c!==sc&&most(c,s=>LAT.test(s)&&!JP.test(s))).sort((a,b)=>filled(b)-filled(a))[0]??-1;
   const opts=(none)=>(none?'<option value="-1">(nothing)</option>':'')+cols.map(c=>`<option value="${c}">Column ${c+1}: ${esc(clean(sample[0][c]||'',T.html).slice(0,24))}</option>`).join('');
-  $('#cF').innerHTML=opts(false);$('#cM').innerHTML=opts(false);$('#cX').innerHTML=opts(true);
-  $('#cF').value=f;$('#cM').value=m;$('#cX').value=x!=null&&x>=0&&share(x,s=>JP.test(s))>share(x,s=>!!s)/2?x:-1;
+  $('#cF').innerHTML=opts(false);$('#cM').innerHTML=opts(false);$('#cX').innerHTML=opts(true);$('#cS').innerHTML=opts(true);$('#cE').innerHTML=opts(true);$('#cS').value=sc;$('#cE').value=ec;
+  $('#cF').value=f;$('#cM').value=m;$('#cX').value=x??-1;
   $('#prev').innerHTML=`<thead><tr>${cols.map(c=>`<th>Column ${c+1}</th>`).join('')}</tr></thead><tbody>`+
     sample.slice(0,6).map(r=>`<tr>${cols.map(c=>`<td>${esc(clean(r[c]||'',T.html))}</td>`).join('')}</tr>`).join('')+'</tbody>';
   $('#mapSub').textContent=`${T.rows.length} rows in ${T.name}. Check the columns below, then use the deck.`}
-function build(){const f=+$('#cF').value,m=+$('#cM').value,x=+$('#cX').value,seen=new Set(),out=[];
+function build(){const f=+$('#cF').value,m=+$('#cM').value,x=+$('#cX').value,sc=+$('#cS').value,ec=+$('#cE').value,seen=new Set(),out=[];
   for(const r of T.rows){const raw=clean(r[f]||'',T.html),c={f:base(raw),m:base(clean(r[m]||'',T.html)),x:x>=0?base(clean(r[x]||'',T.html)):''};
     if(!c.x&&raw!==c.f)c.x=reading(raw);
     if(c.x===c.f)c.x='';
     const a=r.map(v=>(v.match(/\[sound:([^\]]+)\]/)||[])[1]).find(Boolean);if(a)c.a=a;
     const t=T.tags>=0&&(r[T.tags]||'').trim().split(/\s+/)[0];if(t)c.t=t;
+    const ex=sc>=0&&base(clean(r[sc]||'',T.html));if(ex){c.s=ex;const e=ec>=0&&clean(r[ec]||'',T.html);if(e)c.e=e}
     if(!c.f||!c.m||seen.has(key(c)))continue;seen.add(key(c));out.push(c)}
   return out}
 
@@ -261,12 +283,16 @@ const store=(mode,fn)=>idb().then(db=>new Promise((ok,no)=>{const t=db.transacti
 const SS=window.speechSynthesis,SILENT='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
 SS?.getVoices();
 const jaVoice=()=>SS?.getVoices().find(v=>/^ja/i.test(v.lang));
-const player=new Audio();
-async function say(c){if(!c||(D.dir==='vi'&&!open))return;SS?.cancel();player.pause();
+const player=new Audio();let tok=0;
+const speak=t=>{const v=jaVoice();if(!v)return;const u=new SpeechSynthesisUtterance(t.replace(/[〜～―－]/g,''));u.voice=v;u.lang=v.lang;SS.speak(u)};
+function hush(){tok++;SS?.cancel();player.pause()}
+// a word's own sound file, else the browser's voice; text instead reads that text (an example sentence)
+async function play(c,text){hush();const my=tok;if(text){speak(text);return}
   let b=null;if(c.a)try{b=await store('readonly',s=>s.get(c.a))}catch(e){}
-  if(c!==cur)return; // the learner moved on while it loaded
+  if(my!==tok)return; // something else started while it loaded
   if(b){if(player.src.startsWith('blob:'))URL.revokeObjectURL(player.src);player.src=URL.createObjectURL(b);player.play().catch(()=>{});return}
-  const v=jaVoice();if(!v)return;const u=new SpeechSynthesisUtterance(c.f.replace(/[〜～―－]/g,''));u.voice=v;u.lang=v.lang;SS.speak(u)}
+  speak(c.f)}
+function say(c){if(!c||(D.dir==='vi'&&!open))return;play(c)}
 
 /* ---------- scheduling: day intervals like Anki (ease starts at 250%) ---------- */
 // r: 0 again, 1 good, 2 easy. Interval 0 means "still learning": it comes back in this session.
@@ -301,12 +327,29 @@ $('#dir').onchange=e=>{D.dir=e.target.value;save();home()};
 $('#les').onchange=e=>{D.les=e.target.value;save();home()};
 $('#remove').onclick=()=>{if(!confirm('Remove the deck and all review progress from this browser?'))return;D={cards:[],name:'',nNew:D.nNew};P={p:{},day:'',nw:0};save();store('readwrite',s=>s.clear()).catch(()=>{});home()};
 
+/* ---------- word list: one lesson at a time, to go over quickly ---------- */
+let LW=[];
+function list(){const tags=[...new Set(D.cards.map(c=>c.t).filter(Boolean))];
+  if(D.ll==null||(D.ll&&!tags.includes(D.ll)))D.ll=tags[0]||'';
+  $('#lLes').hidden=!tags.length;
+  $('#lLes').innerHTML='<option value="">All lessons</option>'+tags.map(t=>`<option value="${esc(t)}">${esc(lab(t))}</option>`).join('');$('#lLes').value=D.ll;
+  LW=D.cards.filter(c=>!D.ll||c.t===D.ll);const v=!!jaVoice();
+  $('#lSub').textContent=`${LW.length} word${LW.length===1?'':'s'}. Tap 🔊 to hear a word${v?' or its example':''}.`;
+  $('#wl').innerHTML=LW.map((c,i)=>`<li><button class="pl" data-i="${i}" aria-label="Play ${esc(c.f)}"${c.a||v?'':' hidden'}>🔊</button>`+
+    `<div class="w"><span class="k" lang="ja">${esc(c.f)}</span>${c.x?`<span class="kj" lang="ja">${esc(c.x)}</span>`:''}<span class="mn">${esc(c.m)}</span></div>`+
+    (c.s?`<button class="pl s" data-i="${i}" data-s="1" aria-label="Play the example"${v?'':' hidden'}>▶</button><div class="ex"><span class="jx" lang="ja">${esc(c.s)}</span>${c.e?`<span>${esc(c.e)}</span>`:''}</div>`:'')+'</li>').join('');
+  show('list')}
+$('#toList').onclick=()=>{ac();list()};
+$('#lBack').onclick=()=>{hush();home()};
+$('#lLes').onchange=e=>{D.ll=e.target.value;save();list()};
+$('#wl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=LW[+b.dataset.i];if(c)play(c,b.dataset.s?c.s:'')});
+
 /* ---------- studying ---------- */
 let Q=[],cur=null,open=false;
 function counts(){const t=Q.map(c=>P.p[key(c)]);
   $('#qN').textContent=t.filter(s=>!s).length;$('#qL').textContent=t.filter(s=>s&&!s.i).length;$('#qR').textContent=t.filter(s=>s&&s.i).length}
 function showCard(){if(!Q.length){home();return}
-  cur=Q[0];open=false;const vi=D.dir==='vi',jp=$('#cJp'),fr=vi?cur.m:cur.f;
+  cur=Q[0];open=false;hush();const vi=D.dir==='vi',jp=$('#cJp'),fr=vi?cur.m:cur.f;
   jp.textContent=fr;jp.lang=vi?'':'ja';$('#cT').textContent=cur.t?lab(cur.t):'';jp.classList.toggle('vi',vi);jp.classList.toggle('long',fr.length>(vi?14:8));
   const [b1,b2]=vi?[cur.f,cur.x]:[cur.x,cur.m];$('#cX2').textContent=b1;$('#cX2').hidden=!b1;$('#cMn').textContent=b2;$('#cMn').lang=vi?'ja':'';
   $('#back').hidden=true;$('#tap').hidden=false;
