@@ -65,6 +65,7 @@ th{color:var(--mute);font-weight:500}
 .card .m{font-size:19px;overflow-wrap:anywhere}
 #back{width:100%}
 .say{position:absolute;top:10px;right:10px;width:44px;height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:18px}
+.card .tag{position:absolute;top:10px;left:14px;line-height:44px;font-size:13px;color:var(--mute)}
 .card .tap{color:var(--mute);font-size:13px;margin-top:10px}
 .rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(520px,100%);margin:16px auto 0}
 .rate .btn{min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;padding:0 8px}
@@ -117,19 +118,21 @@ th{color:var(--mute);font-weight:500}
   <button class="btn main" id="go">Study now</button>
   <h2>Settings</h2>
   <label class="set"><input type="number" id="nNew" min="0" max="200" step="1"><span>new words a day <span style="color:var(--mute)">(the roadmap suggests 15–20)</span></span></label>
+  <label class="set" id="lesS"><select id="les"></select><span>where new words come from <span id="lesN" style="color:var(--mute)"></span></span></label>
   <label class="set"><select id="dir"><option value="jp">Japanese first</option><option value="vi">Meaning first</option></select><span>on the front of each card <span style="color:var(--mute)">(each side has its own progress, like Anki’s reverse cards)</span></span></label>
   <label class="set"><input type="checkbox" id="auto" style="width:22px;height:22px"><span>Play each word’s audio when its Japanese is shown</span></label>
   <div class="row"><button class="btn" id="replace">Load a different deck</button><button class="btn" id="remove">Remove deck and progress</button></div>
-  <p class="foot">New words come in the order of the deck, so a Minna no Nihongo deck goes lesson by lesson. Tick each lesson’s words on your <a href="roadmap.html">roadmap</a> when you have seen them all.</p>
+  <p class="foot">New words come in the order of the deck, so a Minna no Nihongo deck goes lesson by lesson. Each card shows its lesson in the corner. Tick each lesson’s words on your <a href="roadmap.html">roadmap</a> when you have seen them all.</p>
 </section>
 
 <section id="study" hidden>
   <div class="bar"><span title="New"><b class="n" id="qN">0</b> new</span><span title="Seen today, again"><b class="l" id="qL">0</b> again</span><span title="Reviews due"><b class="r" id="qR">0</b> due</span>
     <button class="ib" id="stop" title="Stop for now" aria-label="Stop for now">✕</button></div>
   <div class="card" id="card" aria-live="polite">
+    <span class="tag" id="cT"></span>
     <button class="say" id="say" title="Play the word (R)" aria-label="Play the word">🔊</button>
     <div class="jp" id="cJp" lang="ja"></div>
-    <div id="back" hidden><hr><div class="x" id="cX2" lang="ja"></div><div class="m" id="cMn" lang="vi"></div></div>
+    <div id="back" hidden><hr><div class="x" id="cX2" lang="ja"></div><div class="m" id="cMn"></div></div>
     <div class="tap" id="tap">Tap or press Space to see the answer</div>
   </div>
   <div class="rate" id="rate"></div>
@@ -144,9 +147,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const today=()=>new Date().toLocaleDateString('sv');
 const addDays=(d,n)=>{const t=new Date(d+'T12:00');t.setDate(t.getDate()+n);return t.toLocaleDateString('sv')};
 
-/* vocab.v1 = {cards:[{f,x,m,a:sound file name}], name, nNew, auto, dir:'jp'|'vi' (side shown first)}; sound files are in IndexedDB 'vocab.audio'; vocab.p.v1 = {p:{'front\tmeaning' ('r\t…' when meaning first):{d:due,i:interval days,e:ease,l:lapses}}, day, nw:new seen that day} */
+/* vocab.v1 = {cards:[{f,x,m,a:sound file name,t:first tag, e.g. Lesson_01}], name, nNew, auto, dir:'jp'|'vi' (side shown first), les:tag new words come from ('' = all)}; sound files are in IndexedDB 'vocab.audio'; vocab.p.v1 = {p:{'front\tmeaning' ('r\t…' when meaning first):{d:due,i:interval days,e:ease,l:lapses}}, day, nw:new seen that day} */
 const load=(k,def)=>{try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'?{...def,...v}:def}catch(e){return def}};
-let D=load('vocab.v1',{cards:[],name:'',nNew:20,auto:true,dir:'jp'});
+let D=load('vocab.v1',{cards:[],name:'',nNew:20,auto:true,dir:'jp',les:''});
 let P=load('vocab.p.v1',{p:{},day:'',nw:0});
 // false when the browser refuses (storage full or blocked), so the import can say so instead of losing the deck
 const save=()=>{try{localStorage.setItem('vocab.v1',JSON.stringify(D));localStorage.setItem('vocab.p.v1',JSON.stringify(P));return true}catch(e){return false}};
@@ -184,12 +187,14 @@ function parse(txt){
   end();
   // Anki's own columns (tags, note type, deck, guid) are not card text
   const skip=new Set(['tags column','notetype column','deck column','guid column'].map(k=>+head[k]-1).filter(n=>n>=0));
-  return {rows,skip,html:head.html!=='false'}}
+  return {rows,skip,tags:+head['tags column']-1,html:head.html!=='false'}}
 // DOMParser never runs scripts or loads images from the file, unlike innerHTML
 const clean=(s,html)=>{s=s.replace(/\[sound:[^\]]*\]/g,'');if(html)s=new DOMParser().parseFromString(s.replace(/<br\s*\/?>|<\/(div|p|li)>/gi,' '),'text/html').body.textContent;return s.replace(/\s+/g,' ').trim()};
 // Anki furigana " 漢字[かんじ]": show the base, or the reading
 const FURI=/ ?([^ \[\]]+)\[([^\]]*)\]/g;
 const base=s=>s.replace(FURI,'$1'),reading=s=>s.replace(FURI,'$2');
+// tag Lesson_01_extra -> "Lesson 1 extra"
+const lab=t=>t.replace(/_/g,' ').replace(/\b0+(\d)/g,'$1');
 
 const JP=/[぀-ヿ㐀-鿿]/,KANA=/^[぀-ヿ\s〜～・()（）]+$/,LAT=/[A-Za-zÀ-ỹ]/;
 let T=null; // the parsed file while choosing columns
@@ -200,7 +205,7 @@ function guess(){const n=Math.max(...T.rows.map(r=>r.length)),cols=[...Array(n).
   const x=cols.filter(c=>c!==f&&c!==m).sort((a,b)=>share(b,s=>JP.test(s))-share(a,s=>JP.test(s)))[0];
   const opts=(none)=>(none?'<option value="-1">(nothing)</option>':'')+cols.map(c=>`<option value="${c}">Column ${c+1}: ${esc(clean(sample[0][c]||'',T.html).slice(0,24))}</option>`).join('');
   $('#cF').innerHTML=opts(false);$('#cM').innerHTML=opts(false);$('#cX').innerHTML=opts(true);
-  $('#cF').value=f;$('#cM').value=m;$('#cX').value=x!=null&&x>=0&&share(x,s=>JP.test(s))>sample.length/2?x:-1;
+  $('#cF').value=f;$('#cM').value=m;$('#cX').value=x!=null&&x>=0&&share(x,s=>JP.test(s))>share(x,s=>!!s)/2?x:-1;
   $('#prev').innerHTML=`<thead><tr>${cols.map(c=>`<th>Column ${c+1}</th>`).join('')}</tr></thead><tbody>`+
     sample.slice(0,6).map(r=>`<tr>${cols.map(c=>`<td>${esc(clean(r[c]||'',T.html))}</td>`).join('')}</tr>`).join('')+'</tbody>';
   $('#mapSub').textContent=`${T.rows.length} rows in ${T.name}. Check the columns below, then use the deck.`}
@@ -209,6 +214,7 @@ function build(){const f=+$('#cF').value,m=+$('#cM').value,x=+$('#cX').value,see
     if(!c.x&&raw!==c.f)c.x=reading(raw);
     if(c.x===c.f)c.x='';
     const a=r.map(v=>(v.match(/\[sound:([^\]]+)\]/)||[])[1]).find(Boolean);if(a)c.a=a;
+    const t=T.tags>=0&&(r[T.tags]||'').trim().split(/\s+/)[0];if(t)c.t=t;
     if(!c.f||!c.m||seen.has(key(c)))continue;seen.add(key(c));out.push(c)}
   return out}
 
@@ -227,7 +233,7 @@ $('#file').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(
 $('#mapBack').onclick=()=>show('imp');
 $('#useDeck').onclick=async()=>{const cards=build();
   if(!cards.length){alert('No cards with both a front and a meaning. Check the columns.');return}
-  const old=D;D={...D,cards,name:T.name};
+  const old=D;D={...D,cards,name:T.name,les:''};
   if(!save()){D=old;alert('This browser could not save the deck (storage is full or blocked).');return}
   if(T.media){const b=$('#useDeck');b.disabled=true;b.textContent='Saving the audio…';
     try{await store('readwrite',s=>{s.clear();for(const [k,f] of Object.entries(T.media))s.put(f,k)})}
@@ -271,7 +277,7 @@ function next(s,r){const e=s?s.e:2.5,i=s?s.i:0;
 const when=i=>!i?'soon':i<30?`${i} day${i>1?'s':''}`:i<365?`${Math.round(i/30)} mo`:`${(i/365).toFixed(1)} yr`;
 function rollDay(){const t=today();if(P.day!==t){P.day=t;P.nw=0}}
 function queue(){rollDay();const t=today(),due=[],fresh=[];
-  for(const c of D.cards){const s=P.p[key(c)];if(!s)fresh.push(c);else if(s.d<=t)due.push(c)}
+  for(const c of D.cards){const s=P.p[key(c)];if(!s){if(!D.les||c.t===D.les)fresh.push(c)}else if(s.d<=t)due.push(c)}
   due.sort((a,b)=>P.p[key(a)].d.localeCompare(P.p[key(b)].d));
   return [...due,...fresh.slice(0,Math.max(0,D.nNew-P.nw))]}
 
@@ -281,11 +287,18 @@ function home(){if(!D.cards.length){show('imp');return}
   $('#hLead').textContent=q.length?`${q.length} card${q.length>1?'s':''} to study today.`:'All done for today.';
   $('#hSub').textContent=q.length?`From ${D.name||'your deck'}. Look at the Japanese, say the meaning, then turn the card and be honest.`:
     `Come back tomorrow. ${D.nNew>0&&known<D.cards.length?'New words start again then.':''}`;
-  $('#go').hidden=!q.length;$('#nNew').value=D.nNew;$('#auto').checked=D.auto!==false;$('#dir').value=D.dir==='vi'?'vi':'jp';show('home')}
+  $('#go').hidden=!q.length;$('#nNew').value=D.nNew;$('#auto').checked=D.auto!==false;$('#dir').value=D.dir==='vi'?'vi':'jp';
+  // lesson picker, from the deck's tags in deck order
+  const tags=[...new Set(D.cards.map(c=>c.t).filter(Boolean))];$('#lesS').hidden=!tags.length;
+  if(D.les&&!tags.includes(D.les))D.les='';
+  $('#les').innerHTML='<option value="">All lessons, in order</option>'+tags.map(t=>`<option value="${esc(t)}">${esc(lab(t))} only</option>`).join('');$('#les').value=D.les;
+  const inL=D.les?D.cards.filter(c=>c.t===D.les):[];$('#lesN').textContent=D.les?`(${inL.filter(c=>P.p[key(c)]).length} of ${inL.length} words started)`:'';
+  show('home')}
 $('#nNew').onchange=e=>{const v=Math.round(+e.target.value);D.nNew=Number.isFinite(v)?Math.min(200,Math.max(0,v)):20;save();home()};
 $('#replace').onclick=()=>show('imp');
 $('#auto').onchange=e=>{D.auto=e.target.checked;save()};
 $('#dir').onchange=e=>{D.dir=e.target.value;save();home()};
+$('#les').onchange=e=>{D.les=e.target.value;save();home()};
 $('#remove').onclick=()=>{if(!confirm('Remove the deck and all review progress from this browser?'))return;D={cards:[],name:'',nNew:D.nNew};P={p:{},day:'',nw:0};save();store('readwrite',s=>s.clear()).catch(()=>{});home()};
 
 /* ---------- studying ---------- */
@@ -294,8 +307,8 @@ function counts(){const t=Q.map(c=>P.p[key(c)]);
   $('#qN').textContent=t.filter(s=>!s).length;$('#qL').textContent=t.filter(s=>s&&!s.i).length;$('#qR').textContent=t.filter(s=>s&&s.i).length}
 function showCard(){if(!Q.length){home();return}
   cur=Q[0];open=false;const vi=D.dir==='vi',jp=$('#cJp'),fr=vi?cur.m:cur.f;
-  jp.textContent=fr;jp.lang=vi?'vi':'ja';jp.classList.toggle('vi',vi);jp.classList.toggle('long',fr.length>(vi?14:8));
-  const [b1,b2]=vi?[cur.f,cur.x]:[cur.x,cur.m];$('#cX2').textContent=b1;$('#cX2').hidden=!b1;$('#cMn').textContent=b2;$('#cMn').lang=vi?'ja':'vi';
+  jp.textContent=fr;jp.lang=vi?'':'ja';$('#cT').textContent=cur.t?lab(cur.t):'';jp.classList.toggle('vi',vi);jp.classList.toggle('long',fr.length>(vi?14:8));
+  const [b1,b2]=vi?[cur.f,cur.x]:[cur.x,cur.m];$('#cX2').textContent=b1;$('#cX2').hidden=!b1;$('#cMn').textContent=b2;$('#cMn').lang=vi?'ja':'';
   $('#back').hidden=true;$('#tap').hidden=false;
   $('#rate').innerHTML='<button class="btn show" id="rShow">Show answer</button>';counts();
   // meaning first: the audio would give the answer away, so it waits for the back
