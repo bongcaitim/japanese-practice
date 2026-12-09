@@ -55,13 +55,14 @@ th{color:var(--mute);font-weight:500}
 .bar{display:flex;align-items:center;gap:14px;font-variant-numeric:tabular-nums;color:var(--mute)}
 .bar b{font-weight:700}.bar .n{color:var(--ai)}.bar .l{color:var(--verm)}.bar .r{color:var(--ink)}
 .bar .ib{margin-left:auto;width:44px;height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:18px}
-.card{width:min(520px,100%);margin:clamp(12px,3vh,28px) auto 0;border:2px solid var(--grid);border-radius:18px;padding:28px 20px;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;box-shadow:0 10px 28px light-dark(rgba(20,30,60,.10),rgba(0,0,0,.45));cursor:pointer}
+.card{position:relative;width:min(520px,100%);margin:clamp(12px,3vh,28px) auto 0;border:2px solid var(--grid);border-radius:18px;padding:28px 20px;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;box-shadow:0 10px 28px light-dark(rgba(20,30,60,.10),rgba(0,0,0,.45));cursor:pointer}
 .card .jp{font-family:"Klee One",serif;font-weight:600;font-size:clamp(40px,11vw,68px);line-height:1.15;overflow-wrap:anywhere}
 .card .jp.long{font-size:clamp(24px,6vw,34px)}
 .card hr{width:100%;border:0;border-top:1px dashed var(--grid);margin:10px 0}
 .card .x{font-family:"Klee One",serif;font-weight:600;font-size:clamp(24px,6vw,34px);color:var(--ai);overflow-wrap:anywhere}
 .card .m{font-size:19px;overflow-wrap:anywhere}
 #back{width:100%}
+.say{position:absolute;top:10px;right:10px;width:44px;height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:18px}
 .card .tap{color:var(--mute);font-size:13px;margin-top:10px}
 .rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(520px,100%);margin:16px auto 0}
 .rate .btn{min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;padding:0 8px}
@@ -84,9 +85,9 @@ th{color:var(--mute);font-weight:500}
   <ol class="how">
     <li>In Anki on a computer, add a Minna no Nihongo deck with Vietnamese meanings (Get Shared on the Decks screen, then search “Minna no Nihongo Vietnamese”).</li>
     <li>Choose File → Export, then <b>Notes in Plain Text</b>. Pick the deck and untick “Include HTML and media references”.</li>
-    <li>Choose the exported .txt file here.</li>
+    <li>Choose the exported .txt file here. For word audio, choose a .zip that holds the .txt and its sound files instead.</li>
   </ol>
-  <label class="file">Choose a deck file<input type="file" id="file" accept=".txt,.csv,.tsv,text/plain,text/csv"></label>
+  <label class="file">Choose a deck file<input type="file" id="file" accept=".txt,.csv,.tsv,.zip,text/plain,text/csv,application/zip"></label>
   <p class="err" id="err" role="alert"></p>
 </section>
 
@@ -114,6 +115,7 @@ th{color:var(--mute);font-weight:500}
   <button class="btn main" id="go">Study now</button>
   <h2>Settings</h2>
   <label class="set"><input type="number" id="nNew" min="0" max="200" step="1"><span>new words a day <span style="color:var(--mute)">(the roadmap suggests 15–20)</span></span></label>
+  <label class="set"><input type="checkbox" id="auto" style="width:22px;height:22px"><span>Play each word’s audio when its card appears</span></label>
   <div class="row"><button class="btn" id="replace">Load a different deck</button><button class="btn" id="remove">Remove deck and progress</button></div>
   <p class="foot">New words come in the order of the deck, so a Minna no Nihongo deck goes lesson by lesson. Tick each lesson’s words on your <a href="roadmap.html">roadmap</a> when you have seen them all.</p>
 </section>
@@ -122,12 +124,13 @@ th{color:var(--mute);font-weight:500}
   <div class="bar"><span title="New"><b class="n" id="qN">0</b> new</span><span title="Seen today, again"><b class="l" id="qL">0</b> again</span><span title="Reviews due"><b class="r" id="qR">0</b> due</span>
     <button class="ib" id="stop" title="Stop for now" aria-label="Stop for now">✕</button></div>
   <div class="card" id="card" aria-live="polite">
+    <button class="say" id="say" title="Play the word (R)" aria-label="Play the word">🔊</button>
     <div class="jp" id="cJp" lang="ja"></div>
     <div id="back" hidden><hr><div class="x" id="cX2" lang="ja"></div><div class="m" id="cMn"></div></div>
     <div class="tap" id="tap">Tap or press Space to see the answer</div>
   </div>
   <div class="rate" id="rate"></div>
-  <div class="keys">Space show answer · 1 again · 2 or Space good · 3 easy</div>
+  <div class="keys">Space show answer · 1 again · 2 or Space good · 3 easy · R audio</div>
 </section>
 
 </main>
@@ -138,9 +141,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const today=()=>new Date().toLocaleDateString('sv');
 const addDays=(d,n)=>{const t=new Date(d+'T12:00');t.setDate(t.getDate()+n);return t.toLocaleDateString('sv')};
 
-/* vocab.v1 = {cards:[{f,x,m}], name, nNew}; vocab.p.v1 = {p:{'front\tmeaning':{d:due,i:interval days,e:ease,l:lapses}}, day, nw:new seen that day} */
+/* vocab.v1 = {cards:[{f,x,m,a:sound file name}], name, nNew, auto}; sound files are in IndexedDB 'vocab.audio'; vocab.p.v1 = {p:{'front\tmeaning':{d:due,i:interval days,e:ease,l:lapses}}, day, nw:new seen that day} */
 const load=(k,def)=>{try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'?{...def,...v}:def}catch(e){return def}};
-let D=load('vocab.v1',{cards:[],name:'',nNew:20});
+let D=load('vocab.v1',{cards:[],name:'',nNew:20,auto:true});
 let P=load('vocab.p.v1',{p:{},day:'',nw:0});
 // false when the browser refuses (storage full or blocked), so the import can say so instead of losing the deck
 const save=()=>{try{localStorage.setItem('vocab.v1',JSON.stringify(D));localStorage.setItem('vocab.p.v1',JSON.stringify(P));return true}catch(e){return false}};
@@ -201,21 +204,59 @@ function build(){const f=+$('#cF').value,m=+$('#cM').value,x=+$('#cX').value,see
   for(const r of T.rows){const raw=clean(r[f]||'',T.html),c={f:base(raw),m:base(clean(r[m]||'',T.html)),x:x>=0?base(clean(r[x]||'',T.html)):''};
     if(!c.x&&raw!==c.f)c.x=reading(raw);
     if(c.x===c.f)c.x='';
+    const a=r.map(v=>(v.match(/\[sound:([^\]]+)\]/)||[])[1]).find(Boolean);if(a)c.a=a;
     if(!c.f||!c.m||seen.has(key(c)))continue;seen.add(key(c));out.push(c)}
   return out}
 
 $('#file').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;$('#err').textContent='';
-  if(file.size>10e6){$('#err').textContent='That file is too big for a word list. Export only the vocabulary deck as plain text.';return}
+  const zip=/\.zip$/i.test(file.name);
+  if(file.size>(zip?400e6:10e6)){$('#err').textContent='That file is too big for a word list. Export only the vocabulary deck as plain text.';return}
   if(/\.(apkg|colpkg)$/i.test(file.name)){$('#err').textContent='That is an Anki package. In Anki, export it again as “Notes in Plain Text”.';return}
-  let p;try{p=parse(await file.text())}catch(x){$('#err').textContent='Could not read that file.';return}
+  let p,media=null,name=file.name;
+  try{if(zip){media=await unzip(file);name=Object.keys(media).find(n=>/\.(txt|csv|tsv)$/i.test(n));
+      if(!name){$('#err').textContent='No .txt word list inside that .zip.';return}
+      const t=media[name];delete media[name];p=parse(await t.text())}
+    else p=parse(await file.text())}
+  catch(x){$('#err').textContent='Could not read that file.';return}
   if(!p.rows.length||Math.max(...p.rows.map(r=>r.length))<2){$('#err').textContent='No cards found. Export the deck from Anki as “Notes in Plain Text”.';return}
-  T={...p,name:file.name};guess();show('mapS')};
+  T={...p,name,media};guess();show('mapS')};
 $('#mapBack').onclick=()=>show('imp');
-$('#useDeck').onclick=()=>{const cards=build();
+$('#useDeck').onclick=async()=>{const cards=build();
   if(!cards.length){alert('No cards with both a front and a meaning. Check the columns.');return}
   const old=D;D={...D,cards,name:T.name};
   if(!save()){D=old;alert('This browser could not save the deck (storage is full or blocked).');return}
+  if(T.media){const b=$('#useDeck');b.disabled=true;b.textContent='Saving the audio…';
+    try{await store('readwrite',s=>{s.clear();for(const [k,f] of Object.entries(T.media))s.put(f,k)})}
+    catch(e){alert('The cards are saved, but this browser could not save the audio. The built-in voice will read the words instead.')}
+    b.disabled=false;b.textContent='Use this deck'}
   T=null;home()};
+
+/* ---------- .zip decks: one .txt plus its sound files, stored or deflated entries; no library needed ---------- */
+const MIME={mp3:'audio/mpeg',ogg:'audio/ogg',m4a:'audio/mp4',wav:'audio/wav',webm:'audio/webm'};
+async function unzip(file){const buf=await file.arrayBuffer(),v=new DataView(buf),u8=new Uint8Array(buf),dec=new TextDecoder(),out={};
+  let e=buf.byteLength-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('not a zip');
+  let p=v.getUint32(e+16,true);
+  for(let i=0,n=v.getUint16(e+10,true);i<n;i++){if(v.getUint32(p,true)!==0x02014b50)throw new Error('bad zip');
+    const method=v.getUint16(p+10,true),size=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),off=v.getUint32(p+42,true);
+    const name=dec.decode(u8.subarray(p+46,p+46+nl));p+=46+nl+v.getUint16(p+30,true)+v.getUint16(p+32,true);
+    const base=name.split('/').pop();if(!base||name.startsWith('__MACOSX'))continue;
+    const start=off+30+v.getUint16(off+26,true)+v.getUint16(off+28,true),raw=u8.subarray(start,start+size),type=MIME[base.split('.').pop().toLowerCase()]||'';
+    if(method===0)out[base]=new Blob([raw],{type});
+    else if(method===8)out[base]=new Blob([await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()],{type})}
+  return out}
+
+/* ---------- word audio: the deck's sound file from IndexedDB (too big for localStorage), else the browser's Japanese voice ---------- */
+const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('vocab.audio',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const store=(mode,fn)=>idb().then(db=>new Promise((ok,no)=>{const t=db.transaction('f',mode),r=fn(t.objectStore('f'));t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>no(t.error)}));
+const SS=window.speechSynthesis,SILENT='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
+SS?.getVoices();
+const jaVoice=()=>SS?.getVoices().find(v=>/^ja/i.test(v.lang));
+const player=new Audio();
+async function say(c){if(!c)return;SS?.cancel();player.pause();
+  let b=null;if(c.a)try{b=await store('readonly',s=>s.get(c.a))}catch(e){}
+  if(c!==cur)return; // the learner moved on while it loaded
+  if(b){if(player.src.startsWith('blob:'))URL.revokeObjectURL(player.src);player.src=URL.createObjectURL(b);player.play().catch(()=>{});return}
+  const v=jaVoice();if(!v)return;const u=new SpeechSynthesisUtterance(c.f.replace(/[〜～―－]/g,''));u.voice=v;u.lang=v.lang;SS.speak(u)}
 
 /* ---------- scheduling: day intervals like Anki (ease starts at 250%) ---------- */
 // r: 0 again, 1 good, 2 easy. Interval 0 means "still learning": it comes back in this session.
@@ -236,10 +277,11 @@ function home(){if(!D.cards.length){show('imp');return}
   $('#hLead').textContent=q.length?`${q.length} card${q.length>1?'s':''} to study today.`:'All done for today.';
   $('#hSub').textContent=q.length?`From ${D.name||'your deck'}. Look at the Japanese, say the meaning, then turn the card and be honest.`:
     `Come back tomorrow. ${D.nNew>0&&known<D.cards.length?'New words start again then.':''}`;
-  $('#go').hidden=!q.length;$('#nNew').value=D.nNew;show('home')}
+  $('#go').hidden=!q.length;$('#nNew').value=D.nNew;$('#auto').checked=D.auto!==false;show('home')}
 $('#nNew').onchange=e=>{const v=Math.round(+e.target.value);D.nNew=Number.isFinite(v)?Math.min(200,Math.max(0,v)):20;save();home()};
 $('#replace').onclick=()=>show('imp');
-$('#remove').onclick=()=>{if(!confirm('Remove the deck and all review progress from this browser?'))return;D={cards:[],name:'',nNew:D.nNew};P={p:{},day:'',nw:0};save();home()};
+$('#auto').onchange=e=>{D.auto=e.target.checked;save()};
+$('#remove').onclick=()=>{if(!confirm('Remove the deck and all review progress from this browser?'))return;D={cards:[],name:'',nNew:D.nNew};P={p:{},day:'',nw:0};save();store('readwrite',s=>s.clear()).catch(()=>{});home()};
 
 /* ---------- studying ---------- */
 let Q=[],cur=null,open=false;
@@ -248,7 +290,8 @@ function counts(){const t=Q.map(c=>P.p[key(c)]);
 function showCard(){if(!Q.length){home();return}
   cur=Q[0];open=false;const jp=$('#cJp');jp.textContent=cur.f;jp.classList.toggle('long',cur.f.length>8);
   $('#cX2').textContent=cur.x;$('#cX2').hidden=!cur.x;$('#cMn').textContent=cur.m;$('#back').hidden=true;$('#tap').hidden=false;
-  $('#rate').innerHTML='<button class="btn show" id="rShow">Show answer</button>';counts()}
+  $('#rate').innerHTML='<button class="btn show" id="rShow">Show answer</button>';counts();
+  $('#say').hidden=!(cur.a||jaVoice());if(D.auto!==false)say(cur)}
 function reveal(){if(open)return;open=true;$('#back').hidden=false;$('#tap').hidden=true;const s=P.p[key(cur)];
   $('#rate').innerHTML=['again','good','easy'].map((c,r)=>`<button class="btn ${c}" data-r="${r}">${c[0].toUpperCase()+c.slice(1)}<small>${when(next(s,r).i)}</small></button>`).join('');
   $('#rate .good').focus({preventScroll:true})}
@@ -256,7 +299,9 @@ function rate(r){if(!open)return;const k=key(cur),s=P.p[k];if(!s)P.nw++;
   const n=next(s,r);P.p[k]={...n,d:addDays(today(),n.i)};save();Q.shift();
   if(r===0)Q.splice(Math.min(Q.length,4),0,cur);else chime();
   showCard()}
-$('#go').onclick=()=>{ac();Q=queue();show('study');showCard()};
+// iOS only lets audio play later if it was started from a tap, so start silent audio and speech here
+$('#go').onclick=()=>{ac();player.src=SILENT;player.play().catch(()=>{});SS?.speak(new SpeechSynthesisUtterance(''));Q=queue();show('study');showCard()};
+$('#say').onclick=e=>{e.stopPropagation();say(cur)};
 $('#stop').onclick=home;
 $('#card').onclick=reveal;
 $('#rate').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='rShow')reveal();else rate(+b.dataset.r)});
@@ -264,7 +309,8 @@ document.addEventListener('keydown',e=>{if($('#study').hidden||e.metaKey||e.ctrl
   if(!open&&(k===' '||k==='Enter')){e.preventDefault();reveal()}
   else if(open&&k==='1'){e.preventDefault();rate(0)}
   else if(open&&(k==='2'||k===' '||k==='Enter')){e.preventDefault();rate(1)}
-  else if(open&&k==='3'){e.preventDefault();rate(2)}});
+  else if(open&&k==='3'){e.preventDefault();rate(2)}
+  else if(k==='r'||k==='R'){e.preventDefault();say(cur)}});
 
 home();
 }
