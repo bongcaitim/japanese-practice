@@ -74,12 +74,13 @@ table{border-collapse:collapse;width:100%;font-size:14.5px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 th{color:var(--mute);font-weight:500}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .foot{margin-top:28px;color:var(--mute);font-size:14px}
-@media(max-width:600px){.top .w{flex-wrap:wrap;padding:10px 16px;gap:6px 12px}.logo{height:34px}.top h1{font-size:18px}.nav{width:100%;margin:0 -6px}.nav a{padding:6px 8px}.nav .lg{display:none}.nav .sm{display:inline}
+.when a,.next p a,.foot a{color:var(--ai)}
+@media(max-width:600px){.top .w{flex-wrap:wrap;padding:10px 16px;gap:6px 12px}.logo{height:34px}.top h1{font-size:18px}.nav{width:100%;margin:0 -5px;gap:2px}.nav a{padding:6px 5px}.nav .lg{display:none}.nav .sm{display:inline}
   .path span{display:none}.path b{font-size:13px}.next{padding:18px;margin-left:-4px;margin-right:-4px}.next h2{font-size:21px}.body{padding-left:0}.phase>summary{font-size:17px}}
 </style>
 </head>
 <body>
-<header class="top"><div class="w"><span class="logo" aria-hidden="true">日本語</span><h1>Roadmap</h1><nav class="nav" aria-label="Site"><a href="index.html">Home</a><a href="kana.html"><span class="lg">Kana typing</span><span class="sm">Kana</span></a><a href="words.html?m=write"><span class="lg">Write words</span><span class="sm">Write</span></a><a href="words.html?m=read"><span class="lg">Read words</span><span class="sm">Read</span></a><a href="words.html?m=cards"><span class="lg">Word flashcards</span><span class="sm">Cards</span></a><a href="roadmap.html" aria-current="page"><span class="lg">Roadmap</span><span class="sm">Plan</span></a></nav></div></header>
+<header class="top"><div class="w"><span class="logo" aria-hidden="true">日本語</span><h1>Roadmap</h1><nav class="nav" aria-label="Site"><a href="index.html">Home</a><a href="kana.html"><span class="lg">Kana typing</span><span class="sm">Kana</span></a><a href="words.html?m=write"><span class="lg">Write words</span><span class="sm">Write</span></a><a href="words.html?m=read"><span class="lg">Read words</span><span class="sm">Read</span></a><a href="words.html?m=cards"><span class="lg">Word flashcards</span><span class="sm">Cards</span></a><a href="vocab.html"><span class="lg">Vocab review</span><span class="sm">Vocab</span></a><a href="roadmap.html" aria-current="page"><span class="lg">Roadmap</span><span class="sm">Plan</span></a></nav></div></header>
 <main>
   <p class="lead">From kana to JLPT N4.</p>
   <p class="sub">Kana first, then Minna no Nihongo I and II. About 10–12 months at an hour a day. Kana steps tick themselves from your game rounds; tick the rest yourself.</p>
@@ -91,7 +92,7 @@ th{color:var(--mute);font-weight:500}td.n,th.n{text-align:right;font-variant-num
     <p class="when">Every timed round of Kana typing, Read words and Write words is saved in this browser. Drill rounds and flashcards aren’t.</p>
     <div class="scroll"><table id="log"></table></div>
   </section>
-  <p class="foot">An hour every day does far more than seven hours at the weekend. Never skip Anki, even if you only have 10 minutes.</p>
+  <p class="foot">An hour every day does far more than seven hours at the weekend. Never skip your <a href="vocab.html">vocab reviews</a>, even if you only have 10 minutes.</p>
 </main>
 <script>
 {
@@ -130,10 +131,10 @@ const reviews=(a,b)=>range(0,(b-a+1)/5-1).map(i=>({id:`rev${a+i*5}`,t:`Review le
 const PH=[
   {t:'Get ready',short:'Ready',len:'Days',when:'A few days.',items:[
     {id:'book',t:'Get Minna no Nihongo Shokyū I: the main book, the Vietnamese translation and grammar book, and the audio'},
-    {id:'anki',t:'Install Anki and add a Minna no Nihongo deck with Vietnamese meanings'}]},
+    {id:'anki',t:'Get a Minna no Nihongo Anki deck with Vietnamese meanings and load it into Vocab review'}]},
   {t:'Hiragana and katakana',short:'Kana',len:'2–3 weeks',when:`2–3 weeks. Hiragana in week 1, katakana in week 2, then review. Learn 10–15 new kana a day, writing each by hand and saying it aloud. Goal: read a hiragana sentence without stopping. Each step needs a round of ${MIN_N}+ questions passed on ${DAYS} different days.`,
     metrics:Object.keys(M)},
-  {t:'First words',short:'Words',len:'2 weeks',when:'2 weeks. Before lesson 1, learn the words of lessons 1–5 in Anki: 15–20 new words a day, in kana first, with the audio.',lessons:[1,5],pre:'v',unit:'words'},
+  {t:'First words',short:'Words',len:'2 weeks',when:'2 weeks. Before lesson 1, learn the words of lessons 1–5 in <a href="vocab.html">Vocab review</a>: 15–20 new words a day, in kana first, with the audio.',lessons:[1,5],pre:'v',unit:'words'},
   {t:'Minna no Nihongo I',short:'Minna I',len:'4–5 months',when:'4–5 months, 2–3 lessons a week. Goal: about JLPT N5.',lessons:[1,25],pre:'m',items:[
     {id:'kanji',t:'Start kanji at about lesson 6: 3–5 a day'},...reviews(1,25)]},
   {t:'Minna no Nihongo II',short:'Minna II',len:'4–5 months',when:'4–5 months, same lesson cycle. Goal: about JLPT N4.',lessons:[26,50],pre:'m',items:[
@@ -163,7 +164,7 @@ function nextHTML(cur){if(cur<0)return '<p class="lab">All done</p><h2>おめで
       <p class="prog">${best?`Best so far: ${best.acc}%${m.avg?` · ${fmt(best.avg)}`:''} · passed on ${d} of ${DAYS} days`:'No rounds with these rows yet.'}</p>
       <a class="btn" href="${href}" data-s="${m.s}">Practise in ${gn}</a>`}
   const n=p.lessons&&range(...p.lessons).find(n=>!D[p.pre+n]);
-  if(n)return lab+(p.unit?`<h2>Lesson ${n} words</h2><p>Learn them in Anki: 15–20 new words a day, and finish your reviews.</p>`
+  if(n)return lab+(p.unit?`<h2>Lesson ${n} words</h2><p>Learn them in <a href="vocab.html">Vocab review</a>: 15–20 new words a day, and finish your reviews.</p>`
       :`<h2>Lesson ${n}</h2><p>One lesson in 4–5 days:</p><ol>${CYCLE.map(t=>`<li>${t}</li>`).join('')}</ol>`)+
     `<button class="btn" data-id="${p.pre+n}">Mark lesson ${n}${p.unit?' words':''} done</button>`;
   const it=p.items.find(x=>!D[x.id]);

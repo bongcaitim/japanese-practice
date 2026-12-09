@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vocab review · Japanese practice</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Vocab review: Anki-style spaced repetition for a deck exported from Anki as plain text. Same palette and type as the games. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10131c);--ink:light-dark(#1b1f2a,#e8eaf2);--mute:light-dark(#5d6475,#9aa1b4);
+--ai:light-dark(#24418f,#8fa8ff);--aiSoft:light-dark(#e9edf8,#1c2440);--verm:light-dark(#d6402b,#ff7a5c);--vermSoft:light-dark(#fbe9e5,#3a1d18);
+--line:light-dark(#e3e5ec,#262b3a);--panel:light-dark(#f7f8fb,#161a26);--grid:light-dark(#e7a497,#5a3a35);--on:light-dark(#fff,#0d1222)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+.top{background:var(--ai);color:var(--on)}
+.top .w{display:flex;align-items:center;gap:12px;padding:14px max(5vw,16px);max-width:900px;margin:auto}
+.top h1{font-size:20px;margin:0;font-weight:700;flex:1}
+.logo{font-family:"Klee One";font-size:20px;height:40px;padding:0 6px;display:grid;place-items:center;border:2px solid currentColor;border-radius:8px;line-height:1}
+.nav{display:flex;gap:4px;flex-wrap:wrap}.nav a{color:inherit;text-decoration:none;padding:6px 10px;border-radius:8px;font-size:14px;font-weight:500;opacity:.85}.nav a:hover{opacity:1;background:rgba(255,255,255,.14)}.nav a[aria-current=page]{opacity:1;background:rgba(255,255,255,.2)}.nav .sm{display:none}
+main{max-width:900px;margin:auto;padding:32px max(5vw,16px) 64px}
+.lead{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 24px;max-width:62ch}
+h2{font-size:18px;margin:28px 0 8px}
+ol.how{margin:0 0 16px;padding-left:22px;max-width:62ch}ol.how li+li{margin-top:4px}
+.file{display:inline-flex;align-items:center;min-height:52px;border-radius:12px;background:var(--verm);color:#fff;font-weight:700;padding:0 20px;cursor:pointer}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.file:focus-within{outline:3px solid var(--ai);outline-offset:2px}
+.err{color:var(--verm);min-height:24px;margin:8px 0 0}
+.btn{min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;padding:0 18px}
+.btn.main{background:var(--verm);border-color:var(--verm);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.map label{display:flex;flex-direction:column;gap:4px;font-weight:500}
+.map small{color:var(--mute);font-weight:400;font-size:13px}
+select,input[type=number]{min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);padding:0 10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+th{color:var(--mute);font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.stat{background:var(--panel);border-radius:14px;padding:14px}
+.stat b{display:block;font-size:clamp(22px,4vw,32px);line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{color:var(--mute);font-size:14px}.stat.hero b{color:var(--ai)}
+.set{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}.set input{width:90px}
+.foot{margin-top:28px;color:var(--mute);font-size:14px}.foot a{color:var(--ai)}
+/* studying */
+.bar{display:flex;align-items:center;gap:14px;font-variant-numeric:tabular-nums;color:var(--mute)}
+.bar b{font-weight:700}.bar .n{color:var(--ai)}.bar .l{color:var(--verm)}.bar .r{color:var(--ink)}
+.bar .ib{margin-left:auto;width:44px;height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:18px}
+.card{width:min(520px,100%);margin:clamp(12px,3vh,28px) auto 0;border:2px solid var(--grid);border-radius:18px;padding:28px 20px;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;box-shadow:0 10px 28px light-dark(rgba(20,30,60,.10),rgba(0,0,0,.45));cursor:pointer}
+.card .jp{font-family:"Klee One",serif;font-weight:600;font-size:clamp(40px,11vw,68px);line-height:1.15;overflow-wrap:anywhere}
+.card .jp.long{font-size:clamp(24px,6vw,34px)}
+.card hr{width:100%;border:0;border-top:1px dashed var(--grid);margin:10px 0}
+.card .x{font-family:"Klee One",serif;font-weight:600;font-size:clamp(24px,6vw,34px);color:var(--ai);overflow-wrap:anywhere}
+.card .m{font-size:19px;overflow-wrap:anywhere}
+#back{width:100%}
+.card .tap{color:var(--mute);font-size:13px;margin-top:10px}
+.rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(520px,100%);margin:16px auto 0}
+.rate .btn{min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;padding:0 8px}
+.rate .btn small{font-weight:400;font-size:13px;opacity:.85}
+.rate .again{border-color:var(--verm);color:var(--verm)}.rate .good{background:var(--ai);border-color:var(--ai);color:var(--on)}
+.rate .show{grid-column:1/4;background:var(--ai);border-color:var(--ai);color:var(--on)}
+.keys{color:var(--mute);font-size:13px;margin-top:8px;text-align:center}
+@media(max-width:600px){.top .w{flex-wrap:wrap;padding:10px 16px;gap:6px 12px}.logo{height:34px}.top h1{font-size:18px}.nav{width:100%;margin:0 -5px;gap:2px}.nav a{padding:6px 5px}.nav .lg{display:none}.nav .sm{display:inline}
+  .map{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.row .btn{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w"><span class="logo" aria-hidden="true">日本語</span><h1>Vocab review</h1><nav class="nav" aria-label="Site"><a href="index.html">Home</a><a href="kana.html"><span class="lg">Kana typing</span><span class="sm">Kana</span></a><a href="words.html?m=write"><span class="lg">Write words</span><span class="sm">Write</span></a><a href="words.html?m=read"><span class="lg">Read words</span><span class="sm">Read</span></a><a href="words.html?m=cards"><span class="lg">Word flashcards</span><span class="sm">Cards</span></a><a href="vocab.html" aria-current="page"><span class="lg">Vocab review</span><span class="sm">Vocab</span></a><a href="roadmap.html"><span class="lg">Roadmap</span><span class="sm">Plan</span></a></nav></div></header>
+<main>
+
+<section id="imp" hidden>
+  <p class="lead">Review your vocabulary, Anki style.</p>
+  <p class="sub">Bring in a deck from Anki. Words you know come back after days, then weeks; words you miss come back soon. Everything stays in this browser.</p>
+  <h2>Get a deck</h2>
+  <ol class="how">
+    <li>In Anki on a computer, add a Minna no Nihongo deck with Vietnamese meanings (Get Shared on the Decks screen, then search “Minna no Nihongo Vietnamese”).</li>
+    <li>Choose File → Export, then <b>Notes in Plain Text</b>. Pick the deck and untick “Include HTML and media references”.</li>
+    <li>Choose the exported .txt file here.</li>
+  </ol>
+  <label class="file">Choose a deck file<input type="file" id="file" accept=".txt,.csv,.tsv,text/plain,text/csv"></label>
+  <p class="err" id="err" role="alert"></p>
+</section>
+
+<section id="mapS" hidden>
+  <p class="lead">Which column is which?</p>
+  <p class="sub" id="mapSub"></p>
+  <div class="map">
+    <label>Front<small>The Japanese you read</small><select id="cF"></select></label>
+    <label>Back: meaning<small>Shown when you turn the card</small><select id="cM"></select></label>
+    <label>Back: also show<small>For example the kanji or the kana</small><select id="cX"></select></label>
+  </div>
+  <div class="scroll"><table id="prev"></table></div>
+  <div class="row"><button class="btn main" id="useDeck">Use this deck</button><button class="btn" id="mapBack">Choose another file</button></div>
+</section>
+
+<section id="home" hidden>
+  <p class="lead" id="hLead"></p>
+  <p class="sub" id="hSub"></p>
+  <div class="stats">
+    <div class="stat hero"><b id="sDue">0</b><span>reviews due</span></div>
+    <div class="stat"><b id="sNew">0</b><span>new words left today</span></div>
+    <div class="stat"><b id="sKnown">0</b><span>words learned</span></div>
+    <div class="stat"><b id="sAll">0</b><span>words in the deck</span></div>
+  </div>
+  <button class="btn main" id="go">Study now</button>
+  <h2>Settings</h2>
+  <label class="set"><input type="number" id="nNew" min="0" max="200" step="1"><span>new words a day <span style="color:var(--mute)">(the roadmap suggests 15–20)</span></span></label>
+  <div class="row"><button class="btn" id="replace">Load a different deck</button><button class="btn" id="remove">Remove deck and progress</button></div>
+  <p class="foot">New words come in the order of the deck, so a Minna no Nihongo deck goes lesson by lesson. Tick each lesson’s words on your <a href="roadmap.html">roadmap</a> when you have seen them all.</p>
+</section>
+
+<section id="study" hidden>
+  <div class="bar"><span title="New"><b class="n" id="qN">0</b> new</span><span title="Seen today, again"><b class="l" id="qL">0</b> again</span><span title="Reviews due"><b class="r" id="qR">0</b> due</span>
+    <button class="ib" id="stop" title="Stop for now" aria-label="Stop for now">✕</button></div>
+  <div class="card" id="card" aria-live="polite">
+    <div class="jp" id="cJp" lang="ja"></div>
+    <div id="back" hidden><hr><div class="x" id="cX2" lang="ja"></div><div class="m" id="cMn"></div></div>
+    <div class="tap" id="tap">Tap or press Space to see the answer</div>
+  </div>
+  <div class="rate" id="rate"></div>
+  <div class="keys">Space show answer · 1 again · 2 or Space good · 3 easy</div>
+</section>
+
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>new Date().toLocaleDateString('sv');
+const addDays=(d,n)=>{const t=new Date(d+'T12:00');t.setDate(t.getDate()+n);return t.toLocaleDateString('sv')};
+
+/* vocab.v1 = {cards:[{f,x,m}], name, nNew}; vocab.p.v1 = {p:{'front\tmeaning':{d:due,i:interval days,e:ease,l:lapses}}, day, nw:new seen that day} */
+const load=(k,def)=>{try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'?{...def,...v}:def}catch(e){return def}};
+let D=load('vocab.v1',{cards:[],name:'',nNew:20});
+let P=load('vocab.p.v1',{p:{},day:'',nw:0});
+// false when the browser refuses (storage full or blocked), so the import can say so instead of losing the deck
+const save=()=>{try{localStorage.setItem('vocab.v1',JSON.stringify(D));localStorage.setItem('vocab.p.v1',JSON.stringify(P));return true}catch(e){return false}};
+const key=c=>c.f+'\t'+c.m;
+function show(id){['imp','mapS','home','study'].forEach(s=>$('#'+s).hidden=s!==id);window.scrollTo(0,0)}
+
+/* ---------- sound (same chime as the games) ---------- */
+let AC=null,unlocked=false;
+function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume().catch(()=>{})}catch(e){AC=null}return AC}
+function unlock(){const a=ac();if(!a)return;if(unlocked&&a.state==='running')return;
+  try{const b=a.createBuffer(1,1,22050),src=a.createBufferSource();src.buffer=b;src.connect(a.destination);src.start(0);unlocked=true}catch(e){}}
+['pointerdown','touchend','keydown','click'].forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
+function tone(f,at,d,type,vol,retry){const a=ac();if(!a)return;
+  if(a.state!=='running'){if(!retry)a.resume().then(()=>tone(f,at,d,type,vol,true)).catch(()=>{});return}
+  const t=a.currentTime+at,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+const chime=()=>{tone(1046.5,0,.4,'sine',.3);tone(1568,.08,.55,'sine',.2)};
+
+/* ---------- import: Anki "Notes in Plain Text" (#separator:, #html:, #… column: headers, CSV-style quotes) ---------- */
+function parse(txt){
+  txt=txt.replace(/^﻿/,'');
+  const head={};let i=0;
+  while(txt[i]==='#'){let e=txt.indexOf('\n',i);if(e<0)e=txt.length;const m=txt.slice(i+1,e).trim().match(/^([\w ]+):(.*)$/);if(m)head[m[1].trim().toLowerCase()]=m[2].trim().toLowerCase();i=e+1}
+  const first=txt.slice(i,txt.indexOf('\n',i)>=0?txt.indexOf('\n',i):txt.length);
+  const sep={tab:'\t',comma:',',semicolon:';',pipe:'|',colon:':',space:' '}[head.separator]||(first.includes('\t')?'\t':first.includes(';')?';':',');
+  const rows=[];let row=[],f='',q=false;
+  const end=()=>{row.push(f);f='';if(row.some(x=>x.trim()))rows.push(row);row=[]};
+  for(;i<txt.length;i++){const c=txt[i];
+    if(q){if(c==='"'){if(txt[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"'&&f==='')q=true;
+    else if(c===sep){row.push(f);f=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&txt[i+1]==='\n')i++;end()}
+    else f+=c}
+  end();
+  // Anki's own columns (tags, note type, deck, guid) are not card text
+  const skip=new Set(['tags column','notetype column','deck column','guid column'].map(k=>+head[k]-1).filter(n=>n>=0));
+  return {rows,skip,html:head.html!=='false'}}
+// DOMParser never runs scripts or loads images from the file, unlike innerHTML
+const clean=(s,html)=>{s=s.replace(/\[sound:[^\]]*\]/g,'');if(html)s=new DOMParser().parseFromString(s.replace(/<br\s*\/?>|<\/(div|p|li)>/gi,' '),'text/html').body.textContent;return s.replace(/\s+/g,' ').trim()};
+// Anki furigana " 漢字[かんじ]": show the base, or the reading
+const FURI=/ ?([^ \[\]]+)\[([^\]]*)\]/g;
+const base=s=>s.replace(FURI,'$1'),reading=s=>s.replace(FURI,'$2');
+
+const JP=/[぀-ヿ㐀-鿿]/,KANA=/^[぀-ヿ\s〜～・()（）]+$/,LAT=/[A-Za-zÀ-ỹ]/;
+let T=null; // the parsed file while choosing columns
+function guess(){const n=Math.max(...T.rows.map(r=>r.length)),cols=[...Array(n).keys()].filter(c=>!T.skip.has(c)),sample=T.rows.slice(0,60);
+  const share=(c,test)=>sample.filter(r=>test(clean(r[c]||'',T.html))).length;
+  const by=test=>cols.slice().sort((a,b)=>share(b,test)-share(a,test))[0];
+  const f=by(s=>KANA.test(s))??0,m=cols.filter(c=>c!==f).sort((a,b)=>share(b,s=>LAT.test(s)&&!JP.test(s))-share(a,s=>LAT.test(s)&&!JP.test(s)))[0]??f;
+  const x=cols.filter(c=>c!==f&&c!==m).sort((a,b)=>share(b,s=>JP.test(s))-share(a,s=>JP.test(s)))[0];
+  const opts=(none)=>(none?'<option value="-1">(nothing)</option>':'')+cols.map(c=>`<option value="${c}">Column ${c+1}: ${esc(clean(sample[0][c]||'',T.html).slice(0,24))}</option>`).join('');
+  $('#cF').innerHTML=opts(false);$('#cM').innerHTML=opts(false);$('#cX').innerHTML=opts(true);
+  $('#cF').value=f;$('#cM').value=m;$('#cX').value=x!=null&&x>=0&&share(x,s=>JP.test(s))>sample.length/2?x:-1;
+  $('#prev').innerHTML=`<thead><tr>${cols.map(c=>`<th>Column ${c+1}</th>`).join('')}</tr></thead><tbody>`+
+    sample.slice(0,6).map(r=>`<tr>${cols.map(c=>`<td>${esc(clean(r[c]||'',T.html))}</td>`).join('')}</tr>`).join('')+'</tbody>';
+  $('#mapSub').textContent=`${T.rows.length} rows in ${T.name}. Check the columns below, then use the deck.`}
+function build(){const f=+$('#cF').value,m=+$('#cM').value,x=+$('#cX').value,seen=new Set(),out=[];
+  for(const r of T.rows){const raw=clean(r[f]||'',T.html),c={f:base(raw),m:base(clean(r[m]||'',T.html)),x:x>=0?base(clean(r[x]||'',T.html)):''};
+    if(!c.x&&raw!==c.f)c.x=reading(raw);
+    if(c.x===c.f)c.x='';
+    if(!c.f||!c.m||seen.has(key(c)))continue;seen.add(key(c));out.push(c)}
+  return out}
+
+$('#file').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;$('#err').textContent='';
+  if(file.size>10e6){$('#err').textContent='That file is too big for a word list. Export only the vocabulary deck as plain text.';return}
+  if(/\.(apkg|colpkg)$/i.test(file.name)){$('#err').textContent='That is an Anki package. In Anki, export it again as “Notes in Plain Text”.';return}
+  let p;try{p=parse(await file.text())}catch(x){$('#err').textContent='Could not read that file.';return}
+  if(!p.rows.length||Math.max(...p.rows.map(r=>r.length))<2){$('#err').textContent='No cards found. Export the deck from Anki as “Notes in Plain Text”.';return}
+  T={...p,name:file.name};guess();show('mapS')};
+$('#mapBack').onclick=()=>show('imp');
+$('#useDeck').onclick=()=>{const cards=build();
+  if(!cards.length){alert('No cards with both a front and a meaning. Check the columns.');return}
+  const old=D;D={...D,cards,name:T.name};
+  if(!save()){D=old;alert('This browser could not save the deck (storage is full or blocked).');return}
+  T=null;home()};
+
+/* ---------- scheduling: day intervals like Anki (ease starts at 250%) ---------- */
+// r: 0 again, 1 good, 2 easy. Interval 0 means "still learning": it comes back in this session.
+function next(s,r){const e=s?s.e:2.5,i=s?s.i:0;
+  if(r===0)return {i:0,e:i?Math.max(1.3,e-.2):e,l:(s?s.l||0:0)+(i?1:0)};
+  if(!i)return {i:r===1?1:3,e,l:s?s.l||0:0};
+  return r===1?{i:Math.max(i+1,Math.round(i*e)),e,l:s.l||0}:{i:Math.max(i+2,Math.round(i*e*1.3)),e:e+.15,l:s.l||0}}
+const when=i=>!i?'soon':i<30?`${i} day${i>1?'s':''}`:i<365?`${Math.round(i/30)} mo`:`${(i/365).toFixed(1)} yr`;
+function rollDay(){const t=today();if(P.day!==t){P.day=t;P.nw=0}}
+function queue(){rollDay();const t=today(),due=[],fresh=[];
+  for(const c of D.cards){const s=P.p[key(c)];if(!s)fresh.push(c);else if(s.d<=t)due.push(c)}
+  due.sort((a,b)=>P.p[key(a)].d.localeCompare(P.p[key(b)].d));
+  return [...due,...fresh.slice(0,Math.max(0,D.nNew-P.nw))]}
+
+function home(){if(!D.cards.length){show('imp');return}
+  const q=queue(),n=q.filter(c=>!P.p[key(c)]).length,due=q.length-n,known=D.cards.filter(c=>P.p[key(c)]?.i>0).length;
+  $('#sDue').textContent=due;$('#sNew').textContent=n;$('#sKnown').textContent=known;$('#sAll').textContent=D.cards.length;
+  $('#hLead').textContent=q.length?`${q.length} card${q.length>1?'s':''} to study today.`:'All done for today.';
+  $('#hSub').textContent=q.length?`From ${D.name||'your deck'}. Look at the Japanese, say the meaning, then turn the card and be honest.`:
+    `Come back tomorrow. ${D.nNew>0&&known<D.cards.length?'New words start again then.':''}`;
+  $('#go').hidden=!q.length;$('#nNew').value=D.nNew;show('home')}
+$('#nNew').onchange=e=>{const v=Math.round(+e.target.value);D.nNew=Number.isFinite(v)?Math.min(200,Math.max(0,v)):20;save();home()};
+$('#replace').onclick=()=>show('imp');
+$('#remove').onclick=()=>{if(!confirm('Remove the deck and all review progress from this browser?'))return;D={cards:[],name:'',nNew:D.nNew};P={p:{},day:'',nw:0};save();home()};
+
+/* ---------- studying ---------- */
+let Q=[],cur=null,open=false;
+function counts(){const t=Q.map(c=>P.p[key(c)]);
+  $('#qN').textContent=t.filter(s=>!s).length;$('#qL').textContent=t.filter(s=>s&&!s.i).length;$('#qR').textContent=t.filter(s=>s&&s.i).length}
+function showCard(){if(!Q.length){home();return}
+  cur=Q[0];open=false;const jp=$('#cJp');jp.textContent=cur.f;jp.classList.toggle('long',cur.f.length>8);
+  $('#cX2').textContent=cur.x;$('#cX2').hidden=!cur.x;$('#cMn').textContent=cur.m;$('#back').hidden=true;$('#tap').hidden=false;
+  $('#rate').innerHTML='<button class="btn show" id="rShow">Show answer</button>';counts()}
+function reveal(){if(open)return;open=true;$('#back').hidden=false;$('#tap').hidden=true;const s=P.p[key(cur)];
+  $('#rate').innerHTML=['again','good','easy'].map((c,r)=>`<button class="btn ${c}" data-r="${r}">${c[0].toUpperCase()+c.slice(1)}<small>${when(next(s,r).i)}</small></button>`).join('');
+  $('#rate .good').focus({preventScroll:true})}
+function rate(r){if(!open)return;const k=key(cur),s=P.p[k];if(!s)P.nw++;
+  const n=next(s,r);P.p[k]={...n,d:addDays(today(),n.i)};save();Q.shift();
+  if(r===0)Q.splice(Math.min(Q.length,4),0,cur);else chime();
+  showCard()}
+$('#go').onclick=()=>{ac();Q=queue();show('study');showCard()};
+$('#stop').onclick=home;
+$('#card').onclick=reveal;
+$('#rate').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='rShow')reveal();else rate(+b.dataset.r)});
+document.addEventListener('keydown',e=>{if($('#study').hidden||e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
+  if(!open&&(k===' '||k==='Enter')){e.preventDefault();reveal()}
+  else if(open&&k==='1'){e.preventDefault();rate(0)}
+  else if(open&&(k==='2'||k===' '||k==='Enter')){e.preventDefault();rate(1)}
+  else if(open&&k==='3'){e.preventDefault();rate(2)}});
+
+home();
+}
+</script>
+</body>
+</html>
