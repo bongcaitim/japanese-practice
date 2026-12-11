@@ -95,7 +95,7 @@ h2 span{color:var(--mute);font-size:15px;font-weight:500}
 <main>
   <p class="lead">Kanji for N5 and N4.</p>
   <p class="sub">270 kanji in groups of 10: N5 is about Minna no Nihongo I, N4 about Minna II. Tap a kanji to hear its readings, a word or sentence to hear it, and <b>Strokes</b> to see how to write it. <small>On</small> readings come from Chinese and are written in katakana; <small>kun</small> readings are Japanese, in hiragana.</p>
-  <p class="nov" id="nov" hidden>This browser has no Japanese voice, so the words can’t be read aloud. Install Japanese speech in your system settings, or try another browser.</p>
+  <p class="nov" id="nov" hidden>This browser has no Japanese voice, so the words can’t be read aloud. On Windows: Settings → Time &amp; language → Speech → Add voices → Japanese, then restart the browser. On Android: Settings → Text-to-speech → Google, install Japanese. Microsoft Edge and Chrome on a computer usually have a Japanese voice built in.</p>
   <div id="pick"></div>
   <h2 id="title"></h2>
   <ul class="list" id="list"></ul>
@@ -671,8 +671,9 @@ if(!G.includes(S.g))S.g=G[0];
 
 /* the browser's Japanese voice reads a word, or a kanji's readings */
 const TTS='speechSynthesis' in window;
-let voice=null;const pickVoice=()=>{voice=speechSynthesis.getVoices().find(v=>/^ja/i.test(v.lang))||null};
-if(TTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;setTimeout(()=>{if(!voice)$('#nov').hidden=false},1500)}else $('#nov').hidden=false;
+// voices arrive late (Chrome) or are never listed (some phones, which still speak ja-JP): warn only once a loaded list has no Japanese
+let voice=null;const pickVoice=()=>{const all=speechSynthesis.getVoices();voice=all.find(v=>/^ja/i.test(v.lang))||null;$('#nov').hidden=!!voice||!all.length};
+if(TTS){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}else $('#nov').hidden=false;
 let lit=null;
 function say(text,el){if(!TTS)return;speechSynthesis.cancel();lit?.classList.remove('playing');
   const u=new SpeechSynthesisUtterance(text);u.lang='ja-JP';if(voice)u.voice=voice;u.rate=.85;
