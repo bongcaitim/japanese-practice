@@ -1,0 +1,273 @@
+#separator:tab
+#html:false
+#tags column:6
+一	one	on イチ, イツ · kun ひと(つ)	一つ（ひとつ）・一月（いちがつ）	one (thing); January	N5_01_numbers
+二	two	on ニ · kun ふた(つ)	二つ（ふたつ）・二人（ふたり）	two (things); two people	N5_01_numbers
+三	three	on サン · kun みっ(つ)	三つ（みっつ）・三月（さんがつ）	three (things); March	N5_01_numbers
+四	four	on シ · kun よ, よん, よっ(つ)	四つ（よっつ）・四時（よじ）	four (things); four o'clock	N5_01_numbers
+五	five	on ゴ · kun いつ(つ)	五つ（いつつ）・五月（ごがつ）	five (things); May	N5_01_numbers
+六	six	on ロク · kun むっ(つ)	六つ（むっつ）・六百（ろっぴゃく）	six (things); six hundred	N5_01_numbers
+七	seven	on シチ · kun なな(つ)	七つ（ななつ）・七時（しちじ）	seven (things); seven o'clock	N5_01_numbers
+八	eight	on ハチ · kun やっ(つ)	八つ（やっつ）・八百（はっぴゃく）	eight (things); eight hundred	N5_01_numbers
+九	nine	on キュウ, ク · kun ここの(つ)	九つ（ここのつ）・九時（くじ）	nine (things); nine o'clock	N5_01_numbers
+十	ten	on ジュウ · kun とお	十（とお）・十日（とおか）	ten (things); the 10th (day)	N5_01_numbers
+百	hundred	on ヒャク	百円（ひゃくえん）・三百（さんびゃく）	100 yen; 300	N5_02_numbers_time
+千	thousand	on セン · kun ち	千円（せんえん）・三千（さんぜん）	1,000 yen; 3,000	N5_02_numbers_time
+万	ten thousand	on マン, バン	一万円（いちまんえん）・万年筆（まんねんひつ）	10,000 yen; fountain pen	N5_02_numbers_time
+円	yen; circle	on エン · kun まる(い)	百円（ひゃくえん）・円い（まるい）	100 yen; round	N5_02_numbers_time
+年	year	on ネン · kun とし	今年（ことし）・来年（らいねん）	this year; next year	N5_02_numbers_time
+月	month; moon	on ゲツ, ガツ · kun つき	月曜日（げつようび）・一か月（いっかげつ）	Monday; one month	N5_02_numbers_time
+日	day; sun	on ニチ, ジツ · kun ひ, か	日本（にほん）・毎日（まいにち）	Japan; every day	N5_02_numbers_time
+時	time; hour	on ジ · kun とき	時間（じかん）・時計（とけい）	time; clock, watch	N5_02_numbers_time
+分	minute; part; understand	on フン, ブン · kun わ(かる)	五分（ごふん）・分かる（わかる）	five minutes; to understand	N5_02_numbers_time
+半	half	on ハン · kun なか(ば)	半分（はんぶん）・三時半（さんじはん）	half; half past three	N5_02_numbers_time
+曜	day of the week	on ヨウ	曜日（ようび）・日曜日（にちようび）	day of the week; Sunday	N5_03_days
+火	fire	on カ · kun ひ	火曜日（かようび）・火事（かじ）	Tuesday; fire (blaze)	N5_03_days
+水	water	on スイ · kun みず	水曜日（すいようび）・水（みず）	Wednesday; water	N5_03_days
+木	tree	on モク, ボク · kun き	木曜日（もくようび）・木（き）	Thursday; tree	N5_03_days
+金	gold; money	on キン · kun かね	金曜日（きんようび）・お金（おかね）	Friday; money	N5_03_days
+土	soil; earth	on ド, ト · kun つち	土曜日（どようび）・土（つち）	Saturday; soil	N5_03_days
+週	week	on シュウ	今週（こんしゅう）・毎週（まいしゅう）	this week; every week	N5_03_days
+今	now	on コン · kun いま	今（いま）・今日（きょう）	now; today	N5_03_days
+毎	every	on マイ	毎日（まいにち）・毎朝（まいあさ）	every day; every morning	N5_03_days
+午	noon	on ゴ	午前（ごぜん）・午後（ごご）	a.m.; p.m.	N5_03_days
+上	up; above	on ジョウ · kun うえ, あ(がる), のぼ(る)	上（うえ）・上手（じょうず）	above; skilful	N5_04_position
+下	down; below	on カ, ゲ · kun した, さ(がる), くだ(さい)	下（した）・地下鉄（ちかてつ）	below; subway	N5_04_position
+中	inside; middle	on チュウ · kun なか	中（なか）・中国（ちゅうごく）	inside; China	N5_04_position
+外	outside	on ガイ · kun そと	外（そと）・外国（がいこく）	outside; foreign country	N5_04_position
+右	right	on ウ, ユウ · kun みぎ	右（みぎ）・右手（みぎて）	right; right hand	N5_04_position
+左	left	on サ · kun ひだり	左（ひだり）・左手（ひだりて）	left; left hand	N5_04_position
+前	before; front	on ゼン · kun まえ	前（まえ）・名前（なまえ）	front, before; name	N5_04_position
+後	after; behind	on ゴ, コウ · kun うし(ろ), あと	後ろ（うしろ）・午後（ごご）	behind; p.m.	N5_04_position
+間	interval; between	on カン, ケン · kun あいだ, ま	時間（じかん）・間（あいだ）	time; between	N5_04_position
+先	ahead; previous	on セン · kun さき	先生（せんせい）・先週（せんしゅう）	teacher; last week	N5_04_position
+東	east	on トウ · kun ひがし	東（ひがし）・東京（とうきょう）	east; Tokyo	N5_05_places
+西	west	on セイ, サイ · kun にし	西（にし）・関西（かんさい）	west; Kansai region	N5_05_places
+南	south	on ナン · kun みなみ	南（みなみ）・南口（みなみぐち）	south; south exit	N5_05_places
+北	north	on ホク · kun きた	北（きた）・北海道（ほっかいどう）	north; Hokkaido	N5_05_places
+国	country	on コク · kun くに	国（くに）・外国人（がいこくじん）	country; foreigner	N5_05_places
+道	road; way	on ドウ · kun みち	道（みち）・水道（すいどう）	road; water supply	N5_05_places
+駅	station	on エキ	駅（えき）・駅員（えきいん）	station; station staff	N5_05_places
+社	company; shrine	on シャ · kun やしろ	会社（かいしゃ）・神社（じんじゃ）	company; shrine	N5_05_places
+店	shop	on テン · kun みせ	店（みせ）・喫茶店（きっさてん）	shop; café	N5_05_places
+校	school	on コウ	学校（がっこう）・高校（こうこう）	school; high school	N5_05_places
+人	person	on ジン, ニン · kun ひと	日本人（にほんじん）・三人（さんにん）	Japanese person; three people	N5_06_people
+男	man	on ダン, ナン · kun おとこ	男の人（おとこのひと）・男性（だんせい）	man; male	N5_06_people
+女	woman	on ジョ, ニョ · kun おんな	女の人（おんなのひと）・女性（じょせい）	woman; female	N5_06_people
+子	child	on シ, ス · kun こ	子ども（こども）・女の子（おんなのこ）	child; girl	N5_06_people
+父	father	on フ · kun ちち	父（ちち）・お父さん（おとうさん）	(my) father; father	N5_06_people
+母	mother	on ボ · kun はは	母（はは）・お母さん（おかあさん）	(my) mother; mother	N5_06_people
+友	friend	on ユウ · kun とも	友達（ともだち）・友人（ゆうじん）	friend; friend (formal)	N5_06_people
+名	name	on メイ, ミョウ · kun な	名前（なまえ）・有名（ゆうめい）	name; famous	N5_06_people
+生	life; be born	on セイ, ショウ · kun い(きる), う(まれる)	先生（せんせい）・学生（がくせい）	teacher; student	N5_06_people
+学	study	on ガク · kun まな(ぶ)	大学（だいがく）・学校（がっこう）	university; school	N5_06_people
+山	mountain	on サン · kun やま	山（やま）・富士山（ふじさん）	mountain; Mt Fuji	N5_07_nature_things
+川	river	on セン · kun かわ	川（かわ）・小川（おがわ）	river; stream	N5_07_nature_things
+天	sky; heaven	on テン · kun あめ	天気（てんき）・天ぷら（てんぷら）	weather; tempura	N5_07_nature_things
+気	spirit; air	on キ, ケ	元気（げんき）・気持ち（きもち）	healthy; feeling	N5_07_nature_things
+雨	rain	on ウ · kun あめ	雨（あめ）・大雨（おおあめ）	rain; heavy rain	N5_07_nature_things
+花	flower	on カ · kun はな	花（はな）・花火（はなび）	flower; fireworks	N5_07_nature_things
+空	sky; empty	on クウ · kun そら, あ(く), から	空（そら）・空港（くうこう）	sky; airport	N5_07_nature_things
+電	electricity	on デン	電車（でんしゃ）・電話（でんわ）	train; telephone	N5_07_nature_things
+車	car	on シャ · kun くるま	車（くるま）・自転車（じてんしゃ）	car; bicycle	N5_07_nature_things
+本	book; origin	on ホン · kun もと	本（ほん）・日本（にほん）	book; Japan	N5_07_nature_things
+大	big	on ダイ, タイ · kun おお(きい)	大きい（おおきい）・大学（だいがく）	big; university	N5_08_adjectives
+小	small	on ショウ · kun ちい(さい), こ	小さい（ちいさい）・小学校（しょうがっこう）	small; primary school	N5_08_adjectives
+長	long; chief	on チョウ · kun なが(い)	長い（ながい）・社長（しゃちょう）	long; company president	N5_08_adjectives
+高	high; expensive	on コウ · kun たか(い)	高い（たかい）・高校（こうこう）	high, expensive; high school	N5_08_adjectives
+安	cheap; peaceful	on アン · kun やす(い)	安い（やすい）・安心（あんしん）	cheap; relief	N5_08_adjectives
+新	new	on シン · kun あたら(しい)	新しい（あたらしい）・新聞（しんぶん）	new; newspaper	N5_08_adjectives
+古	old	on コ · kun ふる(い)	古い（ふるい）・中古（ちゅうこ）	old; second-hand	N5_08_adjectives
+多	many	on タ · kun おお(い)	多い（おおい）・多分（たぶん）	many; probably	N5_08_adjectives
+少	few; a little	on ショウ · kun すく(ない), すこ(し)	少し（すこし）・少ない（すくない）	a little; few	N5_08_adjectives
+白	white	on ハク · kun しろ, しろ(い)	白い（しろい）・面白い（おもしろい）	white; interesting	N5_08_adjectives
+行	go	on コウ, ギョウ · kun い(く), おこな(う)	行く（いく）・銀行（ぎんこう）	to go; bank	N5_09_verbs
+来	come	on ライ · kun く(る), き(ます)	来る（くる）・来週（らいしゅう）	to come; next week	N5_09_verbs
+出	exit; go out	on シュツ · kun で(る), だ(す)	出る（でる）・出口（でぐち）	to go out; exit	N5_09_verbs
+入	enter	on ニュウ · kun はい(る), い(れる)	入る（はいる）・入口（いりぐち）	to enter; entrance	N5_09_verbs
+見	see	on ケン · kun み(る)	見る（みる）・見物（けんぶつ）	to see; sightseeing	N5_09_verbs
+聞	hear; ask	on ブン, モン · kun き(く)	聞く（きく）・新聞（しんぶん）	to hear, ask; newspaper	N5_09_verbs
+読	read	on ドク · kun よ(む)	読む（よむ）・読書（どくしょ）	to read; reading	N5_09_verbs
+書	write	on ショ · kun か(く)	書く（かく）・辞書（じしょ）	to write; dictionary	N5_09_verbs
+話	talk	on ワ · kun はな(す), はなし	話す（はなす）・電話（でんわ）	to speak; telephone	N5_09_verbs
+言	say	on ゲン, ゴン · kun い(う), こと	言う（いう）・言葉（ことば）	to say; word	N5_09_verbs
+食	eat	on ショク · kun た(べる)	食べる（たべる）・食堂（しょくどう）	to eat; cafeteria	N5_10_verbs
+飲	drink	on イン · kun の(む)	飲む（のむ）・飲み物（のみもの）	to drink; a drink	N5_10_verbs
+買	buy	on バイ · kun か(う)	買う（かう）・買い物（かいもの）	to buy; shopping	N5_10_verbs
+休	rest	on キュウ · kun やす(む)	休む（やすむ）・休み（やすみ）	to rest; holiday	N5_10_verbs
+立	stand	on リツ · kun た(つ)	立つ（たつ）・国立（こくりつ）	to stand; national	N5_10_verbs
+会	meet	on カイ · kun あ(う)	会う（あう）・会社（かいしゃ）	to meet; company	N5_10_verbs
+語	language; word	on ゴ · kun かた(る)	日本語（にほんご）・英語（えいご）	Japanese; English	N5_10_verbs
+何	what	on カ · kun なに, なん	何（なに）・何時（なんじ）	what; what time	N5_10_verbs
+口	mouth	on コウ · kun くち	口（くち）・人口（じんこう）	mouth; population	N5_10_verbs
+目	eye	on モク · kun め	目（め）・目的（もくてき）	eye; purpose	N5_10_verbs
+家	house; family	on カ, ケ · kun いえ, うち	家（いえ）・家族（かぞく）	house; family	N4_01_family
+族	tribe; family	on ゾク	家族（かぞく）・民族（みんぞく）	family; ethnic group	N4_01_family
+兄	older brother	on キョウ, ケイ · kun あに	兄（あに）・兄弟（きょうだい）	(my) older brother; siblings	N4_01_family
+弟	younger brother	on ダイ, テイ · kun おとうと	弟（おとうと）・兄弟（きょうだい）	younger brother; siblings	N4_01_family
+姉	older sister	on シ · kun あね	姉（あね）・お姉さん（おねえさん）	(my) older sister; older sister	N4_01_family
+妹	younger sister	on マイ · kun いもうと	妹（いもうと）・姉妹（しまい）	younger sister; sisters	N4_01_family
+夫	husband	on フ, フウ · kun おっと	夫（おっと）・大丈夫（だいじょうぶ）	(my) husband; all right	N4_01_family
+親	parent; intimate	on シン · kun おや, した(しい)	両親（りょうしん）・親切（しんせつ）	parents; kind	N4_01_family
+主	master; main	on シュ · kun ぬし, おも	主人（しゅじん）・主に（おもに）	(my) husband; mainly	N4_01_family
+私	I; private	on シ · kun わたし	私（わたし）・私立（しりつ）	I; private (school)	N4_01_family
+体	body	on タイ · kun からだ	体（からだ）・体育（たいいく）	body; physical education	N4_02_body_health
+頭	head	on トウ, ズ · kun あたま	頭（あたま）・頭痛（ずつう）	head; headache	N4_02_body_health
+首	neck	on シュ · kun くび	首（くび）・首都（しゅと）	neck; capital city	N4_02_body_health
+手	hand	on シュ · kun て	手紙（てがみ）・切手（きって）	letter; stamp	N4_02_body_health
+足	foot; leg; be enough	on ソク · kun あし, た(りる)	足（あし）・足りる（たりる）	foot, leg; to be enough	N4_02_body_health
+心	heart; mind	on シン · kun こころ	心（こころ）・安心（あんしん）	heart; relief	N4_02_body_health
+病	illness	on ビョウ · kun や(む)	病気（びょうき）・病院（びょういん）	illness; hospital	N4_02_body_health
+医	medicine; doctor	on イ	医者（いしゃ）・医学（いがく）	doctor; medical science	N4_02_body_health
+院	institution	on イン	病院（びょういん）・大学院（だいがくいん）	hospital; graduate school	N4_02_body_health
+薬	medicine	on ヤク · kun くすり	薬（くすり）・薬局（やっきょく）	medicine; pharmacy	N4_02_body_health
+春	spring	on シュン · kun はる	春（はる）・春休み（はるやすみ）	spring; spring break	N4_03_seasons_time
+夏	summer	on カ · kun なつ	夏（なつ）・夏休み（なつやすみ）	summer; summer holiday	N4_03_seasons_time
+秋	autumn	on シュウ · kun あき	秋（あき）・秋分（しゅうぶん）	autumn; autumn equinox	N4_03_seasons_time
+冬	winter	on トウ · kun ふゆ	冬（ふゆ）・冬休み（ふゆやすみ）	winter; winter break	N4_03_seasons_time
+朝	morning	on チョウ · kun あさ	朝（あさ）・朝ご飯（あさごはん）	morning; breakfast	N4_03_seasons_time
+昼	noon; daytime	on チュウ · kun ひる	昼（ひる）・昼ご飯（ひるごはん）	noon; lunch	N4_03_seasons_time
+夕	evening	on セキ · kun ゆう	夕方（ゆうがた）・夕飯（ゆうはん）	evening; dinner	N4_03_seasons_time
+夜	night	on ヤ · kun よる, よ	夜（よる）・今夜（こんや）	night; tonight	N4_03_seasons_time
+早	early; fast	on ソウ · kun はや(い)	早い（はやい）・早朝（そうちょう）	early; early morning	N4_03_seasons_time
+去	past; leave	on キョ, コ · kun さ(る)	去年（きょねん）・過去（かこ）	last year; the past	N4_03_seasons_time
+色	colour	on ショク, シキ · kun いろ	色（いろ）・景色（けしき）	colour; scenery	N4_04_colours_sound
+赤	red	on セキ · kun あか, あか(い)	赤い（あかい）・赤ちゃん（あかちゃん）	red; baby	N4_04_colours_sound
+青	blue	on セイ · kun あお, あお(い)	青い（あおい）・青年（せいねん）	blue; young man	N4_04_colours_sound
+黒	black	on コク · kun くろ, くろ(い)	黒い（くろい）・黒板（こくばん）	black; blackboard	N4_04_colours_sound
+黄	yellow	on コウ, オウ · kun き	黄色（きいろ）・黄色い（きいろい）	yellow; yellow (adjective)	N4_04_colours_sound
+茶	tea	on チャ, サ	お茶（おちゃ）・喫茶店（きっさてん）	tea; café	N4_04_colours_sound
+音	sound	on オン · kun おと	音（おと）・音楽（おんがく）	sound; music	N4_04_colours_sound
+声	voice	on セイ · kun こえ	声（こえ）・大声（おおごえ）	voice; loud voice	N4_04_colours_sound
+楽	fun; music	on ガク, ラク · kun たの(しい)	楽しい（たのしい）・音楽（おんがく）	fun; music	N4_04_colours_sound
+歌	song	on カ · kun うた, うた(う)	歌（うた）・歌手（かしゅ）	song; singer	N4_04_colours_sound
+町	town	on チョウ · kun まち	町（まち）・町長（ちょうちょう）	town; town mayor	N4_05_town
+市	city; market	on シ · kun いち	市場（いちば）・市役所（しやくしょ）	market; city hall	N4_05_town
+区	ward	on ク	区役所（くやくしょ）・地区（ちく）	ward office; district	N4_05_town
+県	prefecture	on ケン	県（けん）・県立（けんりつ）	prefecture; prefectural	N4_05_town
+京	capital	on キョウ, ケイ	東京（とうきょう）・京都（きょうと）	Tokyo; Kyoto	N4_05_town
+都	capital; metropolis	on ト, ツ · kun みやこ	京都（きょうと）・都合（つごう）	Kyoto; convenience	N4_05_town
+屋	shop; roof	on オク · kun や	本屋（ほんや）・屋上（おくじょう）	bookshop; rooftop	N4_05_town
+館	building; hall	on カン	図書館（としょかん）・映画館（えいがかん）	library; cinema	N4_05_town
+堂	hall	on ドウ	食堂（しょくどう）・講堂（こうどう）	cafeteria; auditorium	N4_05_town
+場	place	on ジョウ · kun ば	場所（ばしょ）・会場（かいじょう）	place; venue	N4_05_town
+海	sea	on カイ · kun うみ	海（うみ）・海外（かいがい）	sea; overseas	N4_06_nature_world
+池	pond	on チ · kun いけ	池（いけ）・電池（でんち）	pond; battery	N4_06_nature_world
+地	ground	on チ, ジ	地図（ちず）・地下鉄（ちかてつ）	map; subway	N4_06_nature_world
+世	world; generation	on セ, セイ · kun よ	世界（せかい）・世話（せわ）	world; care	N4_06_nature_world
+界	world; boundary	on カイ	世界（せかい）・業界（ぎょうかい）	world; industry	N4_06_nature_world
+野	field	on ヤ · kun の	野菜（やさい）・野球（やきゅう）	vegetables; baseball	N4_06_nature_world
+林	grove	on リン · kun はやし	林（はやし）・森林（しんりん）	grove; forest	N4_06_nature_world
+森	forest	on シン · kun もり	森（もり）・森林（しんりん）	forest; woodland	N4_06_nature_world
+田	rice field	on デン · kun た	田んぼ（たんぼ）・田中（たなか）	rice field; Tanaka (surname)	N4_06_nature_world
+風	wind; style	on フウ, フ · kun かぜ	風（かぜ）・台風（たいふう）	wind; typhoon	N4_06_nature_world
+牛	cow	on ギュウ · kun うし	牛（うし）・牛肉（ぎゅうにく）	cow; beef	N4_07_food_animals
+犬	dog	on ケン · kun いぬ	犬（いぬ）・子犬（こいぬ）	dog; puppy	N4_07_food_animals
+鳥	bird	on チョウ · kun とり	鳥（とり）・焼き鳥（やきとり）	bird; grilled chicken	N4_07_food_animals
+魚	fish	on ギョ · kun さかな, うお	魚（さかな）・金魚（きんぎょ）	fish; goldfish	N4_07_food_animals
+肉	meat	on ニク	肉（にく）・豚肉（ぶたにく）	meat; pork	N4_07_food_animals
+飯	cooked rice; meal	on ハン · kun めし	ご飯（ごはん）・晩ご飯（ばんごはん）	rice, meal; dinner	N4_07_food_animals
+料	fee; materials	on リョウ	料理（りょうり）・料金（りょうきん）	cooking; fee	N4_07_food_animals
+理	reason; logic	on リ	料理（りょうり）・無理（むり）	cooking; impossible	N4_07_food_animals
+味	taste	on ミ · kun あじ	味（あじ）・意味（いみ）	taste; meaning	N4_07_food_animals
+物	thing	on ブツ, モツ · kun もの	食べ物（たべもの）・荷物（にもつ）	food; luggage	N4_07_food_animals
+売	sell	on バイ · kun う(る)	売る（うる）・売り場（うりば）	to sell; sales counter	N4_08_things
+品	goods	on ヒン · kun しな	品物（しなもの）・食品（しょくひん）	goods; food products	N4_08_things
+服	clothes	on フク	服（ふく）・洋服（ようふく）	clothes; Western clothes	N4_08_things
+洋	ocean; Western	on ヨウ	洋服（ようふく）・西洋（せいよう）	Western clothes; the West	N4_08_things
+紙	paper	on シ · kun かみ	紙（かみ）・手紙（てがみ）	paper; letter	N4_08_things
+銀	silver	on ギン	銀行（ぎんこう）・銀色（ぎんいろ）	bank; silver colour	N4_08_things
+映	reflect; project	on エイ · kun うつ(る)	映画（えいが）・映る（うつる）	film; to be reflected	N4_08_things
+画	picture; stroke	on ガ, カク	映画（えいが）・計画（けいかく）	film; plan	N4_08_things
+写	copy; photograph	on シャ · kun うつ(す)	写真（しゃしん）・写す（うつす）	photo; to copy	N4_08_things
+真	true	on シン · kun ま	写真（しゃしん）・真ん中（まんなか）	photo; the very middle	N4_08_things
+走	run	on ソウ · kun はし(る)	走る（はしる）・競走（きょうそう）	to run; race	N4_09_moving
+歩	walk	on ホ, ブ · kun ある(く)	歩く（あるく）・散歩（さんぽ）	to walk; a walk	N4_09_moving
+止	stop	on シ · kun と(まる), と(める)	止まる（とまる）・中止（ちゅうし）	to stop; cancellation	N4_09_moving
+通	pass through	on ツウ · kun とお(る), かよ(う)	通る（とおる）・通う（かよう）	to pass; to commute	N4_09_moving
+運	carry; luck	on ウン · kun はこ(ぶ)	運ぶ（はこぶ）・運動（うんどう）	to carry; exercise	N4_09_moving
+転	roll; turn	on テン · kun ころ(ぶ)	自転車（じてんしゃ）・運転（うんてん）	bicycle; driving	N4_09_moving
+動	move	on ドウ · kun うご(く)	動く（うごく）・自動車（じどうしゃ）	to move; car	N4_09_moving
+帰	return	on キ · kun かえ(る)	帰る（かえる）・帰国（きこく）	to go home; going back to one's country	N4_09_moving
+起	get up; rise	on キ · kun お(きる), お(こす)	起きる（おきる）・起こす（おこす）	to get up; to wake someone	N4_09_moving
+急	hurry	on キュウ · kun いそ(ぐ)	急ぐ（いそぐ）・急行（きゅうこう）	to hurry; express train	N4_09_moving
+使	use	on シ · kun つか(う)	使う（つかう）・大使館（たいしかん）	to use; embassy	N4_10_daily_verbs
+作	make	on サク, サ · kun つく(る)	作る（つくる）・作文（さくぶん）	to make; composition	N4_10_daily_verbs
+持	hold	on ジ · kun も(つ)	持つ（もつ）・気持ち（きもち）	to hold; feeling	N4_10_daily_verbs
+待	wait	on タイ · kun ま(つ)	待つ（まつ）・招待（しょうたい）	to wait; invitation	N4_10_daily_verbs
+貸	lend	on タイ · kun か(す)	貸す（かす）・貸し出し（かしだし）	to lend; lending	N4_10_daily_verbs
+借	borrow	on シャク · kun か(りる)	借りる（かりる）・借金（しゃっきん）	to borrow; debt	N4_10_daily_verbs
+送	send	on ソウ · kun おく(る)	送る（おくる）・放送（ほうそう）	to send; broadcast	N4_10_daily_verbs
+着	wear; arrive	on チャク · kun き(る), つ(く)	着る（きる）・着く（つく）	to wear; to arrive	N4_10_daily_verbs
+洗	wash	on セン · kun あら(う)	洗う（あらう）・洗濯（せんたく）	to wash; laundry	N4_10_daily_verbs
+切	cut	on セツ · kun き(る)	切る（きる）・大切（たいせつ）	to cut; important	N4_10_daily_verbs
+思	think	on シ · kun おも(う)	思う（おもう）・思い出（おもいで）	to think; memory	N4_11_thinking
+考	consider	on コウ · kun かんが(える)	考える（かんがえる）・参考（さんこう）	to think about; reference	N4_11_thinking
+知	know	on チ · kun し(る)	知る（しる）・知識（ちしき）	to know; knowledge	N4_11_thinking
+答	answer	on トウ · kun こた(える)	答える（こたえる）・答え（こたえ）	to answer; an answer	N4_11_thinking
+説	explain; theory	on セツ · kun と(く)	説明（せつめい）・小説（しょうせつ）	explanation; novel	N4_11_thinking
+教	teach	on キョウ · kun おし(える)	教える（おしえる）・教室（きょうしつ）	to teach; classroom	N4_11_thinking
+習	learn	on シュウ · kun なら(う)	習う（ならう）・練習（れんしゅう）	to learn; practice	N4_11_thinking
+勉	exertion	on ベン	勉強（べんきょう）・勤勉（きんべん）	study; diligent	N4_11_thinking
+強	strong	on キョウ, ゴウ · kun つよ(い)	強い（つよい）・勉強（べんきょう）	strong; study	N4_11_thinking
+試	try; test	on シ · kun ため(す)	試験（しけん）・試合（しあい）	exam; match (sport)	N4_11_thinking
+研	polish; study	on ケン · kun と(ぐ)	研究（けんきゅう）・研修（けんしゅう）	research; training	N4_12_school
+究	research	on キュウ · kun きわ(める)	研究（けんきゅう）・研究者（けんきゅうしゃ）	research; researcher	N4_12_school
+験	test; effect	on ケン	試験（しけん）・経験（けいけん）	exam; experience	N4_12_school
+題	topic	on ダイ	問題（もんだい）・宿題（しゅくだい）	problem; homework	N4_12_school
+質	quality; question	on シツ	質問（しつもん）・品質（ひんしつ）	question; quality	N4_12_school
+問	question	on モン · kun と(う)	問題（もんだい）・質問（しつもん）	problem; question	N4_12_school
+文	writing; sentence	on ブン, モン · kun ふみ	文（ぶん）・文化（ぶんか）	sentence; culture	N4_12_school
+字	character; letter	on ジ	漢字（かんじ）・文字（もじ）	kanji; letter, character	N4_12_school
+漢	Han China	on カン	漢字（かんじ）・漢方（かんぽう）	kanji; Chinese medicine	N4_12_school
+英	England; brilliant	on エイ	英語（えいご）・英国（えいこく）	English; Britain	N4_12_school
+仕	serve	on シ · kun つか(える)	仕事（しごと）・仕方（しかた）	work; way of doing	N4_13_work
+事	thing; matter	on ジ · kun こと	仕事（しごと）・食事（しょくじ）	work; meal	N4_13_work
+働	work	on ドウ · kun はたら(く)	働く（はたらく）・労働（ろうどう）	to work; labour	N4_13_work
+員	member	on イン	会社員（かいしゃいん）・店員（てんいん）	company employee; shop assistant	N4_13_work
+工	craft; construction	on コウ, ク	工場（こうじょう）・工事（こうじ）	factory; construction work	N4_13_work
+業	business; industry	on ギョウ	授業（じゅぎょう）・工業（こうぎょう）	class, lesson; industry	N4_13_work
+用	use; business	on ヨウ · kun もち(いる)	用事（ようじ）・利用（りよう）	errand; use	N4_13_work
+発	departure; emit	on ハツ, ホツ	出発（しゅっぱつ）・発音（はつおん）	departure; pronunciation	N4_13_work
+計	measure; plan	on ケイ · kun はか(る)	時計（とけい）・計画（けいかく）	clock; plan	N4_13_work
+力	power	on リョク, リキ · kun ちから	力（ちから）・努力（どりょく）	strength; effort	N4_13_work
+始	begin	on シ · kun はじ(める), はじ(まる)	始める（はじめる）・開始（かいし）	to begin; start	N4_14_begin_end
+終	end	on シュウ · kun お(わる), お(える)	終わる（おわる）・終電（しゅうでん）	to end; last train	N4_14_begin_end
+開	open	on カイ · kun あ(く), あ(ける), ひら(く)	開ける（あける）・開く（ひらく）	to open; to open (a meeting, a book)	N4_14_begin_end
+住	live (reside)	on ジュウ · kun す(む)	住む（すむ）・住所（じゅうしょ）	to live; address	N4_14_begin_end
+死	death	on シ · kun し(ぬ)	死ぬ（しぬ）・死亡（しぼう）	to die; death	N4_14_begin_end
+集	gather	on シュウ · kun あつ(める), あつ(まる)	集める（あつめる）・集合（しゅうごう）	to collect; gathering	N4_14_begin_end
+回	times; turn	on カイ · kun まわ(る), まわ(す)	一回（いっかい）・回る（まわる）	once; to turn	N4_14_begin_end
+引	pull	on イン · kun ひ(く)	引く（ひく）・引っ越し（ひっこし）	to pull; moving house	N4_14_begin_end
+有	have; exist	on ユウ, ウ · kun あ(る)	有名（ゆうめい）・有料（ゆうりょう）	famous; paid (not free)	N4_14_begin_end
+合	fit; join	on ゴウ, ガッ · kun あ(う)	試合（しあい）・合う（あう）	match (sport); to fit	N4_14_begin_end
+自	self	on ジ, シ · kun みずか(ら)	自分（じぶん）・自由（じゆう）	oneself; freedom	N4_15_ideas
+同	same	on ドウ · kun おな(じ)	同じ（おなじ）・同僚（どうりょう）	same; colleague	N4_15_ideas
+別	separate	on ベツ · kun わか(れる)	別れる（わかれる）・特別（とくべつ）	to part; special	N4_15_ideas
+特	special	on トク	特に（とくに）・特急（とっきゅう）	especially; limited express	N4_15_ideas
+不	not; un-	on フ, ブ	不便（ふべん）・不安（ふあん）	inconvenient; anxiety	N4_15_ideas
+正	correct	on セイ, ショウ · kun ただ(しい)	正しい（ただしい）・お正月（おしょうがつ）	correct; New Year	N4_15_ideas
+元	origin	on ゲン, ガン · kun もと	元気（げんき）・元日（がんじつ）	healthy; New Year's Day	N4_15_ideas
+意	mind; meaning	on イ	意味（いみ）・注意（ちゅうい）	meaning; caution	N4_15_ideas
+所	place	on ショ · kun ところ	所（ところ）・台所（だいどころ）	place; kitchen	N4_15_ideas
+方	direction; person	on ホウ · kun かた	方（かた）・夕方（ゆうがた）	person (polite); evening	N4_15_ideas
+近	near	on キン · kun ちか(い)	近い（ちかい）・近所（きんじょ）	near; neighbourhood	N4_16_adjectives
+遠	far	on エン · kun とお(い)	遠い（とおい）・遠足（えんそく）	far; school trip	N4_16_adjectives
+広	wide	on コウ · kun ひろ(い)	広い（ひろい）・広告（こうこく）	spacious; advertisement	N4_16_adjectives
+弱	weak	on ジャク · kun よわ(い)	弱い（よわい）・弱点（じゃくてん）	weak; weak point	N4_16_adjectives
+重	heavy	on ジュウ, チョウ · kun おも(い)	重い（おもい）・体重（たいじゅう）	heavy; body weight	N4_16_adjectives
+暑	hot (weather)	on ショ · kun あつ(い)	暑い（あつい）・暑さ（あつさ）	hot; the heat	N4_16_adjectives
+寒	cold (weather)	on カン · kun さむ(い)	寒い（さむい）・寒さ（さむさ）	cold; the cold	N4_16_adjectives
+悪	bad	on アク · kun わる(い)	悪い（わるい）・最悪（さいあく）	bad; the worst	N4_16_adjectives
+短	short	on タン · kun みじか(い)	短い（みじかい）・短所（たんしょ）	short; weak point	N4_16_adjectives
+明	bright	on メイ, ミョウ · kun あか(るい), あ(ける)	明るい（あかるい）・説明（せつめい）	bright; explanation	N4_16_adjectives
+旅	travel	on リョ · kun たび	旅行（りょこう）・旅館（りょかん）	trip; Japanese inn	N4_17_misc
+図	drawing; plan	on ズ, ト	地図（ちず）・図書館（としょかん）	map; library	N4_17_misc
+門	gate	on モン · kun かど	門（もん）・専門（せんもん）	gate; speciality	N4_17_misc
+公	public	on コウ · kun おおやけ	公園（こうえん）・公務員（こうむいん）	park; civil servant	N4_17_misc
+園	garden; park	on エン · kun その	公園（こうえん）・動物園（どうぶつえん）	park; zoo	N4_17_misc
+代	generation; fee	on ダイ, タイ · kun か(わる)	時代（じだい）・電気代（でんきだい）	era; electricity bill	N4_17_misc
+台	stand; counter for machines	on ダイ, タイ	台所（だいどころ）・台風（たいふう）	kitchen; typhoon	N4_17_misc
+度	degree; times	on ド · kun たび	今度（こんど）・温度（おんど）	next time; temperature	N4_17_misc
+以	since; by means of	on イ	以上（いじょう）・以外（いがい）	more than; except	N4_17_misc
+注	pour; note	on チュウ · kun そそ(ぐ)	注意（ちゅうい）・注文（ちゅうもん）	caution; order	N4_17_misc
